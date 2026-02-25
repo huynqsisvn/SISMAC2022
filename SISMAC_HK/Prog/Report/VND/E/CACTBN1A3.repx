@@ -1,0 +1,1026 @@
+/// <XRTypeInfo>
+///   <AssemblyFullName>DevExpress.XtraReports.v10.2, Version=10.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</AssemblyFullName>
+///   <AssemblyLocation>E:\CONGVIEC\DU_AN_LAP_TRINH\WPF\2021\Prog\DevExpress.XtraReports.v10.2.dll</AssemblyLocation>
+///   <TypeName>DevExpress.XtraReports.UI.XtraReport</TypeName>
+///   <Localization>en-US</Localization>
+/// </XRTypeInfo>
+namespace XtraReportSerialization {
+    
+    public class xtraReport1 : DevExpress.XtraReports.UI.XtraReport {
+        private DevExpress.XtraReports.UI.TopMarginBand topMarginBand1;
+        private DevExpress.XtraReports.UI.DetailBand detailBand1;
+        private DevExpress.XtraReports.UI.BottomMarginBand bottomMarginBand1;
+        private DevExpress.XtraReports.UI.ReportHeaderBand ReportHeader;
+        private DevExpress.XtraReports.UI.XRLabel lblten_ktt;
+        private DevExpress.XtraReports.UI.XRLine line7;
+        private DevExpress.XtraReports.UI.XRLine line6;
+        private DevExpress.XtraReports.UI.XRLine line5;
+        private DevExpress.XtraReports.UI.XRLine line4;
+        private DevExpress.XtraReports.UI.XRLabel label22;
+        private DevExpress.XtraReports.UI.XRLine line12;
+        private DevExpress.XtraReports.UI.XRLine line8;
+        private DevExpress.XtraReports.UI.XRLine line3;
+        private DevExpress.XtraReports.UI.XRLine line2;
+        private DevExpress.XtraReports.UI.XRLine line1;
+        private DevExpress.XtraReports.UI.XRLabel label4;
+        private DevExpress.XtraReports.UI.XRLabel label8;
+        private DevExpress.XtraReports.UI.XRLabel label40;
+        private DevExpress.XtraReports.UI.XRLabel label3;
+        private DevExpress.XtraReports.UI.XRLabel lbltitle;
+        private DevExpress.XtraReports.UI.XRLabel label6;
+        private DevExpress.XtraReports.UI.XRLabel label2;
+        private DevExpress.XtraReports.UI.XRLabel label1;
+        private DevExpress.XtraReports.UI.XRLabel label52;
+        private DevExpress.XtraReports.UI.XRLabel label53;
+        private DevExpress.XtraReports.UI.XRLabel label55;
+        private DevExpress.XtraReports.UI.XRLabel label54;
+        private DevExpress.XtraReports.UI.XRCheckBox checkBox1;
+        private DevExpress.XtraReports.UI.XRCheckBox checkBox2;
+        private DevExpress.XtraReports.UI.XRLabel label9;
+        private DevExpress.XtraReports.UI.XRLabel lbtk_nhA;
+        private DevExpress.XtraReports.UI.XRLabel label13;
+        private DevExpress.XtraReports.UI.XRLabel label12;
+        private DevExpress.XtraReports.UI.XRLabel label14;
+        private DevExpress.XtraReports.UI.XRLabel lbten_khA;
+        private DevExpress.XtraReports.UI.XRLabel lbten_nhA;
+        private DevExpress.XtraReports.UI.XRLabel lbtinh_thanhA;
+        private DevExpress.XtraReports.UI.XRLabel label38;
+        private DevExpress.XtraReports.UI.XRLabel label7;
+        private DevExpress.XtraReports.UI.XRLabel label19;
+        private DevExpress.XtraReports.UI.XRLabel label43;
+        private DevExpress.XtraReports.UI.XRLabel label15;
+        private DevExpress.XtraReports.UI.XRLabel lbten_khB;
+        private DevExpress.XtraReports.UI.XRLabel lbtk_nhB;
+        private DevExpress.XtraReports.UI.XRLabel lbten_nhB;
+        private DevExpress.XtraReports.UI.XRLabel lbtinh_thanhB;
+        private DevExpress.XtraReports.UI.XRLabel label10;
+        private DevExpress.XtraReports.UI.XRLabel label46;
+        private DevExpress.XtraReports.UI.XRLabel label44;
+        private DevExpress.XtraReports.UI.XRLabel label45;
+        private DevExpress.XtraReports.UI.XRLabel label47;
+        private DevExpress.XtraReports.UI.XRLabel label48;
+        private DevExpress.XtraReports.UI.XRLabel label49;
+        private DevExpress.XtraReports.UI.XRLabel label59;
+        private DevExpress.XtraReports.UI.XRLabel label20;
+        private DevExpress.XtraReports.UI.XRLabel label21;
+        private DevExpress.XtraReports.UI.ReportFooterBand ReportFooter;
+        private DevExpress.XtraReports.UI.CalculatedField FieldKH;
+        private DevExpress.XtraReports.UI.CalculatedField FieldSoct0;
+        private DevExpress.XtraReports.UI.CalculatedField FieldTKNo;
+        private DevExpress.XtraReports.UI.CalculatedField FieldTien;
+        private System.Resources.ResourceManager _resources;
+        public xtraReport1() {
+            this.InitializeComponent();
+        }
+        private System.Resources.ResourceManager resources {
+            get {
+                if (_resources == null) {
+                    string resourceString = "zsrvvgEAAACRAAAAbFN5c3RlbS5SZXNvdXJjZXMuUmVzb3VyY2VSZWFkZXIsIG1zY29ybGliLCBWZXJza" +
+                        "W9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4O" +
+                        "SNTeXN0ZW0uUmVzb3VyY2VzLlJ1bnRpbWVSZXNvdXJjZVNldAIAAAABAAAAAAAAAFBBRFBBRFBIXnLBA" +
+                        "AAAAOcAAAAmJAB0AGgAaQBzAC4AUwBjAHIAaQBwAHQAcwBTAG8AdQByAGMAZQAAAAAAAcwWdXNpbmcgU" +
+                        "3lzdGVtLlJlZmxlY3Rpb247DQp1c2luZyBTeXN0ZW0uRGF0YTsNCm9iamVjdCAgQ2FsbE1vZHVsZShzd" +
+                        "HJpbmcgU3RyRXhlY3V0ZSwgb2JqZWN0W10gcGFyYW1ldGVycykNCnsNCiAgICAgICAgc3RyaW5nIEFwc" +
+                        "FBhdGggPSBTeXN0ZW0uSU8uRGlyZWN0b3J5LkdldEN1cnJlbnREaXJlY3RvcnkoKTsgDQogICAgICAgI" +
+                        "HN0cmluZ1tdIGFyckNhbGwgPSBTdHJFeGVjdXRlLlNwbGl0KCc7Jyk7DQoJQXBwUGF0aCArPSBBcHBQY" +
+                        "XRoLlN1YnN0cmluZyhBcHBQYXRoLkxlbmd0aCAtIDEsIDEpID09IEAiXCIgPyAiIiA6IEAiXCI7DQoNC" +
+                        "iAgICAgCUFzc2VtYmx5IHJlZm1vZHVsZSA9IEFzc2VtYmx5LkxvYWRGaWxlKEFwcFBhdGggKyBhcnJDY" +
+                        "WxsWzBdKTsNCiAgICAgCVR5cGUgdCA9IHJlZm1vZHVsZS5HZXRUeXBlKGFyckNhbGxbMV0pOw0KICAgI" +
+                        "CAJTWV0aG9kSW5mbyB0aGVNZXRob2QgPSB0LkdldE1ldGhvZChhcnJDYWxsWzJdKTsNCiAgICAgCW9ia" +
+                        "mVjdCBvYmogPSBBY3RpdmF0b3IuQ3JlYXRlSW5zdGFuY2UodCk7DQogICAgIAlyZXR1cm4gdGhlTWV0a" +
+                        "G9kLkludm9rZShvYmosIHBhcmFtZXRlcnMpOw0KfQ0KDQpwcml2YXRlIHZvaWQgbGFiZWw1Ml9CZWZvc" +
+                        "mVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uRHJhd2luZy5QcmludGluZy5QcmludEV2ZW50QXJnc" +
+                        "yBlKSB7DQpEYXRhU2V0IGRzID0geHRyYVJlcG9ydDEuRGF0YVNvdXJjZSBhcyBEYXRhU2V0Ow0KZG91Y" +
+                        "mxlIHRpZW4gPSBDb252ZXJ0LlRvRG91YmxlKGRzLlRhYmxlc1siVGFibGUiXS5Sb3dzWzBdWyJ0X3R0I" +
+                        "l0pOw0Kb2JqZWN0W10gcGFyYW1ldGVycyA9IG5ldyBvYmplY3RbXSB7IkUiLGRzLlRhYmxlc1siVGFib" +
+                        "GVOVEluZm8iXS5Sb3dzLGRzLlRhYmxlc1swXS5EZWZhdWx0Vmlld1swXVsibWFfbnQiXS5Ub1N0cmluZ" +
+                        "ygpLHRpZW4sZmFsc2V9Ow0KbGFiZWw1Mi5UZXh0PUNhbGxNb2R1bGUoIlNhc0Zvcm1Ccm93ZXMuZGxsO" +
+                        "1Nhc0Zvcm1Ccm93ZXMuRG9jU287UmVhZCIscGFyYW1ldGVycykuVG9TdHJpbmcoKTsNCn0NCg0KcHJpd" +
+                        "mF0ZSB2b2lkIGNoZWNrQm94Ml9CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uRHJhd2luZ" +
+                        "y5QcmludGluZy5QcmludEV2ZW50QXJncyBlKSB7DQpEYXRhU2V0IGRzID0gKHh0cmFSZXBvcnQxLkRhd" +
+                        "GFTb3VyY2UgYXMgRGF0YVNldCk7DQppZihkcy5UYWJsZXNbMF0uRGVmYXVsdFZpZXdbMF1bIlRQVE4iX" +
+                        "S5Ub1N0cmluZygpID09ICIxIikNCgljaGVja0JveDEuQ2hlY2tlZD10cnVlOw0KaWYoZHMuVGFibGVzW" +
+                        "zBdLkRlZmF1bHRWaWV3WzBdWyJUUE5OIl0uVG9TdHJpbmcoKSA9PSAiMSIpDQoJY2hlY2tCb3gyLkNoZ" +
+                        "WNrZWQ9dHJ1ZTsNCn0NCg0KcHJpdmF0ZSB2b2lkIHh0cmFSZXBvcnQxX0FmdGVyUHJpbnQob2JqZWN0I" +
+                        "HNlbmRlciwgU3lzdGVtLkV2ZW50QXJncyBlKSB7DQoJTGFiZWxCcmljayB0ZW5fa2ggPSBudWxsLCB0a" +
+                        "19uaCA9IG51bGwsIHRlbl9uaCA9IG51bGwsIHRpbmhfdGhhbmggPSBudWxsOw0KCWZsb2F0IHRlbl9ra" +
+                        "F9oID0gMCwgdGtfbmhfaCA9IDAsIHRlbl9uaF9oID0gMCwgdGluaF90aGFuaF9oID0gMDsNCglmb3JlY" +
+                        "WNoIChQYWdlIHBhZ2UgaW4geHRyYVJlcG9ydDEuUHJpbnRpbmdTeXN0ZW0uRG9jdW1lbnQuUGFnZXMpD" +
+                        "QoJew0KCQlmb3JlYWNoIChCcmlja0Jhc2UgYnJpY2sgaW4gKHBhZ2UuSW5uZXJCcmlja3NbMF0gYXMgQ" +
+                        "29tcG9zaXRlQnJpY2spLklubmVyQnJpY2tzKQ0KCQl7DQoJCQlpZiAoYnJpY2sgaXMgTGFiZWxCcmlja" +
+                        "ykNCgkJCXsNCgkJCQlMYWJlbEJyaWNrIGxhYmVsQnJpY2sgPSBicmljayBhcyBMYWJlbEJyaWNrOw0KC" +
+                        "QkJCWlmIChsYWJlbEJyaWNrLkJyaWNrT3duZXIgPT0gbGJ0ZW5fa2hBKQ0KCQkJCQl0ZW5fa2ggPSBsY" +
+                        "WJlbEJyaWNrOw0KCQkJCWVsc2UgaWYgKGxhYmVsQnJpY2suQnJpY2tPd25lciA9PSBsYnRrX25oQSkNC" +
+                        "gkJCQkJdGtfbmggPSBsYWJlbEJyaWNrOw0KCQkJCWVsc2UgaWYgKGxhYmVsQnJpY2suQnJpY2tPd25lc" +
+                        "iA9PSBsYnRlbl9uaEEpDQoJCQkJCXRlbl9uaCA9IGxhYmVsQnJpY2s7DQoJCQkJZWxzZSBpZiAobGFiZ" +
+                        "WxCcmljay5Ccmlja093bmVyID09IGxidGluaF90aGFuaEEpDQoJCQkJCXRpbmhfdGhhbmggPSBsYWJlb" +
+                        "EJyaWNrOw0KCQkJCWVsc2UgaWYgKGxhYmVsQnJpY2suQnJpY2tPd25lciA9PSBsYnRlbl9raEIpDQoJC" +
+                        "QkJCXRlbl9raF9oID0gbGFiZWxCcmljay5TaXplLkhlaWdodDsNCgkJCQllbHNlIGlmIChsYWJlbEJya" +
+                        "WNrLkJyaWNrT3duZXIgPT0gbGJ0a19uaEIpDQoJCQkJCXRrX25oX2ggPSBsYWJlbEJyaWNrLlNpemUuS" +
+                        "GVpZ2h0Ow0KCQkJCWVsc2UgaWYgKGxhYmVsQnJpY2suQnJpY2tPd25lciA9PSBsYnRlbl9uaEIpDQoJC" +
+                        "QkJCXRlbl9uaF9oID0gbGFiZWxCcmljay5TaXplLkhlaWdodDsNCgkJCQllbHNlIGlmIChsYWJlbEJya" +
+                        "WNrLkJyaWNrT3duZXIgPT0gbGJ0aW5oX3RoYW5oQikNCgkJCQkJdGluaF90aGFuaF9oID0gbGFiZWxCc" +
+                        "mljay5TaXplLkhlaWdodDsNCg0KCQkJfQ0KCQl9DQoJfQ0KCWlmKHRlbl9raF9oID4gdGVuX2toLlNpe" +
+                        "mUuSGVpZ2h0KQ0KCQl0ZW5fa2guU2l6ZSA9IG5ldyBTaXplRih0ZW5fa2guU2l6ZS5XaWR0aCwgdGVuX" +
+                        "2toX2gpOw0KCWlmKHRrX25oX2ggPiB0a19uaC5TaXplLkhlaWdodCkNCgkJdGtfbmguU2l6ZSA9IG5ld" +
+                        "yBTaXplRih0a19uaC5TaXplLldpZHRoLCB0a19uaF9oKTsNCglpZih0ZW5fbmhfaCA+IHRlbl9uaC5Ta" +
+                        "XplLkhlaWdodCkNCgkJdGVuX25oLlNpemUgPSBuZXcgU2l6ZUYodGVuX25oLlNpemUuV2lkdGgsIHRlb" +
+                        "l9uaF9oKTsNCglpZih0aW5oX3RoYW5oX2ggPiB0aW5oX3RoYW5oLlNpemUuSGVpZ2h0KQ0KCQl0aW5oX" +
+                        "3RoYW5oLlNpemUgPSBuZXcgU2l6ZUYodGluaF90aGFuaC5TaXplLldpZHRoLCB0aW5oX3RoYW5oX2gpO" +
+                        "w0KfQ0K";
+                    this._resources = new DevExpress.XtraReports.Serialization.XRResourceManager(resourceString);
+                }
+                return this._resources;
+            }
+        }
+        private void InitializeComponent() {
+            this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
+            this.detailBand1 = new DevExpress.XtraReports.UI.DetailBand();
+            this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
+            this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
+            this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
+            this.lblten_ktt = new DevExpress.XtraReports.UI.XRLabel();
+            this.line7 = new DevExpress.XtraReports.UI.XRLine();
+            this.line6 = new DevExpress.XtraReports.UI.XRLine();
+            this.line5 = new DevExpress.XtraReports.UI.XRLine();
+            this.line4 = new DevExpress.XtraReports.UI.XRLine();
+            this.label22 = new DevExpress.XtraReports.UI.XRLabel();
+            this.line12 = new DevExpress.XtraReports.UI.XRLine();
+            this.line8 = new DevExpress.XtraReports.UI.XRLine();
+            this.line3 = new DevExpress.XtraReports.UI.XRLine();
+            this.line2 = new DevExpress.XtraReports.UI.XRLine();
+            this.line1 = new DevExpress.XtraReports.UI.XRLine();
+            this.label4 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label8 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label40 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label3 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbltitle = new DevExpress.XtraReports.UI.XRLabel();
+            this.label6 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label2 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label1 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label52 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label53 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label55 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label54 = new DevExpress.XtraReports.UI.XRLabel();
+            this.checkBox1 = new DevExpress.XtraReports.UI.XRCheckBox();
+            this.checkBox2 = new DevExpress.XtraReports.UI.XRCheckBox();
+            this.label9 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbtk_nhA = new DevExpress.XtraReports.UI.XRLabel();
+            this.label13 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label12 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label14 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbten_khA = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbten_nhA = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbtinh_thanhA = new DevExpress.XtraReports.UI.XRLabel();
+            this.label38 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label7 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label19 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label43 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label15 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbten_khB = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbtk_nhB = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbten_nhB = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbtinh_thanhB = new DevExpress.XtraReports.UI.XRLabel();
+            this.label10 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label46 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label44 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label45 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label47 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label48 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label49 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label59 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label20 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label21 = new DevExpress.XtraReports.UI.XRLabel();
+            this.FieldKH = new DevExpress.XtraReports.UI.CalculatedField();
+            this.FieldSoct0 = new DevExpress.XtraReports.UI.CalculatedField();
+            this.FieldTKNo = new DevExpress.XtraReports.UI.CalculatedField();
+            this.FieldTien = new DevExpress.XtraReports.UI.CalculatedField();
+            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            // 
+            // topMarginBand1
+            // 
+            this.topMarginBand1.HeightF = 27F;
+            this.topMarginBand1.Name = "topMarginBand1";
+            // 
+            // detailBand1
+            // 
+            this.detailBand1.Expanded = false;
+            this.detailBand1.HeightF = 76.99998F;
+            this.detailBand1.Name = "detailBand1";
+            // 
+            // bottomMarginBand1
+            // 
+            this.bottomMarginBand1.HeightF = 27F;
+            this.bottomMarginBand1.Name = "bottomMarginBand1";
+            // 
+            // ReportHeader
+            // 
+            this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+                        this.lblten_ktt,
+                        this.line7,
+                        this.line6,
+                        this.line5,
+                        this.line4,
+                        this.label22,
+                        this.line12,
+                        this.line8,
+                        this.line3,
+                        this.line2,
+                        this.line1,
+                        this.label4,
+                        this.label8,
+                        this.label40,
+                        this.label3,
+                        this.lbltitle,
+                        this.label6,
+                        this.label2,
+                        this.label1,
+                        this.label52,
+                        this.label53,
+                        this.label55,
+                        this.label54,
+                        this.checkBox1,
+                        this.checkBox2,
+                        this.label9,
+                        this.lbtk_nhA,
+                        this.label13,
+                        this.label12,
+                        this.label14,
+                        this.lbten_khA,
+                        this.lbten_nhA,
+                        this.lbtinh_thanhA,
+                        this.label38,
+                        this.label7,
+                        this.label19,
+                        this.label43,
+                        this.label15,
+                        this.lbten_khB,
+                        this.lbtk_nhB,
+                        this.lbten_nhB,
+                        this.lbtinh_thanhB,
+                        this.label10,
+                        this.label46,
+                        this.label44,
+                        this.label45,
+                        this.label47,
+                        this.label48,
+                        this.label49,
+                        this.label59,
+                        this.label20,
+                        this.label21});
+            this.ReportHeader.HeightF = 548.0837F;
+            this.ReportHeader.Name = "ReportHeader";
+            // 
+            // ReportFooter
+            // 
+            this.ReportFooter.Expanded = false;
+            this.ReportFooter.HeightF = 526.0417F;
+            this.ReportFooter.Name = "ReportFooter";
+            // 
+            // lblten_ktt
+            // 
+            this.lblten_ktt.LocationFloat = new DevExpress.Utils.PointFloat(1.999995F, 526.0837F);
+            this.lblten_ktt.Name = "lblten_ktt";
+            this.lblten_ktt.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblten_ktt.SizeF = new System.Drawing.SizeF(124F, 20F);
+            this.lblten_ktt.StylePriority.UseTextAlignment = false;
+            this.lblten_ktt.Tag = "lblten_ktt2";
+            this.lblten_ktt.Text = "lblten_ktt";
+            this.lblten_ktt.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // line7
+            // 
+            this.line7.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.line7.ForeColor = System.Drawing.Color.Transparent;
+            this.line7.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 52F);
+            this.line7.Name = "line7";
+            this.line7.SizeF = new System.Drawing.SizeF(746F, 2F);
+            this.line7.StylePriority.UseBorders = false;
+            this.line7.StylePriority.UseForeColor = false;
+            // 
+            // line6
+            // 
+            this.line6.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.line6.ForeColor = System.Drawing.Color.Transparent;
+            this.line6.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 394.0836F);
+            this.line6.Name = "line6";
+            this.line6.SizeF = new System.Drawing.SizeF(746F, 2F);
+            this.line6.StylePriority.UseBorders = false;
+            this.line6.StylePriority.UseForeColor = false;
+            // 
+            // line5
+            // 
+            this.line5.LineDirection = DevExpress.XtraReports.UI.LineDirection.Vertical;
+            this.line5.LocationFloat = new DevExpress.Utils.PointFloat(500F, 396.0837F);
+            this.line5.Name = "line5";
+            this.line5.SizeF = new System.Drawing.SizeF(2F, 150F);
+            // 
+            // line4
+            // 
+            this.line4.LineDirection = DevExpress.XtraReports.UI.LineDirection.Vertical;
+            this.line4.LocationFloat = new DevExpress.Utils.PointFloat(250F, 396.0837F);
+            this.line4.Name = "line4";
+            this.line4.SizeF = new System.Drawing.SizeF(2F, 150F);
+            // 
+            // label22
+            // 
+            this.label22.Borders = DevExpress.XtraPrinting.BorderSide.Left;
+            this.label22.LocationFloat = new DevExpress.Utils.PointFloat(555.5831F, 54F);
+            this.label22.Name = "label22";
+            this.label22.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label22.SizeF = new System.Drawing.SizeF(192.4169F, 35.99999F);
+            this.label22.StylePriority.UseBorders = false;
+            // 
+            // line12
+            // 
+            this.line12.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.line12.ForeColor = System.Drawing.Color.Transparent;
+            this.line12.LocationFloat = new DevExpress.Utils.PointFloat(1F, 546.0837F);
+            this.line12.Name = "line12";
+            this.line12.SizeF = new System.Drawing.SizeF(749F, 2F);
+            this.line12.StylePriority.UseBorders = false;
+            this.line12.StylePriority.UseForeColor = false;
+            // 
+            // line8
+            // 
+            this.line8.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.line8.ForeColor = System.Drawing.Color.Transparent;
+            this.line8.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 292.0002F);
+            this.line8.Name = "line8";
+            this.line8.SizeF = new System.Drawing.SizeF(746F, 2F);
+            this.line8.StylePriority.UseBorders = false;
+            this.line8.StylePriority.UseForeColor = false;
+            // 
+            // line3
+            // 
+            this.line3.AnchorVertical = ((DevExpress.XtraReports.UI.VerticalAnchorStyles)((DevExpress.XtraReports.UI.VerticalAnchorStyles.Top | DevExpress.XtraReports.UI.VerticalAnchorStyles.Bottom)));
+            this.line3.Borders = DevExpress.XtraPrinting.BorderSide.Left;
+            this.line3.ForeColor = System.Drawing.Color.Transparent;
+            this.line3.LineDirection = DevExpress.XtraReports.UI.LineDirection.Vertical;
+            this.line3.LocationFloat = new DevExpress.Utils.PointFloat(748F, 0F);
+            this.line3.Name = "line3";
+            this.line3.SizeF = new System.Drawing.SizeF(2F, 546.0837F);
+            this.line3.StylePriority.UseBorders = false;
+            this.line3.StylePriority.UseForeColor = false;
+            // 
+            // line2
+            // 
+            this.line2.AnchorVertical = ((DevExpress.XtraReports.UI.VerticalAnchorStyles)((DevExpress.XtraReports.UI.VerticalAnchorStyles.Top | DevExpress.XtraReports.UI.VerticalAnchorStyles.Bottom)));
+            this.line2.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.line2.ForeColor = System.Drawing.Color.Transparent;
+            this.line2.LineDirection = DevExpress.XtraReports.UI.LineDirection.Vertical;
+            this.line2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.line2.Name = "line2";
+            this.line2.SizeF = new System.Drawing.SizeF(2F, 546.0837F);
+            this.line2.StylePriority.UseBorders = false;
+            this.line2.StylePriority.UseForeColor = false;
+            // 
+            // line1
+            // 
+            this.line1.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.line1.ForeColor = System.Drawing.Color.Transparent;
+            this.line1.LocationFloat = new DevExpress.Utils.PointFloat(2F, 0F);
+            this.line1.Name = "line1";
+            this.line1.SizeF = new System.Drawing.SizeF(746F, 2F);
+            this.line1.StylePriority.UseBorders = false;
+            this.line1.StylePriority.UseForeColor = false;
+            // 
+            // label4
+            // 
+            this.label4.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label4.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.so_ct")});
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label4.LocationFloat = new DevExpress.Utils.PointFloat(668F, 2F);
+            this.label4.Name = "label4";
+            this.label4.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label4.SizeF = new System.Drawing.SizeF(80F, 25F);
+            this.label4.StylePriority.UseBorders = false;
+            this.label4.StylePriority.UseFont = false;
+            this.label4.StylePriority.UseTextAlignment = false;
+            this.label4.Text = "label17";
+            this.label4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // label8
+            // 
+            this.label8.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label8.LocationFloat = new DevExpress.Utils.PointFloat(624F, 2F);
+            this.label8.Name = "label8";
+            this.label8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label8.SizeF = new System.Drawing.SizeF(44F, 25F);
+            this.label8.StylePriority.UseBorders = false;
+            this.label8.StylePriority.UseFont = false;
+            this.label8.StylePriority.UseTextAlignment = false;
+            this.label8.Text = "No.:";
+            this.label8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // label40
+            // 
+            this.label40.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label40.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.ngay_ct", "{0:dd-MM-yyyy}")});
+            this.label40.LocationFloat = new DevExpress.Utils.PointFloat(668F, 27F);
+            this.label40.Name = "label40";
+            this.label40.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label40.SizeF = new System.Drawing.SizeF(80F, 25F);
+            this.label40.StylePriority.UseBorders = false;
+            this.label40.StylePriority.UseTextAlignment = false;
+            this.label40.Text = "label40";
+            this.label40.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // label3
+            // 
+            this.label3.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label3.LocationFloat = new DevExpress.Utils.PointFloat(624F, 27F);
+            this.label3.Name = "label3";
+            this.label3.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label3.SizeF = new System.Drawing.SizeF(44F, 25F);
+            this.label3.StylePriority.UseBorders = false;
+            this.label3.StylePriority.UseFont = false;
+            this.label3.StylePriority.UseTextAlignment = false;
+            this.label3.Text = "Date:";
+            this.label3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // lbltitle
+            // 
+            this.lbltitle.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.lbltitle.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbltitle.LocationFloat = new DevExpress.Utils.PointFloat(2F, 10F);
+            this.lbltitle.Name = "lbltitle";
+            this.lbltitle.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbltitle.SizeF = new System.Drawing.SizeF(622F, 25F);
+            this.lbltitle.StylePriority.UseBorders = false;
+            this.lbltitle.StylePriority.UseFont = false;
+            this.lbltitle.StylePriority.UseTextAlignment = false;
+            this.lbltitle.Text = "SERVICE INVOICE";
+            this.lbltitle.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label6
+            // 
+            this.label6.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.label6.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label6.LocationFloat = new DevExpress.Utils.PointFloat(462.3183F, 54F);
+            this.label6.Name = "label6";
+            this.label6.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label6.SizeF = new System.Drawing.SizeF(93.26483F, 25.00003F);
+            this.label6.StylePriority.UseBorders = false;
+            this.label6.StylePriority.UseFont = false;
+            this.label6.StylePriority.UseTextAlignment = false;
+            this.label6.Text = "[M_MA_NT0]";
+            this.label6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // label2
+            // 
+            this.label2.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.label2.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.t_tt", "N0")});
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label2.LocationFloat = new DevExpress.Utils.PointFloat(362.3183F, 54F);
+            this.label2.Name = "label2";
+            this.label2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label2.SizeF = new System.Drawing.SizeF(100F, 25F);
+            this.label2.StylePriority.UseBorders = false;
+            this.label2.StylePriority.UseFont = false;
+            this.label2.StylePriority.UseTextAlignment = false;
+            this.label2.Text = "label2";
+            this.label2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // label1
+            // 
+            this.label1.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 54F);
+            this.label1.Name = "label1";
+            this.label1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label1.SizeF = new System.Drawing.SizeF(360.3183F, 25F);
+            this.label1.StylePriority.UseBorders = false;
+            this.label1.StylePriority.UseFont = false;
+            this.label1.StylePriority.UseTextAlignment = false;
+            this.label1.Text = "Amount:";
+            this.label1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // label52
+            // 
+            this.label52.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.label52.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label52.LocationFloat = new DevExpress.Utils.PointFloat(114F, 89.99999F);
+            this.label52.Multiline = true;
+            this.label52.Name = "label52";
+            this.label52.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label52.Scripts.OnBeforePrint = "label52_BeforePrint";
+            this.label52.SizeF = new System.Drawing.SizeF(442.5831F, 25F);
+            this.label52.StylePriority.UseBorders = false;
+            this.label52.StylePriority.UseFont = false;
+            // 
+            // label53
+            // 
+            this.label53.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.label53.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.dien_giai")});
+            this.label53.Font = new System.Drawing.Font("Arial", 9F);
+            this.label53.LocationFloat = new DevExpress.Utils.PointFloat(114F, 115F);
+            this.label53.Multiline = true;
+            this.label53.Name = "label53";
+            this.label53.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label53.SizeF = new System.Drawing.SizeF(442.5831F, 52F);
+            this.label53.StylePriority.UseBorders = false;
+            this.label53.StylePriority.UseFont = false;
+            this.label53.Text = "label17";
+            // 
+            // label55
+            // 
+            this.label55.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label55.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label55.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 90F);
+            this.label55.Name = "label55";
+            this.label55.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label55.SizeF = new System.Drawing.SizeF(112F, 24.99998F);
+            this.label55.StylePriority.UseBorders = false;
+            this.label55.StylePriority.UseFont = false;
+            this.label55.Text = "Amount in words:";
+            // 
+            // label54
+            // 
+            this.label54.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label54.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label54.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 115F);
+            this.label54.Name = "label54";
+            this.label54.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label54.SizeF = new System.Drawing.SizeF(112F, 25F);
+            this.label54.StylePriority.UseBorders = false;
+            this.label54.StylePriority.UseFont = false;
+            this.label54.Text = "Payment details:";
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.checkBox1.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.checkBox1.LocationFloat = new DevExpress.Utils.PointFloat(673F, 89.99999F);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.SizeF = new System.Drawing.SizeF(75F, 25F);
+            this.checkBox1.StylePriority.UseBorders = false;
+            this.checkBox1.StylePriority.UseFont = false;
+            this.checkBox1.StylePriority.UseTextAlignment = false;
+            this.checkBox1.Text = "Including";
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.checkBox2.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.checkBox2.LocationFloat = new DevExpress.Utils.PointFloat(673F, 115F);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Scripts.OnBeforePrint = "checkBox2_BeforePrint";
+            this.checkBox2.SizeF = new System.Drawing.SizeF(75F, 25F);
+            this.checkBox2.StylePriority.UseBorders = false;
+            this.checkBox2.StylePriority.UseFont = false;
+            this.checkBox2.StylePriority.UseTextAlignment = false;
+            this.checkBox2.Text = "Excluding";
+            // 
+            // label9
+            // 
+            this.label9.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label9.Font = new System.Drawing.Font("Times New Roman", 13F, System.Drawing.FontStyle.Bold);
+            this.label9.LocationFloat = new DevExpress.Utils.PointFloat(556.5831F, 89.99999F);
+            this.label9.Name = "label9";
+            this.label9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 2, 0, 100F);
+            this.label9.SizeF = new System.Drawing.SizeF(116.4169F, 77.00001F);
+            this.label9.StylePriority.UseBorders = false;
+            this.label9.StylePriority.UseFont = false;
+            this.label9.StylePriority.UsePadding = false;
+            this.label9.StylePriority.UseTextAlignment = false;
+            this.label9.Tag = "NP";
+            this.label9.Text = "Bank Charge";
+            this.label9.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // lbtk_nhA
+            // 
+            this.lbtk_nhA.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.lbtk_nhA.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "tbInfoNH.tk_nh")});
+            this.lbtk_nhA.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbtk_nhA.LocationFloat = new DevExpress.Utils.PointFloat(114F, 217F);
+            this.lbtk_nhA.Name = "lbtk_nhA";
+            this.lbtk_nhA.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbtk_nhA.SizeF = new System.Drawing.SizeF(261F, 25.00005F);
+            this.lbtk_nhA.StylePriority.UseBorders = false;
+            this.lbtk_nhA.StylePriority.UseFont = false;
+            this.lbtk_nhA.Text = "lbtk_nhA";
+            // 
+            // label13
+            // 
+            this.label13.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label13.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label13.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 217F);
+            this.label13.Name = "label13";
+            this.label13.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label13.SizeF = new System.Drawing.SizeF(112F, 25.00005F);
+            this.label13.StylePriority.UseBorders = false;
+            this.label13.StylePriority.UseFont = false;
+            this.label13.Text = "BANK ACCOUNT:";
+            // 
+            // label12
+            // 
+            this.label12.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.label12.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label12.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 167F);
+            this.label12.Name = "label12";
+            this.label12.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 2, 0, 100F);
+            this.label12.SizeF = new System.Drawing.SizeF(112F, 25F);
+            this.label12.StylePriority.UseBorders = false;
+            this.label12.StylePriority.UseFont = false;
+            this.label12.StylePriority.UsePadding = false;
+            this.label12.Tag = "NP";
+            this.label12.Text = "PAYER:";
+            // 
+            // label14
+            // 
+            this.label14.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label14.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label14.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 242F);
+            this.label14.Name = "label14";
+            this.label14.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label14.SizeF = new System.Drawing.SizeF(112F, 25.00006F);
+            this.label14.StylePriority.UseBorders = false;
+            this.label14.StylePriority.UseFont = false;
+            this.label14.Text = "AT BANK:";
+            // 
+            // lbten_khA
+            // 
+            this.lbten_khA.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Top | DevExpress.XtraPrinting.BorderSide.Right)));
+            this.lbten_khA.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.lbten_khA.LocationFloat = new DevExpress.Utils.PointFloat(114F, 167F);
+            this.lbten_khA.Multiline = true;
+            this.lbten_khA.Name = "lbten_khA";
+            this.lbten_khA.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 2, 0, 100F);
+            this.lbten_khA.SizeF = new System.Drawing.SizeF(261F, 50F);
+            this.lbten_khA.StylePriority.UseBorders = false;
+            this.lbten_khA.StylePriority.UseFont = false;
+            this.lbten_khA.StylePriority.UsePadding = false;
+            this.lbten_khA.Tag = "NP";
+            // 
+            // lbten_nhA
+            // 
+            this.lbten_nhA.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.lbten_nhA.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "tbInfoNH.ten_nh2")});
+            this.lbten_nhA.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbten_nhA.LocationFloat = new DevExpress.Utils.PointFloat(114F, 242F);
+            this.lbten_nhA.Name = "lbten_nhA";
+            this.lbten_nhA.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbten_nhA.SizeF = new System.Drawing.SizeF(261F, 25.00006F);
+            this.lbten_nhA.StylePriority.UseBorders = false;
+            this.lbten_nhA.StylePriority.UseFont = false;
+            this.lbten_nhA.Text = "Seller:";
+            // 
+            // lbtinh_thanhA
+            // 
+            this.lbtinh_thanhA.Borders = DevExpress.XtraPrinting.BorderSide.Right;
+            this.lbtinh_thanhA.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "tbInfoNH.tinh_thanh")});
+            this.lbtinh_thanhA.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbtinh_thanhA.LocationFloat = new DevExpress.Utils.PointFloat(114F, 267.0002F);
+            this.lbtinh_thanhA.Name = "lbtinh_thanhA";
+            this.lbtinh_thanhA.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbtinh_thanhA.SizeF = new System.Drawing.SizeF(261F, 24.99988F);
+            this.lbtinh_thanhA.StylePriority.UseBorders = false;
+            this.lbtinh_thanhA.StylePriority.UseFont = false;
+            // 
+            // label38
+            // 
+            this.label38.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label38.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label38.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 267.0002F);
+            this.label38.Name = "label38";
+            this.label38.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label38.SizeF = new System.Drawing.SizeF(112F, 25F);
+            this.label38.StylePriority.UseBorders = false;
+            this.label38.StylePriority.UseFont = false;
+            this.label38.Text = "Province, City:";
+            // 
+            // label7
+            // 
+            this.label7.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.label7.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label7.LocationFloat = new DevExpress.Utils.PointFloat(375F, 167F);
+            this.label7.Name = "label7";
+            this.label7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 2, 0, 100F);
+            this.label7.SizeF = new System.Drawing.SizeF(112F, 24.99997F);
+            this.label7.StylePriority.UseBorders = false;
+            this.label7.StylePriority.UseFont = false;
+            this.label7.StylePriority.UsePadding = false;
+            this.label7.Tag = "NP";
+            this.label7.Text = "RECEIVER:";
+            // 
+            // label19
+            // 
+            this.label19.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label19.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label19.LocationFloat = new DevExpress.Utils.PointFloat(375.0001F, 242.0001F);
+            this.label19.Name = "label19";
+            this.label19.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label19.SizeF = new System.Drawing.SizeF(111.9999F, 25.00003F);
+            this.label19.StylePriority.UseBorders = false;
+            this.label19.StylePriority.UseFont = false;
+            this.label19.Text = "AT BANK:";
+            // 
+            // label43
+            // 
+            this.label43.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label43.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label43.LocationFloat = new DevExpress.Utils.PointFloat(375.0001F, 267.0001F);
+            this.label43.Name = "label43";
+            this.label43.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label43.SizeF = new System.Drawing.SizeF(111.9999F, 25F);
+            this.label43.StylePriority.UseBorders = false;
+            this.label43.StylePriority.UseFont = false;
+            this.label43.Text = "Province, City:";
+            // 
+            // label15
+            // 
+            this.label15.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label15.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            this.label15.LocationFloat = new DevExpress.Utils.PointFloat(375.0001F, 217.0001F);
+            this.label15.Name = "label15";
+            this.label15.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label15.SizeF = new System.Drawing.SizeF(112F, 25F);
+            this.label15.StylePriority.UseBorders = false;
+            this.label15.StylePriority.UseFont = false;
+            this.label15.Text = "BANK ACCOUNT:";
+            // 
+            // lbten_khB
+            // 
+            this.lbten_khB.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.lbten_khB.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.ten_kh2")});
+            this.lbten_khB.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbten_khB.LocationFloat = new DevExpress.Utils.PointFloat(487F, 167F);
+            this.lbten_khB.Multiline = true;
+            this.lbten_khB.Name = "lbten_khB";
+            this.lbten_khB.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 2, 0, 100F);
+            this.lbten_khB.SizeF = new System.Drawing.SizeF(261F, 50F);
+            this.lbten_khB.StylePriority.UseBorders = false;
+            this.lbten_khB.StylePriority.UseFont = false;
+            this.lbten_khB.StylePriority.UsePadding = false;
+            this.lbten_khB.Tag = "NP";
+            // 
+            // lbtk_nhB
+            // 
+            this.lbtk_nhB.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.lbtk_nhB.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.tk_nh")});
+            this.lbtk_nhB.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbtk_nhB.LocationFloat = new DevExpress.Utils.PointFloat(487.0001F, 217F);
+            this.lbtk_nhB.Name = "lbtk_nhB";
+            this.lbtk_nhB.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbtk_nhB.SizeF = new System.Drawing.SizeF(260.9999F, 25.00005F);
+            this.lbtk_nhB.StylePriority.UseBorders = false;
+            this.lbtk_nhB.StylePriority.UseFont = false;
+            this.lbtk_nhB.Text = "label17";
+            // 
+            // lbten_nhB
+            // 
+            this.lbten_nhB.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.lbten_nhB.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.ten_nh")});
+            this.lbten_nhB.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbten_nhB.LocationFloat = new DevExpress.Utils.PointFloat(487.0001F, 242.0001F);
+            this.lbten_nhB.Name = "lbten_nhB";
+            this.lbten_nhB.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbten_nhB.SizeF = new System.Drawing.SizeF(260.9999F, 25F);
+            this.lbten_nhB.StylePriority.UseBorders = false;
+            this.lbten_nhB.StylePriority.UseFont = false;
+            this.lbten_nhB.Text = "lbten_nhB";
+            // 
+            // lbtinh_thanhB
+            // 
+            this.lbtinh_thanhB.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.lbtinh_thanhB.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+                        new DevExpress.XtraReports.UI.XRBinding("Text", null, "Table.tinh_thanh")});
+            this.lbtinh_thanhB.Font = new System.Drawing.Font("Arial", 9F);
+            this.lbtinh_thanhB.LocationFloat = new DevExpress.Utils.PointFloat(487.0001F, 267.0001F);
+            this.lbtinh_thanhB.Name = "lbtinh_thanhB";
+            this.lbtinh_thanhB.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbtinh_thanhB.SizeF = new System.Drawing.SizeF(260.9999F, 25F);
+            this.lbtinh_thanhB.StylePriority.UseBorders = false;
+            this.lbtinh_thanhB.StylePriority.UseFont = false;
+            // 
+            // label10
+            // 
+            this.label10.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label10.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label10.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 294.0002F);
+            this.label10.Name = "label10";
+            this.label10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label10.SizeF = new System.Drawing.SizeF(289.5833F, 25F);
+            this.label10.StylePriority.UseBorders = false;
+            this.label10.StylePriority.UseFont = false;
+            this.label10.StylePriority.UseTextAlignment = false;
+            this.label10.Text = "FOR BANK";
+            this.label10.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // label46
+            // 
+            this.label46.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label46.Font = new System.Drawing.Font("Times New Roman", 9F);
+            this.label46.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 396.0836F);
+            this.label46.Multiline = true;
+            this.label46.Name = "label46";
+            this.label46.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label46.SizeF = new System.Drawing.SizeF(248F, 25F);
+            this.label46.StylePriority.UseBorders = false;
+            this.label46.StylePriority.UseFont = false;
+            this.label46.StylePriority.UsePadding = false;
+            this.label46.StylePriority.UseTextAlignment = false;
+            this.label46.Tag = "NS";
+            this.label46.Text = "PAYER";
+            this.label46.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label44
+            // 
+            this.label44.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label44.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label44.LocationFloat = new DevExpress.Utils.PointFloat(126F, 421.0836F);
+            this.label44.Multiline = true;
+            this.label44.Name = "label44";
+            this.label44.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label44.SizeF = new System.Drawing.SizeF(124F, 25.00021F);
+            this.label44.StylePriority.UseBorders = false;
+            this.label44.StylePriority.UseFont = false;
+            this.label44.StylePriority.UsePadding = false;
+            this.label44.StylePriority.UseTextAlignment = false;
+            this.label44.Tag = "NS";
+            this.label44.Text = "ACCOUNT HOLDER";
+            this.label44.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label45
+            // 
+            this.label45.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label45.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label45.LocationFloat = new DevExpress.Utils.PointFloat(1.999998F, 421.0836F);
+            this.label45.Multiline = true;
+            this.label45.Name = "label45";
+            this.label45.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label45.SizeF = new System.Drawing.SizeF(124F, 24.99994F);
+            this.label45.StylePriority.UseBorders = false;
+            this.label45.StylePriority.UseFont = false;
+            this.label45.StylePriority.UsePadding = false;
+            this.label45.StylePriority.UseTextAlignment = false;
+            this.label45.Tag = "NS";
+            this.label45.Text = "CHIEF ACCOUNTANT";
+            this.label45.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label47
+            // 
+            this.label47.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label47.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label47.LocationFloat = new DevExpress.Utils.PointFloat(252F, 396.0837F);
+            this.label47.Multiline = true;
+            this.label47.Name = "label47";
+            this.label47.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label47.SizeF = new System.Drawing.SizeF(247F, 25F);
+            this.label47.StylePriority.UseBorders = false;
+            this.label47.StylePriority.UseFont = false;
+            this.label47.StylePriority.UsePadding = false;
+            this.label47.StylePriority.UseTextAlignment = false;
+            this.label47.Tag = "NS";
+            this.label47.Text = "SENDING BANK";
+            this.label47.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label48
+            // 
+            this.label48.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label48.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label48.LocationFloat = new DevExpress.Utils.PointFloat(377F, 421.0838F);
+            this.label48.Multiline = true;
+            this.label48.Name = "label48";
+            this.label48.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label48.SizeF = new System.Drawing.SizeF(123F, 25F);
+            this.label48.StylePriority.UseBorders = false;
+            this.label48.StylePriority.UseFont = false;
+            this.label48.StylePriority.UsePadding = false;
+            this.label48.StylePriority.UseTextAlignment = false;
+            this.label48.Tag = "NS";
+            this.label48.Text = "CONTROLLER";
+            this.label48.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label49
+            // 
+            this.label49.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label49.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label49.LocationFloat = new DevExpress.Utils.PointFloat(252F, 421.0838F);
+            this.label49.Multiline = true;
+            this.label49.Name = "label49";
+            this.label49.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label49.SizeF = new System.Drawing.SizeF(125F, 25F);
+            this.label49.StylePriority.UseBorders = false;
+            this.label49.StylePriority.UseFont = false;
+            this.label49.StylePriority.UsePadding = false;
+            this.label49.StylePriority.UseTextAlignment = false;
+            this.label49.Tag = "NS";
+            this.label49.Text = "DEALER";
+            this.label49.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label59
+            // 
+            this.label59.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label59.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label59.LocationFloat = new DevExpress.Utils.PointFloat(502F, 396.0837F);
+            this.label59.Multiline = true;
+            this.label59.Name = "label59";
+            this.label59.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label59.SizeF = new System.Drawing.SizeF(246F, 25F);
+            this.label59.StylePriority.UseBorders = false;
+            this.label59.StylePriority.UseFont = false;
+            this.label59.StylePriority.UsePadding = false;
+            this.label59.StylePriority.UseTextAlignment = false;
+            this.label59.Tag = "NS";
+            this.label59.Text = "RECEIVING BANK";
+            this.label59.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label20
+            // 
+            this.label20.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label20.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label20.LocationFloat = new DevExpress.Utils.PointFloat(502F, 421.0836F);
+            this.label20.Multiline = true;
+            this.label20.Name = "label20";
+            this.label20.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label20.SizeF = new System.Drawing.SizeF(124F, 25F);
+            this.label20.StylePriority.UseBorders = false;
+            this.label20.StylePriority.UseFont = false;
+            this.label20.StylePriority.UsePadding = false;
+            this.label20.StylePriority.UseTextAlignment = false;
+            this.label20.Tag = "NS";
+            this.label20.Text = "DEALER";
+            this.label20.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // label21
+            // 
+            this.label21.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.label21.Font = new System.Drawing.Font("Times New Roman", 8.5F);
+            this.label21.LocationFloat = new DevExpress.Utils.PointFloat(626F, 421.0836F);
+            this.label21.Multiline = true;
+            this.label21.Name = "label21";
+            this.label21.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
+            this.label21.SizeF = new System.Drawing.SizeF(122F, 25F);
+            this.label21.StylePriority.UseBorders = false;
+            this.label21.StylePriority.UseFont = false;
+            this.label21.StylePriority.UsePadding = false;
+            this.label21.StylePriority.UseTextAlignment = false;
+            this.label21.Tag = "NS";
+            this.label21.Text = "CONTROLLER";
+            this.label21.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // FieldKH
+            // 
+            this.FieldKH.DataMember = "Table";
+            this.FieldKH.Expression = "Trim([ma_kh])+\' - \'+Trim([ten_kh])";
+            this.FieldKH.Name = "FieldKH";
+            // 
+            // FieldSoct0
+            // 
+            this.FieldSoct0.DataMember = "Table";
+            this.FieldSoct0.Expression = "\'Kèm theo: \'+[so_ct_goc]+\' chứng từ gốc: \'+[dien_giai_ct_goc]";
+            this.FieldSoct0.Name = "FieldSoct0";
+            // 
+            // FieldTKNo
+            // 
+            this.FieldTKNo.DataMember = "Table1";
+            this.FieldTKNo.Expression = "Trim([tk_i])+\' - \'+[ten_tk]";
+            this.FieldTKNo.Name = "FieldTKNo";
+            // 
+            // FieldTien
+            // 
+            this.FieldTien.DataMember = "Table1";
+            this.FieldTien.Expression = "Iif([thue_suat]>=0,[tien]  ,[tien]-[thue] )";
+            this.FieldTien.Name = "FieldTien";
+            // 
+            // xtraReport1
+            // 
+            this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
+                        this.topMarginBand1,
+                        this.detailBand1,
+                        this.bottomMarginBand1,
+                        this.ReportHeader,
+                        this.ReportFooter});
+            this.CalculatedFields.AddRange(new DevExpress.XtraReports.UI.CalculatedField[] {
+                        this.FieldKH,
+                        this.FieldSoct0,
+                        this.FieldTKNo,
+                        this.FieldTien});
+            this.Font = new System.Drawing.Font("Arial", 9F);
+            this.Margins = new System.Drawing.Printing.Margins(50, 27, 27, 27);
+            this.Name = "xtraReport1";
+            this.PageHeight = 1169;
+            this.PageWidth = 827;
+            this.PaperKind = System.Drawing.Printing.PaperKind.A4;
+            this.ScriptReferencesString = "..\\PROGRAM\\SysLib.dll";
+            this.Scripts.OnAfterPrint = "xtraReport1_AfterPrint";
+            this.ScriptsSource = resources.GetString("$this.ScriptsSource");
+            this.Version = "10.2";
+            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+        }
+    }
+}

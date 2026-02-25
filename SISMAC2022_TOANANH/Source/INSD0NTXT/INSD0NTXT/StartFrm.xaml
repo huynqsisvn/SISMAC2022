@@ -1,0 +1,54 @@
+<smc:Form x:Class="INSD0NTXT.StartFrm"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          Loaded="Form_Loaded" KeyDown="Form_KeyDown" Closed="Form_Closed" Name="TransactionFrm"
+          LanguageID="INSD0NTXT_1" Theme="Standard" ShowInTaskbar="true"
+          Title="Vao so du cong no phai thu dau ky" Height="185" Width="602" ResizeMode="NoResize">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" OnCancel="ConfirmGridView_OnCancel">
+    <Border BorderBrush="Gray" BorderThickness="0.5" Margin="12,12,12,0">
+      <smc:GridLayout Name="gridLayout" RowCount="3" RowHeights="25,25,25" ColumnCount="3" ColumnWidths="100,140,*"
+                      Margin="12,10,12,0">
+        <TextBlock Name="lbKho" VerticalAlignment="Center" Grid.ColumnSpan="1" HorizontalAlignment="Left">Mã kho</TextBlock>
+        <TextBlock Name="lbNgay_Ky1" Grid.Row="1" VerticalAlignment="Center" Grid.ColumnSpan="1"
+                   HorizontalAlignment="Left">Ngày</TextBlock>
+        <TextBlock Name="lbTenKho" Grid.Row="0" Grid.Column="2" Margin="12,2,0,0"/>
+        <smc:AutoCompleteTextBox LostFocus="txtTaiKhoan_LostFocus" Name="txtMaKho" ListID="dmkho" Grid.Column="1"
+                                 Margin="0,2.5,0,2.5" AllowEmty="true" TabIndex="1" CharacterCasing="Upper"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                 SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"/>
+        <TextBox Name="txtNgay_Ky1"  Grid.Column="1" Margin="0,2.5,0,2.5" Grid.Row="1"
+                 VerticalAlignment="Bottom"/>
+        <TextBlock Name="lblma_dvcs" Text="Mã ĐVCS" Grid.Row="2" Grid.Column="0" Margin="0,2"
+                   VerticalAlignment="Center"/>
+        <smc:AutoCompleteTextBox PreviewLostFocus="txtma_dvcs_PreviewLostFocus" Name="txtma_dvcs" AllowEmty="true"
+                                 AllowWrong="false" Grid.Column="1" Grid.Row="2" ListID="dmdvcs" LookupMode="true" TabIndex="30"
+                                 IsReadOnly="true" IsTabStop="false"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                 SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                 Text="{smc:BindingEx Path=M_MA_DVCS, ElementName=TransactionFrm}"/>
+        <TextBlock Name="lbTenDVCS" Grid.Row="2" Grid.Column="2" Margin="12,2,0,0"/>
+      </smc:GridLayout>
+    </Border>
+    <Canvas Grid.Row="1" Width="150" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,12,33">
+      <TextBlock Name="lblF5TraCuu" Text="F5 - Tra cứu" Width="150" HorizontalAlignment="Right"
+                 TextAlignment="Right"/>
+    </Canvas>
+  </smc:ConfirmGridView>
+</smc:Form>

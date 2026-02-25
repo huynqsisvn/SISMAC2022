@@ -1,0 +1,326 @@
+<Form>
+  <Object>
+    <id>SmktrbcLoc.Title</id>
+    <caption>Kiem tra so lieu khi bao cao sai lech</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.lblYear</id>
+    <caption>Năm</caption>
+    <vcaption />
+    <ecaption>Year</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.lblKy1</id>
+    <caption>Từ kỳ</caption>
+    <vcaption />
+    <ecaption>From period</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.lblKy2</id>
+    <caption>Đến kỳ</caption>
+    <vcaption />
+    <ecaption>To period</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.lblMa_dvcs</id>
+    <caption>Mã ĐVCS</caption>
+    <vcaption />
+    <ecaption>Unit code</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.txtTen_dvcs</id>
+    <caption>Công ty</caption>
+    <vcaption />
+    <ecaption>Company</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.lblBc</id>
+    <caption>Chọn báo cáo</caption>
+    <vcaption />
+    <ecaption>Report</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.Header</id>
+    <caption>Cdps</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.Header</id>
+    <caption>Cdkt</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblCdktCtr</id>
+    <caption>Chương trình kiểm tra:</caption>
+    <vcaption />
+    <ecaption>Program checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk1</id>
+    <caption>Kiểm tra các định khoản vào tài khoản tổng hợp</caption>
+    <vcaption />
+    <ecaption>Check entries  in ledger account</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk2</id>
+    <caption>Kiểm tra số lẻ phát sinh nợ, phát sinh có của VND</caption>
+    <vcaption />
+    <ecaption>Check off number of debit, credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk3</id>
+    <caption>Kiểm tra phát sinh nợ khác phát sinh có</caption>
+    <vcaption />
+    <ecaption>Check unequal debit/credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk4</id>
+    <caption>Kiểm tra tài khoản công nợ không nhập mã khách</caption>
+    <vcaption />
+    <ecaption>Accounts receivable/payable with no customer/supplier code</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk5</id>
+    <caption>Kiểm tra các bản ghi không hợp lệ trong các tệp số dư công nợ</caption>
+    <vcaption />
+    <ecaption>Check irregular records in AR/AP balance file</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk10</id>
+    <caption>Kiểm tra kết chuyển cuối kỳ các tài khoản đầu 5,6,7,8,9</caption>
+    <vcaption />
+    <ecaption>Check closing balance of accounts beginning with 5, 6, 7, 8, 9</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk14</id>
+    <caption>Kiểm tra tk có số dư nhưng không tham gia vào tính toán bất kỳ chỉ tiêu nào</caption>
+    <vcaption />
+    <ecaption>Check account having balance do not take part in calculating</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.CdktChk15</id>
+    <caption>Kiểm tra tk lưỡng tính chỉ được tính toán 1 vế, còn vế còn lại không khai báo trong tính toán</caption>
+    <vcaption />
+    <ecaption>Acounts with balances in 2 sides taking part in calculating by only 1 side</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblCdktKtr1</id>
+    <caption>- Kiểm tra tk trong Danh mục tài khoản không có trong danh mục tk theo QĐ 15 hay 48</caption>
+    <vcaption />
+    <ecaption>- Accounts in chart of accounts and off chart of accounts according to Decision no.15 or 48</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblCdktKtr2</id>
+    <caption>- Kiểm tra Bảng cân đối phát sinh phải cân</caption>
+    <vcaption />
+    <ecaption>- Check the balance of Trial Balance</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblCdktKtr3</id>
+    <caption>- Kiểm tra lại tk, công thức trong DBF mẫu</caption>
+    <vcaption />
+    <ecaption>- Check account and formula defined in dbf template.</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.lblCdpsCtr</id>
+    <caption>Chương trình kiểm tra:</caption>
+    <vcaption />
+    <ecaption>Program checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.CdpsChk1</id>
+    <caption>Kiểm tra các định khoản vào tài khoản tổng hợp</caption>
+    <vcaption />
+    <ecaption>Check entries in ledger account</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.CdpsChk2</id>
+    <caption>Kiểm tra số lẻ phát sinh nơ, phát sinh có của VND</caption>
+    <vcaption />
+    <ecaption>Check off number of debit, credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.CdpsChk3</id>
+    <caption>Kiểm tra phát sinh nợ khác phát sinh có</caption>
+    <vcaption />
+    <ecaption>Check unequal debit/credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.CdpsChk4</id>
+    <caption>Kiểm tra tài khoản công nợ không nhập mã khách</caption>
+    <vcaption />
+    <ecaption>Accounts receivable/payable with no customer/supplier code</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.CdpsChk5</id>
+    <caption>Kiểm tra các bản ghi không hợp lệ trong các tệp số dư công nợ</caption>
+    <vcaption />
+    <ecaption>Check irregular records in AR/AP balance file</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.lblCdpsNsd</id>
+    <caption>Người sử dụng cần kiểm tra:</caption>
+    <vcaption />
+    <ecaption>User checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdps.lblCdpsKtr1</id>
+    <caption>- Kiểm tra khai báo tài khoản sổ cái trong Danh mục tài khoản</caption>
+    <vcaption />
+    <ecaption>- Check ledger account defined in chart of accounts.</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblBc</id>
+    <caption>Chọn báo cáo</caption>
+    <vcaption>Chọn mẫu báo cáo</vcaption>
+    <ecaption>Select</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdkt.lblScgtNsd</id>
+    <caption>Người sử dụng cần kiểm tra:</caption>
+    <vcaption />
+    <ecaption>User checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.Header</id>
+    <caption>Scsk</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.lblScskCtr</id>
+    <caption>Chương trình kiểm tra:</caption>
+    <vcaption />
+    <ecaption>Program checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk1</id>
+    <caption>Kiểm tra các định khoản vào tài khoản tổng hợp</caption>
+    <vcaption />
+    <ecaption>Check entries in ledger account</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk2</id>
+    <caption>Kiểm tra số lẻ phát sinh nơ, phát sinh có của VND</caption>
+    <vcaption />
+    <ecaption>Check off number of debit, credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk6</id>
+    <caption>Kiểm tra chứng từ lệch giữa sổ cái và thẻ kho</caption>
+    <vcaption />
+    <ecaption>Check vouchers having differences beetwen GL and stock card</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk7</id>
+    <caption>Kiểm tra định khoản của tài khoản vật tư khác với khai báo trong Danh mục vật tư</caption>
+    <vcaption />
+    <ecaption>Check entries of inventory account</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk8</id>
+    <caption>Kiểm tra các bản ghi không hợp lệ trong tệp tồn kho đầu kỳ</caption>
+    <vcaption />
+    <ecaption>Check irregular records in opening-stock file</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk11</id>
+    <caption>Kiểm tra chứng từ hạch toán giữa sổ cái và thể kho</caption>
+    <vcaption />
+    <ecaption>Check vouchers transferring between GL and stock card</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scsk.ScskkChk12</id>
+    <caption>Kiểm tra chứng từ hạch toán của tài khoản vật tư</caption>
+    <vcaption />
+    <ecaption>Check vouchers of inventory accounts.</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.Header</id>
+    <caption>Scgt</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.lblScgtCtr</id>
+    <caption>Chương trình kiểm tra:</caption>
+    <vcaption />
+    <ecaption>Program checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.ScgtChk1</id>
+    <caption>Kiểm tra các định khoản vào tài khoản tổng hợp</caption>
+    <vcaption />
+    <ecaption>Check entries in ledger account</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.ScgtChk2</id>
+    <caption>Kiểm tra số lẻ phát sinh nơ, phát sinh có của VND</caption>
+    <vcaption />
+    <ecaption>Check off number of debit, credit amounts</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.ScgtChk9</id>
+    <caption>Kiểm tra chứng từ lệch giữa sổ cái và thuế GTGT</caption>
+    <vcaption />
+    <ecaption>Check vouchers having differences between GL and VAT</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.lblScgtNsd</id>
+    <caption>Người sử dụng cần kiểm tra:</caption>
+    <vcaption />
+    <ecaption>User checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.lblScgtKtr1</id>
+    <caption>- Kiểm tra những chứng từ có nhập hạch toán nhưng không nhập hoá đơn thuế</caption>
+    <vcaption />
+    <ecaption>- Check vouchers with recorded entries, without VAT invoice</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.lblScgtKtr2</id>
+    <caption>- Kiểm tra những chứng từ có nhập hoá đơn thuế (nhập ở phân hệ báo cáo thuế) nhưng không nhập hạch toán</caption>
+    <vcaption />
+    <ecaption>- Check vouchers with VAT invoices ( entered in Tax Reports Module), without recored entries</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Scgt.lblScgtKtr3</id>
+    <caption>- Kiểm tra những chứng từ hạch toán 1 kỳ, báo cáo thuế 1 kỳ khác</caption>
+    <vcaption />
+    <ecaption>- Check vouchers recorded in a period, VAT reported in another period.</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdntxt.Header</id>
+    <caption>Cdntxt</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdntxt.lblCdntxtCtr</id>
+    <caption>Chương trình kiểm tra:</caption>
+    <vcaption />
+    <ecaption>Program checks:</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.grpCon.tabCtrl.Cdntxt.CdntxtChk13</id>
+    <caption>Kiểm tra số lượng tồn theo NTXT lệch với tồn kho cuối kỳ</caption>
+    <vcaption />
+    <ecaption>Check difference between FIFO quantity and item closing balance.</ecaption>
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.lblBackup</id>
+    <caption>Sao lưu số liệu</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>SmktrbcLoc.lblBackup2</id>
+    <caption>0 - Không, 1 - Có</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+</Form>

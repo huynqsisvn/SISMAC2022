@@ -1,0 +1,96 @@
+<smr:FormFilter x:Class="SmDCHDVNPT.FrmFilter"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:local="clr-namespace:SmDCHDVNPT"
+                     xmlns:diagnostics="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:igEditors="http://infragistics.com/Editors"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:igWindows="http://infragistics.com/Windows"
+                     xmlns:sysData="clr-namespace:System.Data;assembly=System.Data"
+                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                     Loaded="TransactionFrm_Loaded" KeyDown="TransactionFrm_KeyDown" Closed="TransactionFrm_Closed"
+                     Name="TransactionFrm" LanguageID="SOBK1_0" Title="Bang ke doi chieu hoa don dien tu va phan mem ke toan" Height="345"
+                     Width="568" Theme="Standard" WindowStartupLocation="CenterScreen" ShowInTaskbar="true"
+                     ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="btnNhan_Click" OnCancel="btnHuy_Click" Height="Auto">
+        <FrameworkElement.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <smc:ExTabControl Name="TabInfor" Margin="12,12,12,0" Height="Auto">
+            <smc:ExTabItem Name="TabMain" Header="Thông tin chính">
+                <smc:GridLayout Name="GrdLayOut" Margin="8,0,8,8" ColumnCount="1" ColumnWidths="*" RowCount="3"
+                        RowHeights="210,4,*">
+                    <GroupBox Name="gbDKLoc" Grid.Row="0" Grid.Column="0" Style="{StaticResource TabGroupBoxStyle}"
+                    Header="Điều kiện lọc">
+                        <smc:GridLayout ColumnCount="5" ColumnWidths="100,140,12,*,140" RowCount="9" RowHeights="25,25,25,25,25,25,25,25,*">
+                            <TextBlock Name="lblMa_kn" Grid.ColumnSpan="1" Grid.Row="0" Text="Mã kết nối" Grid.Column="0"/>
+                            <smc:AutoCompleteTextBox PreviewLostFocus="txtMa_kn_PreviewLostFocus" x:Name="txtMa_kn" Grid.Column="1" Grid.Row="0"
+                                       TabIndex="10" AllowEmty="False" AllowWrong="False" ListID="user_vnpt"
+                                       ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                       SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                            <TextBlock Name="txtTen_kn" Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2"
+                         Style="{StaticResource ContentTextStyle}"/>
+
+                            <TextBlock Name="lblmau_so" Text="Mẫu số" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                            <TextBox Name="txtmau_so" Grid.Column="1" Grid.Row="1" TabIndex="20" IsTabStop="False" IsReadOnly="True"/>
+                            <TextBlock Name="lblky_hieu" Text="Ký hiệu" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+                            <TextBox Name="txtky_hieu" Grid.Column="1" Grid.Row="2" TabIndex="30" IsTabStop="False" IsReadOnly="True"/>
+
+                            <TextBlock Name="lblTuNgay" Text="Từ ngày" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                            <smc:DateTextBox Name="TxtStartDateTime" Grid.Column="1" Grid.Row="3" TabIndex="40" IsTabStop="true"
+                               Value="{smc:BindingEx Path=M_NGAY_CT1, ElementName=TransactionFrm}"/>
+                            <TextBlock Name="lblDenNgay" Text="Đến ngày" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"/>
+                            <smc:DateTextBox Name="TxtEndDateTime" Grid.Row="4" Grid.Column="1" TabIndex="50" IsTabStop="true"
+                               Value="{smc:BindingEx Path=M_NGAY_CT2, ElementName=TransactionFrm}"/>
+                            
+                            
+                            <TextBlock Name="lblSoCtBatDau" Text="C.từ từ số" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center"/>
+                            <smc:NumericTextBox
+                                 GotFocus="Txt_GotFocus" Name="txtSoCtBatDau" Mask="{}{number:0-9999999}"
+                                 ValueType="{x:Type sys:Int32}" Grid.Row="5" Grid.Column="1"
+                                    VerticalAlignment="Center"  TabIndex="60">
+                                <igEditors:ValueEditor.ValueConstraint>
+                                    <igEditors:ValueConstraint ValidateAsType="Integer32" MinInclusive="0" Nullable="False" MaxInclusive="9999999"/>
+                                </igEditors:ValueEditor.ValueConstraint>
+                            </smc:NumericTextBox>
+                            <TextBlock Name="lblSoCtKetThuc" Text="Đến số" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center"/>
+
+                            <smc:NumericTextBox
+                                 GotFocus="Txt_GotFocus" Name="txtSoCtKetThuc" Mask="{}{number:0-9999999}"
+                                 ValueType="{x:Type sys:Int32}" Grid.Row="6" Grid.Column="1"
+                                    VerticalAlignment="Center"  TabIndex="60">
+                                <igEditors:ValueEditor.ValueConstraint>
+                                    <igEditors:ValueConstraint ValidateAsType="Integer32" MinInclusive="0" Nullable="False" MaxInclusive="9999999"/>
+                                </igEditors:ValueEditor.ValueConstraint>
+                            </smc:NumericTextBox>
+                        </smc:GridLayout>
+                    </GroupBox>
+                </smc:GridLayout>
+            </smc:ExTabItem>
+        </smc:ExTabControl>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

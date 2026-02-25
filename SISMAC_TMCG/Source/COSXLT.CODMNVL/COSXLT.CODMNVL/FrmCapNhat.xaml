@@ -1,0 +1,167 @@
+<smc:Form x:Class="COSXLT.CODMNVL.FrmCapNhat"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:igDP="http://infragistics.com/DataPresenter"
+          xmlns:System="clr-namespace:System;assembly=mscorlib"
+          xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+          xmlns:diagnostics="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+          xmlns:sys="clr-namespace:System;assembly=mscorlib"
+          xmlns:igThemes="http://infragistics.com/Themes"
+          xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+          xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+          Loaded="Form_Loaded" KeyDown="Form_KeyDown" Closed="Form_Closed" Closing="Form_Closing"
+          Name="frmCapNhat" WindowStartupLocation="CenterScreen" LanguageID="COSXLT.CODMNVL_1"
+          Theme="Standard" Height="400" Width="790" ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smvc:BindingVisibility x:Key="VisibilityConverter"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Lan0"/>
+            <smc:CodeValueBindingObject x:Key="M_IP_SL" Text="#,0.000;-#,0.000"/>
+            <smc:EditModeBindingObject x:Key="IsInEditMode" IsEditMode="false"/>
+            <Style x:Key="TextBoxReadOnly" TargetType="{x:Type smc:NumericTextBox}">
+                <Setter Property="smc:NumericTextBox.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="smc:NumericTextBox.IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="AutoTextBoxReadOnly" TargetType="{x:Type smc:AutoCompleteTextBox}">
+                <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" OnCancel="ConfirmGridView_OnCancel" GotFocus="GridOkCancel_GotFocus"
+                       Name="GridOkCancel">
+        <smc:GridLayout Name="gridLayout00" RowCount="2" ColumnCount="1" RowHeights="80,*">
+            <GroupBox Name="groupMain" Grid.Row="0" Grid.RowSpan="1" Grid.Column="1" Grid.ColumnSpan="1"
+                Margin="12,5,12,0" Style="{StaticResource TabGroupBoxStyle}">
+                <smc:GridLayout Name="gridLayout10" RowCount="3" RowHeights="25,25,25" ColumnCount="4" ColumnWidths="100,140,12,*">
+                    <TextBlock Name="lblMaPx" Grid.Row="0" Text="Mã phân xưởng" VerticalAlignment="Center"
+                     HorizontalAlignment="Left"/>
+                    <smc:AutoCompleteTextBox PreviewLostFocus="txtMaPx_PreviewLostFocus" x:Name="txtMaPx" Grid.Column="1" Grid.Row="0"
+                                   TabIndex="1" AllowEmty="true" AllowWrong="false" CharacterCasing="Upper" ListID="dmpx"
+                                   Style="{StaticResource AutoTextBoxReadOnly}" Text="{smc:BindingEx Path=ma_px}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                    <TextBlock Name="lblTenPx" Grid.Row="0" Grid.Column="3"/>
+                    <TextBlock Name="lblMaSp" Grid.Row="1" Text="Mã sản phẩm" VerticalAlignment="Center"
+                     HorizontalAlignment="Left"/>
+                    <smc:AutoCompleteTextBox PreviewLostFocus="txtMaSp_PreviewLostFocus" x:Name="txtMaSp" Grid.Column="1" Grid.Row="1"
+                                   TabIndex="2" AllowEmty="false" AllowWrong="false" CharacterCasing="Upper" ListID="dmsp"
+                                   Style="{StaticResource AutoTextBoxReadOnly}" Text="{smc:BindingEx Path=ma_sp}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                    <TextBlock Name="lblTenSp" Grid.Row="1" Grid.Column="3"/>
+                </smc:GridLayout>
+            </GroupBox>
+            <GroupBox Name="grid1" Grid.Row="1" Grid.RowSpan="1" Grid.Column="1" Grid.ColumnSpan="1" Margin="12,5,12,0"
+                Style="{StaticResource TabGroupBoxStyle}">
+                <smc:GridLayout Name="gridLayout20" RowCount="2" ColumnCount="1" RowHeights="30,*" KeyboardNavigation.TabIndex="20"
+                        KeyboardNavigation.TabNavigation="Local">
+                    <TextBlock Name="tblHelper" Text="F4-Thêm, F8-Xóa" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                    <smc:DataGridView PreviewEditModeEnded="GrdCt_EditModeEnded" AddNewRecord="GrdCt_AddNewRecord"
+                            RecordDelete="GrdCt_RecordDelete" KeyUp="GrdCt_KeyUp" KeyDown="GrdCt_KeyDown" x:Name="GrdCt"
+                            IsVoucher="true" Grid.Row="1" TabIndex="20" Margin="0,0,0,2">
+                        <FrameworkElement.Resources>
+                            <DataTemplate x:Key="ControlSearchTK">
+                                <smc:AutoCompleteTextBox nRow="6" AllowEmty="false" AllowWrong="false" Style="{StaticResource AutoTextBoxReadOnly}"
+                                         IsBorderTextBox="false" ListID="dmvt"
+                                         ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                         SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                         Text="{smc:BindingEx Path=Value, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                            </DataTemplate>
+                        </FrameworkElement.Resources>
+                        <igDP:DataPresenterBase.FieldSettings>
+                            <igDP:FieldSettings AllowEdit="True"/>
+                        </igDP:DataPresenterBase.FieldSettings>
+                        <igDP:DataPresenterBase.FieldLayoutSettings>
+                            <igDP:FieldLayoutSettings HeaderPrefixAreaStyle="{StaticResource StyleHeaderPrefixArea}"
+                                        RecordSelectorStyle="{StaticResource StyleRecordSelector}" AutoGenerateFields="False"
+                                        AllowDelete="False"/>
+                        </igDP:DataPresenterBase.FieldLayoutSettings>
+                        <igDP:DataPresenterBase.FieldLayouts>
+                            <igDP:FieldLayout>
+                                <smc:NotEmptyField Name="ma_vt" Label="Mã vật tư" FixedLocation="FixedToNearEdge" Width="100">
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings AllowEdit="True" LabelTextAlignment="Center" AllowSummaries="False">
+                                            <igDP:FieldSettings.EditorStyle>
+                                                <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                    <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTK}"/>
+                                                    <Setter Property="Control.Template"
+                                  Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                </Style>
+                                            </igDP:FieldSettings.EditorStyle>
+                                        </igDP:FieldSettings>
+                                    </igDP:Field.Settings>
+                                </smc:NotEmptyField>
+                                <igDP:Field Label="Tên vật tư" Name="ten_vt" FixedLocation="FixedToNearEdge" Width="225">
+                                    <igDP:Field.Visibility>
+                                        <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANV">
+                                            <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                        </MultiBinding>
+                                    </igDP:Field.Visibility>
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                        EditAsType="{x:Type sys:String}"/>
+                                    </igDP:Field.Settings>
+                                </igDP:Field>
+                                <igDP:Field Label="Tên vật tư" Name="ten_vt2" FixedLocation="FixedToNearEdge" Width="225">
+                                    <igDP:Field.Visibility>
+                                        <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANE">
+                                            <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                        </MultiBinding>
+                                    </igDP:Field.Visibility>
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                        EditAsType="{x:Type sys:String}"/>
+                                    </igDP:Field.Settings>
+                                </igDP:Field>
+                                <igDP:Field Label="Ngày bắt đầu" Name="ngay_hl1" Width="120">
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings EditorType="{x:Type smc:DateTextBox}" LabelTextAlignment="Center"/>
+                                    </igDP:Field.Settings>
+                                </igDP:Field>
+                                <igDP:Field Label="Ngày kết thúc" Name="ngay_hl2" Width="120">
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings EditorType="{x:Type smc:DateTextBox}" LabelTextAlignment="Center"/>
+                                    </igDP:Field.Settings>
+                                </igDP:Field>
+                                <igDP:Field Label="SL định mức" Name="sl_dm" Width="100">
+                                    <igDP:Field.Settings>
+                                        <igDP:FieldSettings LabelTextAlignment="Center" AllowSummaries="False">
+                                            <igDP:FieldSettings.EditorStyle>
+                                                <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                    <Setter Property="smc:NumericTextBox.Format"
+                                  Value="{Binding Path=Text, Source={StaticResource M_IP_SL}, Mode=OneWay}"/>
+                                                </Style>
+                                            </igDP:FieldSettings.EditorStyle>
+                                        </igDP:FieldSettings>
+                                    </igDP:Field.Settings>
+                                </igDP:Field>
+                            </igDP:FieldLayout>
+                        </igDP:DataPresenterBase.FieldLayouts>
+                    </smc:DataGridView>
+                </smc:GridLayout>
+            </GroupBox>
+        </smc:GridLayout>
+    </smc:ConfirmGridView>
+</smc:Form>

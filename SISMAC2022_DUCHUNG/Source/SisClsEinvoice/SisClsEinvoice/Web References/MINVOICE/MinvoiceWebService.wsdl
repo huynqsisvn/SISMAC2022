@@ -1,0 +1,1573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceVmd">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceVmdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceVmdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceSaveSign">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceSaveSignResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceSaveSignResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceSse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="signType" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceSseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceSseResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdjustInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeOfAdjustment" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdjustInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdjustInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancelInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlData" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pass" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="linkWs" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateCustomerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceNumberByDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tuNgay" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="denNgay" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceNumberByDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceNumberByDateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DownloadPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdfBase64">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdfBase64Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DownloadPdfBase64Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadXmlBase64">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadXmlBase64Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DownloadXmlBase64Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceConvertFont">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceConvertFontResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceConvertFontResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateInvoiceConvertFont">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateInvoiceConvertFontResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateInvoiceConvertFontResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdjustInvoiceConvertFont">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeOfAdjustment" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdjustInvoiceConvertFontResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdjustInvoiceConvertFontResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoiceConvertFont">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoiceConvertFontResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancelInvoiceConvertFontResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerConvertFont">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlData" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pass" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="linkWs" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="typeFont" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerConvertFontResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateCustomerConvertFontResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTbph">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTbphResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTbphResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceByIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="listId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByKeyApi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyBravo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByKeyApiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceBravoByKeyApiResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByFKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByFKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceBravoByFKeyResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tuNgay" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="denNgay" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceBravoByDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceBravoByDateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceIPos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceIPosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceIPosResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceAugges">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoiceAuggesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoiceAuggesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SignInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="listId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SignInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SignInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubstituteInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idOfInvoiceAdjment" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubstituteInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubstituteInvoiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceNumberByDate78">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tuNgay" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="denNgay" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInvoiceNumberByDate78Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInvoiceNumberByDate78Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdf78">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="invoiceNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadPdf78Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DownloadPdf78Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoice78">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateInvoice78Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateInvoice78Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoice78">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mst" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="passWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mauSo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kyHieu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelInvoice78Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancelInvoice78Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoice" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoice" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceVmdSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceVmd" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceVmdSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceVmdResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSaveSignSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceSaveSign" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSaveSignSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceSaveSignResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSseSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceSse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceSseSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceSseResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateInvoice" />
+  </wsdl:message>
+  <wsdl:message name="UpdateInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdjustInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:AdjustInvoice" />
+  </wsdl:message>
+  <wsdl:message name="AdjustInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:AdjustInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:CancelInvoice" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:CancelInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomer" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceNumberByDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceNumberByDate" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceNumberByDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceNumberByDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadPdf" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdfBase64SoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadPdfBase64" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdfBase64SoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadPdfBase64Response" />
+  </wsdl:message>
+  <wsdl:message name="DownloadXmlBase64SoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadXmlBase64" />
+  </wsdl:message>
+  <wsdl:message name="DownloadXmlBase64SoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadXmlBase64Response" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceConvertFontSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceConvertFont" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceConvertFontSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceConvertFontResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateInvoiceConvertFontSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateInvoiceConvertFont" />
+  </wsdl:message>
+  <wsdl:message name="UpdateInvoiceConvertFontSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateInvoiceConvertFontResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdjustInvoiceConvertFontSoapIn">
+    <wsdl:part name="parameters" element="tns:AdjustInvoiceConvertFont" />
+  </wsdl:message>
+  <wsdl:message name="AdjustInvoiceConvertFontSoapOut">
+    <wsdl:part name="parameters" element="tns:AdjustInvoiceConvertFontResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoiceConvertFontSoapIn">
+    <wsdl:part name="parameters" element="tns:CancelInvoiceConvertFont" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoiceConvertFontSoapOut">
+    <wsdl:part name="parameters" element="tns:CancelInvoiceConvertFontResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerConvertFontSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerConvertFont" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerConvertFontSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerConvertFontResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTbphSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTbph" />
+  </wsdl:message>
+  <wsdl:message name="GetTbphSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTbphResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceById" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListInvoice" />
+  </wsdl:message>
+  <wsdl:message name="GetListInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByKeyApiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByKeyApi" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByKeyApiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByKeyApiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByFKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByFKey" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByFKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByFKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByDate" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceBravoByDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceBravoByDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceIPosSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceIPos" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceIPosSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceIPosResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteInvoice" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceAuggesSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceAugges" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoiceAuggesSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoiceAuggesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SignInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:SignInvoice" />
+  </wsdl:message>
+  <wsdl:message name="SignInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:SignInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubstituteInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:SubstituteInvoice" />
+  </wsdl:message>
+  <wsdl:message name="SubstituteInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:SubstituteInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceNumberByDate78SoapIn">
+    <wsdl:part name="parameters" element="tns:GetInvoiceNumberByDate78" />
+  </wsdl:message>
+  <wsdl:message name="GetInvoiceNumberByDate78SoapOut">
+    <wsdl:part name="parameters" element="tns:GetInvoiceNumberByDate78Response" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdf78SoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadPdf78" />
+  </wsdl:message>
+  <wsdl:message name="DownloadPdf78SoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadPdf78Response" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoice78SoapIn">
+    <wsdl:part name="parameters" element="tns:CreateInvoice78" />
+  </wsdl:message>
+  <wsdl:message name="CreateInvoice78SoapOut">
+    <wsdl:part name="parameters" element="tns:CreateInvoice78Response" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoice78SoapIn">
+    <wsdl:part name="parameters" element="tns:CancelInvoice78" />
+  </wsdl:message>
+  <wsdl:message name="CancelInvoice78SoapOut">
+    <wsdl:part name="parameters" element="tns:CancelInvoice78Response" />
+  </wsdl:message>
+  <wsdl:portType name="MinvoiceWebServiceSoap">
+    <wsdl:operation name="GetInvoice">
+      <wsdl:input message="tns:GetInvoiceSoapIn" />
+      <wsdl:output message="tns:GetInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice">
+      <wsdl:input message="tns:CreateInvoiceSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceVmd">
+      <wsdl:input message="tns:CreateInvoiceVmdSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceVmdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSaveSign">
+      <wsdl:input message="tns:CreateInvoiceSaveSignSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceSaveSignSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSse">
+      <wsdl:input message="tns:CreateInvoiceSseSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceSseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoice">
+      <wsdl:input message="tns:UpdateInvoiceSoapIn" />
+      <wsdl:output message="tns:UpdateInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoice">
+      <wsdl:input message="tns:AdjustInvoiceSoapIn" />
+      <wsdl:output message="tns:AdjustInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice">
+      <wsdl:input message="tns:CancelInvoiceSoapIn" />
+      <wsdl:output message="tns:CancelInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <wsdl:input message="tns:UpdateCustomerSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate">
+      <wsdl:input message="tns:GetInvoiceNumberByDateSoapIn" />
+      <wsdl:output message="tns:GetInvoiceNumberByDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf">
+      <wsdl:input message="tns:DownloadPdfSoapIn" />
+      <wsdl:output message="tns:DownloadPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdfBase64">
+      <wsdl:input message="tns:DownloadPdfBase64SoapIn" />
+      <wsdl:output message="tns:DownloadPdfBase64SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadXmlBase64">
+      <wsdl:input message="tns:DownloadXmlBase64SoapIn" />
+      <wsdl:output message="tns:DownloadXmlBase64SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceConvertFont">
+      <wsdl:input message="tns:CreateInvoiceConvertFontSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceConvertFontSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoiceConvertFont">
+      <wsdl:input message="tns:UpdateInvoiceConvertFontSoapIn" />
+      <wsdl:output message="tns:UpdateInvoiceConvertFontSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoiceConvertFont">
+      <wsdl:input message="tns:AdjustInvoiceConvertFontSoapIn" />
+      <wsdl:output message="tns:AdjustInvoiceConvertFontSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoiceConvertFont">
+      <wsdl:input message="tns:CancelInvoiceConvertFontSoapIn" />
+      <wsdl:output message="tns:CancelInvoiceConvertFontSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerConvertFont">
+      <wsdl:input message="tns:UpdateCustomerConvertFontSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerConvertFontSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTbph">
+      <wsdl:input message="tns:GetTbphSoapIn" />
+      <wsdl:output message="tns:GetTbphSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceById">
+      <wsdl:input message="tns:GetInvoiceByIdSoapIn" />
+      <wsdl:output message="tns:GetInvoiceByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListInvoice">
+      <wsdl:input message="tns:GetListInvoiceSoapIn" />
+      <wsdl:output message="tns:GetListInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByKeyApi">
+      <wsdl:input message="tns:GetInvoiceBravoByKeyApiSoapIn" />
+      <wsdl:output message="tns:GetInvoiceBravoByKeyApiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByFKey">
+      <wsdl:input message="tns:GetInvoiceBravoByFKeySoapIn" />
+      <wsdl:output message="tns:GetInvoiceBravoByFKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByDate">
+      <wsdl:input message="tns:GetInvoiceBravoByDateSoapIn" />
+      <wsdl:output message="tns:GetInvoiceBravoByDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceIPos">
+      <wsdl:input message="tns:CreateInvoiceIPosSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceIPosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <wsdl:input message="tns:DeleteInvoiceSoapIn" />
+      <wsdl:output message="tns:DeleteInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceAugges">
+      <wsdl:input message="tns:CreateInvoiceAuggesSoapIn" />
+      <wsdl:output message="tns:CreateInvoiceAuggesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SignInvoice">
+      <wsdl:input message="tns:SignInvoiceSoapIn" />
+      <wsdl:output message="tns:SignInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubstituteInvoice">
+      <wsdl:input message="tns:SubstituteInvoiceSoapIn" />
+      <wsdl:output message="tns:SubstituteInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate78">
+      <wsdl:input message="tns:GetInvoiceNumberByDate78SoapIn" />
+      <wsdl:output message="tns:GetInvoiceNumberByDate78SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf78">
+      <wsdl:input message="tns:DownloadPdf78SoapIn" />
+      <wsdl:output message="tns:DownloadPdf78SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice78">
+      <wsdl:input message="tns:CreateInvoice78SoapIn" />
+      <wsdl:output message="tns:CreateInvoice78SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice78">
+      <wsdl:input message="tns:CancelInvoice78SoapIn" />
+      <wsdl:output message="tns:CancelInvoice78SoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MinvoiceWebServiceSoap" type="tns:MinvoiceWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetInvoice">
+      <soap:operation soapAction="http://tempuri.org/GetInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceVmd">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceVmd" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSaveSign">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceSaveSign" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSse">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceSse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoice">
+      <soap:operation soapAction="http://tempuri.org/UpdateInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoice">
+      <soap:operation soapAction="http://tempuri.org/AdjustInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice">
+      <soap:operation soapAction="http://tempuri.org/CancelInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceNumberByDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf">
+      <soap:operation soapAction="http://tempuri.org/DownloadPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdfBase64">
+      <soap:operation soapAction="http://tempuri.org/DownloadPdfBase64" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadXmlBase64">
+      <soap:operation soapAction="http://tempuri.org/DownloadXmlBase64" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceConvertFont">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoiceConvertFont">
+      <soap:operation soapAction="http://tempuri.org/UpdateInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoiceConvertFont">
+      <soap:operation soapAction="http://tempuri.org/AdjustInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoiceConvertFont">
+      <soap:operation soapAction="http://tempuri.org/CancelInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerConvertFont">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerConvertFont" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTbph">
+      <soap:operation soapAction="http://tempuri.org/GetTbph" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceById">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListInvoice">
+      <soap:operation soapAction="http://tempuri.org/GetListInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByKeyApi">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceBravoByKeyApi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByFKey">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceBravoByFKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByDate">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceBravoByDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceIPos">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceIPos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <soap:operation soapAction="http://tempuri.org/DeleteInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceAugges">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoiceAugges" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SignInvoice">
+      <soap:operation soapAction="http://tempuri.org/SignInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubstituteInvoice">
+      <soap:operation soapAction="http://tempuri.org/SubstituteInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate78">
+      <soap:operation soapAction="http://tempuri.org/GetInvoiceNumberByDate78" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf78">
+      <soap:operation soapAction="http://tempuri.org/DownloadPdf78" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice78">
+      <soap:operation soapAction="http://tempuri.org/CreateInvoice78" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice78">
+      <soap:operation soapAction="http://tempuri.org/CancelInvoice78" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MinvoiceWebServiceSoap12" type="tns:MinvoiceWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetInvoice">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceVmd">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceVmd" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSaveSign">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceSaveSign" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceSse">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceSse" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoice">
+      <soap12:operation soapAction="http://tempuri.org/UpdateInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoice">
+      <soap12:operation soapAction="http://tempuri.org/AdjustInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice">
+      <soap12:operation soapAction="http://tempuri.org/CancelInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceNumberByDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf">
+      <soap12:operation soapAction="http://tempuri.org/DownloadPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdfBase64">
+      <soap12:operation soapAction="http://tempuri.org/DownloadPdfBase64" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadXmlBase64">
+      <soap12:operation soapAction="http://tempuri.org/DownloadXmlBase64" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceConvertFont">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateInvoiceConvertFont">
+      <soap12:operation soapAction="http://tempuri.org/UpdateInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustInvoiceConvertFont">
+      <soap12:operation soapAction="http://tempuri.org/AdjustInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoiceConvertFont">
+      <soap12:operation soapAction="http://tempuri.org/CancelInvoiceConvertFont" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerConvertFont">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomerConvertFont" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTbph">
+      <soap12:operation soapAction="http://tempuri.org/GetTbph" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceById">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListInvoice">
+      <soap12:operation soapAction="http://tempuri.org/GetListInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByKeyApi">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceBravoByKeyApi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByFKey">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceBravoByFKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceBravoByDate">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceBravoByDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceIPos">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceIPos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <soap12:operation soapAction="http://tempuri.org/DeleteInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoiceAugges">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoiceAugges" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SignInvoice">
+      <soap12:operation soapAction="http://tempuri.org/SignInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubstituteInvoice">
+      <soap12:operation soapAction="http://tempuri.org/SubstituteInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoiceNumberByDate78">
+      <soap12:operation soapAction="http://tempuri.org/GetInvoiceNumberByDate78" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadPdf78">
+      <soap12:operation soapAction="http://tempuri.org/DownloadPdf78" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateInvoice78">
+      <soap12:operation soapAction="http://tempuri.org/CreateInvoice78" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelInvoice78">
+      <soap12:operation soapAction="http://tempuri.org/CancelInvoice78" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MinvoiceWebService">
+    <wsdl:port name="MinvoiceWebServiceSoap" binding="tns:MinvoiceWebServiceSoap">
+      <soap:address location="http://webservice.minvoice.vn/MinvoiceWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MinvoiceWebServiceSoap12" binding="tns:MinvoiceWebServiceSoap12">
+      <soap12:address location="http://webservice.minvoice.vn/MinvoiceWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

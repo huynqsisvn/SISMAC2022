@@ -1,0 +1,40 @@
+<smc:Form x:Class="Arttpb.ArttpbF3"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          x:Name="FrmArttpbF3" LanguageID="Arttpb_0" EscToClose="true" Title="Phan bo" Height="160"
+          Width="668" ResizeMode="CanMinimize">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+        <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <smc:NegativeConverter x:Key="mau_bcConverter"/>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk">
+    <GroupBox Name="gbF3" Grid.Row="0" Grid.Column="1" Margin="12,4,12,0">
+      <smc:GridLayout RowCount="3" RowHeights="25,25,0" ColumnCount="5" ColumnWidths="160,140,90,140, *">
+        <TextBlock Name="lblCl_tt_nt" Grid.Row="0" Grid.Column="0" Text="Số tiền còn phải thu"/>
+        <smc:NumericTextBox GotFocus="txtNum_GotFocus" LostFocus="txtLostFocus" Name="txtTien_con_pt" Grid.Column="1"
+                            Grid.Row="0" IsReadOnly="true"
+                            Value="{Binding Cl_tt_nt, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+        <TextBlock Grid.Row="0" Grid.Column="2" Margin="12, 0, 0, 0"
+                   Text="{Binding Ma_nt_hd, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+        <TextBlock Name="lblTt_dn_nt" Grid.Row="1" Grid.Column="0" Text="Số tiền thanh toán"/>
+        <smc:NumericTextBox GotFocus="txtNum_GotFocus" LostFocus="txtLostFocus"
+                            PreviewLostKeyboardFocus="txtTien_tt_PreviewLostKeyboardFocus" Name="txtTien_tt" Grid.Column="1"
+                            Grid.Row="1"
+                            Value="{Binding Tt_dn_nt, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+      </smc:GridLayout>
+    </GroupBox>
+  </smc:ConfirmGridView>
+</smc:Form>

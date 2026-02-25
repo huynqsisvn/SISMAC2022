@@ -1,0 +1,40 @@
+<smc:GridLayout x:Class="POImexInv.Componentes.InfoKySo"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:smc="http://sis.vn/SasControls">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="GrdThoitslayout20" RowCount="9" ColumnCount="6" RowHeights="25,25,25,25,25,25,25,25,25"
+                  ColumnWidths="140,140,*,12,100,140" ColumnSpan="3">
+        <TextBlock Name="tbCks_nguoi_ban" Text="CKS người bán"/>
+        <TextBox x:Name="txtCks_nguoi_ban" Grid.Column="1" Grid.ColumnSpan="2" IsReadOnly="true"
+             Text="{smc:BindingEx cks_nguoi_ban}"/>
+        <TextBlock Name="tblNgay_ks_ban" Grid.Column="4" Text="Ngày ký số" Style="{StaticResource ContentTextStyle}"/>
+        <smc:DateTextBox x:Name="txtNgay_ks_ban" Grid.Column="5" AllowEmpty="false" IsReadOnly="true"
+                     Value="{smc:BindingEx Path=ngay_ks_ban}"/>
+        <TextBlock Name="tbCks_cqt" Text="CKS cơ quan thuế" Grid.Row="1"/>
+        <TextBox x:Name="txtCks_cqt" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2" IsReadOnly="true"
+             Text="{smc:BindingEx cks_cqt}"/>
+        <TextBlock Name="tblNgay_ks_cqt" Grid.Row="1" Grid.Column="4" Text="Ngày ký số"
+               Style="{StaticResource ContentTextStyle}"/>
+        <smc:DateTextBox x:Name="txtNgay_ks_cqt" Grid.Row="1" Grid.Column="5" AllowEmpty="false" IsReadOnly="true"
+                     Value="{smc:BindingEx Path=ngay_ks_cqt}"/>
+    </smc:GridLayout>
+</smc:GridLayout>

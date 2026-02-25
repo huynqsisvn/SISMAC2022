@@ -1,0 +1,213 @@
+<?xml version="1.0" standalone="yes"?>
+<Form>
+  <Object>
+    <id>415</id>
+    <caption>"Có chắc chắn in tất cả các chứng từ đã được lọc ?"</caption>
+    <vcaption>Có chắc chắn in tất cả các chứng từ đã được lọc ?</vcaption>
+    <ecaption>Are you sure you want to print all filtered vouchers?</ecaption>
+  </Object>
+  <Object>
+    <id>420</id>
+    <caption>"Không có dữ liệu!"</caption>
+    <vcaption>Không có dữ liệu!</vcaption>
+    <ecaption>There is no data!</ecaption>
+  </Object>
+  <Object>
+    <id>425</id>
+    <caption>"Ngày hạch toán phải sau ngày khóa sổ!"</caption>
+    <vcaption>Ngày hạch toán phải sau ngày khóa sổ!</vcaption>
+    <ecaption>General ledger date must be after closing date!</ecaption>
+  </Object>
+  <Object>
+    <id>430</id>
+    <caption>"Chưa vào mã khách hàng!"</caption>
+    <vcaption>Chưa vào mã khách hàng!</vcaption>
+    <ecaption>Enter customer  identification, please!</ecaption>
+  </Object>
+  <Object>
+    <id>435</id>
+    <caption>"Chưa vào ngày hạch toán!"</caption>
+    <vcaption>Chưa vào ngày hạch toán!</vcaption>
+    <ecaption>Enter general ledger date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>440</id>
+    <caption>"Chưa vào số chứng từ!"</caption>
+    <vcaption>Chưa vào số chứng từ!</vcaption>
+    <ecaption>Enter voucher no., please!</ecaption>
+  </Object>
+  <Object>
+    <id>455</id>
+    <caption>"Chưa vào chi tiết vật tư không lưu được!"</caption>
+    <vcaption>Chưa vào chi tiết vật tư không lưu được!</vcaption>
+    <ecaption>You have not entered item details, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>460</id>
+    <caption>"Chưa vào chi tiết vật tư không lưu được!"</caption>
+    <vcaption>Chưa vào chi tiết vật tư không lưu được!</vcaption>
+    <ecaption>You have not entered item details, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>465</id>
+    <caption>"Chưa vào tk nợ!"</caption>
+    <vcaption>Chưa vào tài khoản nợ!</vcaption>
+    <ecaption>Enter debit account, please!</ecaption>
+  </Object>
+  <Object>
+    <id>470</id>
+    <caption>"Chưa vào tk có!"</caption>
+    <vcaption>Chưa vào tài khoản có!</vcaption>
+    <ecaption>Enter credit account, please!</ecaption>
+  </Object>
+  <Object>
+    <id>475</id>
+    <caption>"Vật tư tính tồn kho theo phương pháp NTXT không được nhập số lượng = 0!"</caption>
+    <vcaption>Vật tư tính tồn kho theo phương pháp NTXT không được nhập số lượng = 0!</vcaption>
+    <ecaption>Item with FIFO costing is not allowed to receive zero quantity!</ecaption>
+  </Object>
+  <Object>
+    <id>490</id>
+    <caption>"Chưa vào chi tiết vật tư không lưu được!"</caption>
+    <vcaption>Chưa vào chi tiết vật tư không lưu được!</vcaption>
+    <ecaption>You have not entered item details, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>495</id>
+    <caption>"Lưu không thành công kiểm tra lại dữ liệu!"</caption>
+    <vcaption>Lưu không thành công kiểm tra lại dữ liệu!</vcaption>
+    <ecaption>Save failed, check data please!</ecaption>
+  </Object>
+  <Object>
+    <id>500</id>
+    <caption>"Có chứng từ trùng số. Số cuối cùng là: " + "[" + GetLastSoct(StartUp.SysObj txtMa_qs.Text).Trim() + "]" + ". Có lưu chứng từ này không?"</caption>
+    <vcaption>Có chứng từ trùng số. Số cuối cùng là: [0]. Có lưu chứng từ này không?</vcaption>
+    <ecaption>Voucher number is duplicated. The last used number is:[0]. Do you want to save?</ecaption>
+  </Object>
+  <Object>
+    <id>505</id>
+    <caption>"Số chứng từ đã tồn tại!"</caption>
+    <vcaption>Số chứng từ đã tồn tại!</vcaption>
+    <ecaption>Voucher number has already existed!</ecaption>
+  </Object>
+  <Object>
+    <id>510</id>
+    <caption>"Tk nợ là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản nợ là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Debit account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>515</id>
+    <caption>"Tk có là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản có là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Credit account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>525</id>
+    <caption>"Ngày lập chứng từ khác với ngày hạch toán!"</caption>
+    <vcaption>Ngày lập chứng từ khác với ngày hạch toán!</vcaption>
+    <ecaption>Voucher date different general ledger date!</ecaption>
+  </Object>
+  <Object>
+    <id>530</id>
+    <caption>"Vật tư tính tồn kho theo phương pháp NTXT không được nhập số lượng = 0!"</caption>
+    <vcaption>Vật tư tính tồn kho theo phương pháp NTXT không được nhập số lượng = 0!</vcaption>
+    <ecaption>Item with FIFO costing is not allowed to receive zero quantity!</ecaption>
+  </Object>
+  <Object>
+    <id>535</id>
+    <caption>"Chưa nhập mã vật tư!"</caption>
+    <vcaption>Chưa nhập mã vật tư!</vcaption>
+    <ecaption>Enter material code, please!</ecaption>
+  </Object>
+  <Object>
+    <id>540</id>
+    <caption>"Không có phiếu xuất cho vật tư này!"</caption>
+    <vcaption>Không có phiếu xuất cho vật tư này!</vcaption>
+    <ecaption>No issue note available for this item!</ecaption>
+  </Object>
+  <Object>
+    <id>545</id>
+    <caption>"Không có phiếu xuất cho vật tư này!"</caption>
+    <vcaption>Không có phiếu xuất cho vật tư này!</vcaption>
+    <ecaption>No issue note available for this item!</ecaption>
+  </Object>
+  <Object>
+    <id>550</id>
+    <caption>"Có xóa dòng ghi hiện thời không?"</caption>
+    <vcaption>Có xóa dòng ghi hiện thời không?</vcaption>
+    <ecaption>Do you want to delete current record?</ecaption>
+  </Object>
+  <Object>
+    <id>555</id>
+    <caption>"Ngày chứng từ mới không hợp lệ!"</caption>
+    <vcaption>Ngày chứng từ mới không hợp lệ!</vcaption>
+    <ecaption>New voucher date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>560</id>
+    <caption>"Ngày chứng từ cũ phải sau ngày khóa sổ!"</caption>
+    <vcaption>Ngày chứng từ cũ phải sau ngày khóa sổ!</vcaption>
+    <ecaption>Date of previous voucher must be after closing date!</ecaption>
+  </Object>
+  <Object>
+    <id>565</id>
+    <caption>"Ngày chứng từ mới phải sau ngày khóa sổ!"</caption>
+    <vcaption>Ngày chứng từ mới phải sau ngày khóa sổ!</vcaption>
+    <ecaption>New voucher date must be after closing date!</ecaption>
+  </Object>
+  <Object>
+    <id>570</id>
+    <caption>"Ngày chứng từ mới không hợp lệ!"</caption>
+    <vcaption>Ngày chứng từ mới không hợp lệ!</vcaption>
+    <ecaption>New voucher date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>575</id>
+    <caption>"Ngày chứng từ mới phải sau ngày mở sổ!"</caption>
+    <vcaption>Ngày chứng từ mới phải sau ngày mở sổ!</vcaption>
+    <ecaption>New voucher date must be after opening date!</ecaption>
+  </Object>
+  <Object>
+    <id>580</id>
+    <caption>"Có " + "[" + n + "]" + " chứng từ. Tổng phát sinh  " + "[" + _tongPsNT + "]" + " / " + "[" + tongPsVND + "]"</caption>
+    <vcaption>Có [0] chứng từ. Tổng phát sinh [1] / [2]</vcaption>
+    <ecaption>There are [0] voucher(s). Total amount: [1] / [2]</ecaption>
+  </Object>
+  <Object>
+    <id>585</id>
+    <caption>"Không có chứng từ nào như vậy! "</caption>
+    <vcaption>Không có chứng từ nào như vậy!</vcaption>
+    <ecaption>No voucher available!</ecaption>
+  </Object>
+  <Object>
+    <id>590</id>
+    <caption>"Ngày lọc chứng từ không hợp lệ!"</caption>
+    <vcaption>Ngày lọc chứng từ không hợp lệ!</vcaption>
+    <ecaption>Filter date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>595</id>
+    <caption>"Ngày lọc chứng từ không hợp lệ!"</caption>
+    <vcaption>Ngày lọc chứng từ không hợp lệ!</vcaption>
+    <ecaption>Filter date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>600</id>
+    <caption>"Chưa khai báo command hoặc command ngầm định sai!"</caption>
+    <vcaption>Chưa khai báo command hoặc command ngầm định sai!</vcaption>
+    <ecaption>You have not declared comand or incorrect default command!</ecaption>
+  </Object>
+  <Object>
+    <id>605</id>
+    <caption>"Chưa khai báo chứng từ hoặc chứng từ ngầm dịnh sai!"</caption>
+    <vcaption>Chưa khai báo chứng từ hoặc chứng từ ngầm dịnh sai!</vcaption>
+    <ecaption>Voucher doesnot exist or incorrect default voucher!</ecaption>
+  </Object>
+  <Object>
+    <id>476</id>
+    <caption>Chưa có số lượng nhập kho!</caption>
+    <vcaption>Chưa có số lượng nhập kho!</vcaption>
+    <ecaption>No quantity in stock!</ecaption>
+  </Object>
+</Form>

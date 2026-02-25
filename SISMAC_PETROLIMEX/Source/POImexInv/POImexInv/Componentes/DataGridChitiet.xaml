@@ -1,0 +1,142 @@
+<smc:GridLayout x:Class="POImexInv.Componentes.DataGridChitiet"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:System="clr-namespace:System;assembly=mscorlib"
+                xmlns:smc="http://sis.vn/SasControls"
+                xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+                xmlns:igDP="http://infragistics.com/DataPresenter">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smvc:BindingVisibility x:Key="VisibilityConverter"/>
+            <smvc:FormatMaskNumberConverter x:Key="MaskNumeric"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Lan0"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Ma_nt0"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:DataGridView x:Name="GrdCt" IsVoucher="true" Grid.Row="1" Margin="0,0,0,0" Tag="False">
+        <igDP:DataPresenterBase.FieldSettings>
+            <igDP:FieldSettings AllowEdit="False" AllowRecordFiltering="False" SummaryDisplayArea="BottomFixed"/>
+        </igDP:DataPresenterBase.FieldSettings>
+        <igDP:DataPresenterBase.FieldLayoutSettings>
+            <igDP:FieldLayoutSettings HeaderPrefixAreaStyle="{StaticResource StyleHeaderPrefixArea}"
+                                RecordSelectorStyle="{StaticResource StyleRecordSelector}" AutoGenerateFields="False"
+                                FilterRecordLocation="OnTop" RecordSelectorExtent="45" AllowRecordFixing="Top" AllowDelete="False"/>
+        </igDP:DataPresenterBase.FieldLayoutSettings>
+        <igDP:DataPresenterBase.FieldLayouts>
+            <igDP:FieldLayout>
+                <igDP:FieldLayout.SummaryDefinitions>
+                    <smc:ExSummaryDefinition SourceFieldName="tien0" Calculator="Sum"
+                                   Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                    <smc:ExSummaryDefinition SourceFieldName="ck" Calculator="Sum"
+                                   Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                </igDP:FieldLayout.SummaryDefinitions>
+                <igDP:Field Name="ma_vt_inv" Label="Mã vt ncc" FixedLocation="FixedToNearEdge" Width="100">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"/>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Tên vật tư" Name="ten_vt_inv" FixedLocation="FixedToNearEdge" Width="250">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                EditAsType="{x:Type System:String}"/>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Tính chất" Name="tinh_chat" Width="70">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                EditAsType="{x:Type System:String}"/>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Đvt" Name="dvt_inv" Width="60">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                EditAsType="{x:Type System:String}"/>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Số lượng" Name="so_luong" Width="80">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}">
+                                    <Setter Property="Format"
+                          Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                </Style>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Đơn giá" Name="gia0" Width="130">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}">
+                                    <Setter Property="Format"
+                          Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_GIA_NT}"/>
+                                </Style>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Thành tiền" Name="tien0" Width="130">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="True">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}">
+                                    <Setter Property="Format"
+                          Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                </Style>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Tỷ lệ ck" Name="tl_ck" Width="100">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" EditAsType="{x:Type System:Decimal}">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}"/>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Tiền ck" Name="ck" Width="130">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="True">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}">
+                                    <Setter Property="Format"
+                          Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                </Style>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+                <igDP:Field Label="Thuế suất" Name="thue_suati" Width="100">
+                    <igDP:Field.Settings>
+                        <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" EditAsType="{x:Type System:Decimal}">
+                            <igDP:FieldSettings.EditorStyle>
+                                <Style TargetType="{x:Type smc:NumericTextBox}"/>
+                            </igDP:FieldSettings.EditorStyle>
+                        </igDP:FieldSettings>
+                    </igDP:Field.Settings>
+                </igDP:Field>
+            </igDP:FieldLayout>
+        </igDP:DataPresenterBase.FieldLayouts>
+    </smc:DataGridView>
+</smc:GridLayout>

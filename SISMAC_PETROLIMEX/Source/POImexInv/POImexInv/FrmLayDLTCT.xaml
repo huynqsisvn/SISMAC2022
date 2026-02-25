@@ -1,0 +1,60 @@
+<sr:FormFilter x:Class="POImexInv.FrmLayDLTCT"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:ie="http://infragistics.com/Editors"
+               xmlns:smc="http://sis.vn/SasControls"
+               xmlns:sr="clr-namespace:SasFormReport;assembly=SasFormReport"
+               Loaded="Form_Loaded" Name="frmTCT" Title="Lay du lieu hoa don" Height="318" Width="600"
+               LanguageID="POImexInv_LayDLTCT">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="OnOk_Clicked">
+        <GroupBox Name="gbLogin" Margin="12,4,12,0">
+            <smc:GridLayout Name="gridMain" ColumnCount="6" ColumnWidths="130,140,12,100,140,*" RowCount="9"
+                      RowHeights="25,25,25,25,25,25,25,25,25">
+                <TextBlock Name="tblngay_ct1" Text="Từ ngày"/>
+                <smc:DateTextBox Name="txtNgay_ct1" DisplayMode="IncludeBoth" Grid.Column="1" AllowEmpty="false"
+                         IsAlwaysInEditMode="true" Value="{smc:BindingEx Path=M_NGAY_CT1, ElementName=frmTCT}"/>
+                <TextBlock Name="tblngay_ct2" Grid.Column="3" Text="Đến ngày"/>
+                <smc:DateTextBox Name="txtNgay_ct2" DisplayMode="IncludeBoth" Grid.Column="4" AllowEmpty="false"
+                         IsAlwaysInEditMode="true" Value="{smc:BindingEx Path=M_NGAY_CT2, ElementName=frmTCT}"/>
+                <TextBlock Name="tblUser" Text="Tên đăng nhập" Grid.Row="1"/>
+                <ie:XamComboEditor x:Name="txtUser" Grid.Row="1" Grid.Column="1"/>
+                <TextBlock Name="tblMst_ban" Text="MST người bán" Grid.Row="2"/>
+                <TextBox x:Name="txtMst_ban" Grid.Row="2" Grid.Column="1"/>
+                <TextBlock Name="tblKh_mau_hd" Text="Mẫu số" Grid.Row="3"/>
+                <TextBox x:Name="txtKh_mau_hd" Grid.Row="3" Grid.Column="1"/>
+                <TextBlock Name="tblSo_seri" Text="Ký hiệu" Grid.Row="4"/>
+                <TextBox x:Name="txtSo_seri" Grid.Row="4" Grid.Column="1"/>
+                <TextBlock Name="tblSo_ct" Text="Số hóa đơn" Grid.Row="5"/>
+                <TextBox x:Name="txtSo_ct" Grid.Row="5" Grid.Column="1"/>
+                <TextBlock Name="tblTrang_thai_hd" Text="Trạng thái hóa đơn" Grid.Row="6"/>
+                <ie:XamComboEditor Name="cbTrang_thai_hd" Grid.Row="6" Grid.Column="1" ValuePath="ma_tthai"/>
+                <TextBlock Name="tblKiem_tra" Text="Kết quả kiểm tra" Grid.Row="7"/>
+                <ie:XamComboEditor Name="cbKiem_tra" Grid.Row="7" Grid.Column="1" SelectedIndex="0">
+                    <ie:XamComboEditor.ItemsProvider>
+                        <ie:ComboBoxItemsProvider>
+                            <ie:ComboBoxItemsProvider.Items>
+                                <smc:ExComboBoxDataItem DisplayText="Đã cấp mã hóa đơn" DisplayText2="Invoice code issued" Value="5"/>
+                                <smc:ExComboBoxDataItem DisplayText="Tổng cục thuế đã nhận không mã" DisplayText2="Accept no code" Value="6"/>
+                                <smc:ExComboBoxDataItem DisplayText="Tổng cục thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền" DisplayText2="From POS"
+                                        Value="8"/>
+                            </ie:ComboBoxItemsProvider.Items>
+                        </ie:ComboBoxItemsProvider>
+                    </ie:XamComboEditor.ItemsProvider>
+                </ie:XamComboEditor>
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:ConfirmGridView>
+</sr:FormFilter>

@@ -1,0 +1,26 @@
+﻿<!--<Window x:Class="POImexInv.Componentes.TaoPhieu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:POImexInv.Componentes"
+        mc:Ignorable="d"
+        Title="TaoPhieu" Height="450" Width="800">
+    <Grid>
+        
+    </Grid>
+</Window>-->
+<ContextMenu x:Class="POImexInv.Componentes.TaoPhieu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             Loaded="mnu_Loaded">
+    <MenuItem Name="mnuPK1" Header="Phiếu kế toán"/>
+    <MenuItem Name="mnuPNA" Header="Phiếu mua hàng"/>
+    <MenuItem Name="mnuPNG" Header="Phiếu xuất thẳng"/>
+    <MenuItem Name="mnuPC1" Header="Phiếu chi tiền mặt"/>
+    <MenuItem Name="mnuPN1" Header="Phiếu mua dịch vụ"/>
+    <MenuItem Name="mnuPN2" Header="Thanh toán tạm ứng"/>
+
+</ContextMenu>

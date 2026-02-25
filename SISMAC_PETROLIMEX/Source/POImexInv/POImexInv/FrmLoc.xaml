@@ -1,0 +1,41 @@
+<smr:FormFilter x:Class="POImexInv.FrmLoc"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:smc="http://sis.vn/SasControls"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                Loaded="Form_Loaded" Title="Dieu kien loc" LanguageID="POImexInv_FrmLoc" ResizeMode="NoResize"
+                Height="192" Width="530" WindowStartupLocation="CenterScreen">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" OnCancel="ConfirmGridView_OnCancel">
+        <GroupBox Name="grpLocCT" Margin="12,4,12,0">
+            <smc:GridLayout RowCount="4" RowHeights="25,25,25,25" ColumnCount="6" ColumnWidths="80,140, 12, *,140,0">
+                <TextBlock Name="tblngay_ct1" Text="Hđ từ ngày" Style="{StaticResource ContentTextStyle}"/>
+                <smc:DateTextBox Name="txtNgay_ct1" Grid.Column="1" Style="{StaticResource DateTextBoxStyle}"
+                         IsAlwaysInEditMode="true"
+                         Value="{smc:BindingEx Path=M_NGAY_CT1, RelativeSource={RelativeSource AncestorType={x:Type smr:FormFilter}}}"/>
+                <TextBlock Name="tblngay_ct2" Text="Đến ngày" Grid.Column="3" Style="{StaticResource ContentTextStyle}"/>
+                <smc:DateTextBox Name="txtNgay_ct2" Grid.Column="4" Style="{StaticResource DateTextBoxStyle}"
+                         IsAlwaysInEditMode="true" Width="140"
+                         Value="{smc:BindingEx Path=M_NGAY_CT2, RelativeSource={RelativeSource AncestorType={x:Type smr:FormFilter}}}"/>
+                <TextBlock Name="tblso_ct1" Text="Hđ từ số" Grid.Row="1"/>
+                <TextBox Name="txtSo_ct1" Grid.Column="1" Grid.Row="1"/>
+                <TextBlock Name="tblso_ct2" Text="Đến số" Grid.Column="3" Grid.Row="1"/>
+                <TextBox Name="txtSo_ct2" Grid.Column="4" Grid.Row="1"/>
+                <TextBlock Name="lblMa_dvcs" Text="Mã ĐVCS" Grid.Row="2"/>
+                <smc:AutoCompleteTextBox LostFocus="txtMa_dvcs_LostFocus" Name="txtMa_dvcs" Grid.Row="2" Grid.Column="1" AllowEmty="true"
+                                 AllowWrong="false" ListID="dmdvcs"/>
+                <TextBlock Name="lblTen_dvcs" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2"/>
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

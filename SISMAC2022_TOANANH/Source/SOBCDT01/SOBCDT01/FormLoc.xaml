@@ -1,0 +1,145 @@
+<smr:FormFilter x:Class="SOBCDT01.FormLoc"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:local="clr-namespace:SOBCDT01"
+                xmlns:smc="http://sis.vn/SasControls"
+                xmlns:igEditors="http://infragistics.com/Editors"
+                xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                Loaded="TransactionFrm_Loaded" KeyDown="TransactionFrm_KeyDown" Closed="TransactionFrm_Closed"
+                     Name="TransactionFrm" LanguageID="SOBCDT01_0" Title="Bang ke hóa đơn ban hang" Height="650"
+                     Width="870" Theme="Standard" WindowStartupLocation="CenterScreen" ShowInTaskbar="true"
+                     ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="btnNhan_Click" OnCancel="btnHuy_Click" Height="Auto">
+        <FrameworkElement.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <smc:ExTabControl Name="TabInfor" Margin="12,12,12,0" Height="Auto" Theme="Generic">
+            <smc:ExTabItem Name="TabMain" Header="Thông tin chính">
+                <smc:GridLayout Name="GrdLayOut" Margin="8,0,8,8" ColumnCount="3" ColumnWidths="*,12,290" RowCount="3"
+                        RowHeights="177,4,*">
+                    <GroupBox Name="gbDKLoc" Grid.Row="0" Grid.Column="0" Style="{StaticResource TabGroupBoxStyle}"
+                    Header="Điều kiện lọc">
+                        <smc:GridLayout ColumnCount="5" ColumnWidths="100,140,12,*,140" RowCount="7" RowHeights="25,25,0,25,25,25,25">
+                            <TextBlock Name="lblTuNgay" Text="C.từ từ ngày" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                            <smc:DateTextBox Name="TxtStartDateTime" Grid.Column="1" Grid.Row="0" TabIndex="1" IsTabStop="true"
+                               Value="{smc:BindingEx Path=M_NGAY_CT1, ElementName=TransactionFrm}"/>
+                            <TextBlock Name="lblDenNgay" Text="Đến ngày" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center"/>
+                            <smc:DateTextBox Name="TxtEndDateTime" Grid.Row="0" Grid.Column="4" TabIndex="2" IsTabStop="true"
+                               Value="{smc:BindingEx Path=M_NGAY_CT2, ElementName=TransactionFrm}"/>
+                            <TextBlock Name="lblSoCtBatDau" Text="C.từ từ số" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                            <TextBox Name="txtSoCtBatDau" Grid.Column="1" Grid.Row="1" TabIndex="4" IsTabStop="true"/>
+                            <TextBlock Name="lblSoCtKetThuc" Text="Đến số" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center"/>
+                            <TextBox Name="txtSoCtKetThuc" Grid.Column="4" Grid.Row="1" TabIndex="5" IsTabStop="true" Height="20"/>
+                            <TextBlock Name="lblLoaiHD" Grid.Row="2" Text="Mã gd" Grid.Column="0" VerticalAlignment="Center"/>
+                            <smc:MaskedTextBox LostFocus="txtLoaiPN_LostFocus" Name="txtLoaiPN" Grid.Column="1" Grid.Row="2" TabIndex="6"
+                                 InputMask="1,2" Format="M" Text="" IsTabStop="true"/>
+                            <TextBlock Name="lblDetailPS" Grid.ColumnSpan="2" Grid.Row="2" Text=" 1 - Bán cho KH, 2 - Bán nội bộ"
+                         Grid.Column="3"/>
+                            <TextBlock Name="lblMaKhach" Text="Mã khách" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                            <TextBlock Name="lblMaVatTu" Grid.ColumnSpan="1" Grid.Row="4" Text="Mã vật tư" Grid.Column="0"
+                         VerticalAlignment="Center"/>
+                            <smc:AutoCompleteTextBox LostFocus="txtMaKhach_LostFocus" Name="txtMaKhach" Grid.Column="1" Grid.Row="3" ListID="dmkh"
+                                       AllowEmty="true" AllowWrong="true" TabIndex="7" IsTabStop="true"
+                                       Text="{smc:BindingEx Path=M_MA_KH, ElementName=TransactionFrm}"
+                                       SasObj="{Binding ElementName=TransactionFrm, Path=BindingSasObj}"
+                                       ParentControl="{Binding ElementName=TransactionFrm}"/>
+                            <smc:AutoCompleteTextBox LostFocus="txtMaVT_LostFocus" Name="txtMaVT" AllowEmty="true" AllowWrong="true" Grid.Column="1"
+                                       Grid.ColumnSpan="1" Grid.Row="4" ListID="dmvt" TabIndex="8" IsTabStop="true"
+                                       Text="{smc:BindingEx Path=M_MA_VT, ElementName=TransactionFrm}"
+                                       ParentControl="{Binding ElementName=TransactionFrm}"
+                                       SasObj="{Binding ElementName=TransactionFrm, Path=BindingSasObj}"/>
+                            <TextBlock Name="lblTenVT" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="4" ClipToBounds="false"/>
+                            <TextBlock Name="lblTenKhach" Grid.Column="3" Grid.Row="3" Grid.ColumnSpan="2" ClipToBounds="false"/>
+                            <TextBlock Name="lblMaKho" Grid.ColumnSpan="1" Grid.Row="5" Text="Mã kho" Grid.Column="0"
+                         VerticalAlignment="Center"/>
+                            <smc:AutoCompleteTextBox LostFocus="txtMaKho_LostFocus" Name="txtMaKho" AllowEmty="true" AllowWrong="true" Grid.Column="1"
+                                       Grid.ColumnSpan="1" Grid.Row="5" ListID="dmkho" TabIndex="9" IsTabStop="true"
+                                       Text="{smc:BindingEx Path=M_MA_KHO, ElementName=TransactionFrm}"
+                                       ParentControl="{Binding ElementName=TransactionFrm}"
+                                       SasObj="{Binding ElementName=TransactionFrm, Path=BindingSasObj}"/>
+                            <TextBlock Name="lblTenKho" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="5" ClipToBounds="false"/>
+
+                            <TextBlock Name="lblMa_bp" Grid.ColumnSpan="1" Grid.Row="6" Text="Mã NVKD" Grid.Column="0"
+                         VerticalAlignment="Center"/>
+                            <smc:AutoCompleteTextBox LostFocus="txtMa_bo_LostFocus" Name="txtMa_bp" AllowEmty="true" AllowWrong="true" Grid.Column="1"
+                                       Grid.ColumnSpan="1" Grid.Row="6" ListID="dmbp" TabIndex="10" IsTabStop="true"
+                                       ParentControl="{Binding ElementName=TransactionFrm}"
+                                       SasObj="{Binding ElementName=TransactionFrm, Path=BindingSasObj}"/>
+                            <TextBlock Name="lblTen_bp" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="6" ClipToBounds="false"/>
+                        </smc:GridLayout>
+                    </GroupBox>
+                    <smc:GridLayout Row="0" RowSpan="1" Column="2" RowCount="3" RowHeights="52,4,*">
+                        <GroupBox Name="GroupDVCS" Grid.Row="0" Header="" Style="{StaticResource TabGroupBoxStyle}" Margin="0,0,0,0">
+                            <smc:GridLayout RowCount="2" ColumnCount="2" ColumnWidths="100*,140" RowHeights="0,25*">
+                                <TextBlock Name="lblKieuLoc" Text="Kiểu lọc" Grid.Row="0" Grid.Column="0" Visibility="Collapsed"
+                           VerticalAlignment="Center"/>
+                                <igEditors:XamComboEditor Name="cbKieuLoc" Grid.Column="1" Grid.Row="0" SelectedIndex="0" Visibility="Collapsed" Height="20"
+                                          Margin="0" TabIndex="14">
+                                    <igEditors:XamComboEditor.ItemsProvider>
+                                        <igEditors:ComboBoxItemsProvider>
+                                            <igEditors:ComboBoxItemsProvider.Items>
+                                                <smc:ExComboBoxDataItem DisplayText="Tất cả các vật tư trong phiếu" DisplayText2="All items in voucher" Value="0"/>
+                                                <smc:ExComboBoxDataItem DisplayText="Chỉ các vật tư theo đ/k lọc" DisplayText2="Only items above" Value="1"/>
+                                            </igEditors:ComboBoxItemsProvider.Items>
+                                        </igEditors:ComboBoxItemsProvider>
+                                    </igEditors:XamComboEditor.ItemsProvider>
+                                </igEditors:XamComboEditor>
+                                <TextBlock Name="lblMaDVCS" Text="Mã ĐVCS" Grid.Column="0" Grid.Row="1"/>
+                                <smc:AutoCompleteTextBox Name="txtMaDVCS" Grid.Column="1" Grid.Row="1" TabIndex="15" AllowEmty="true" AllowWrong="false"
+                                         ListID="dmdvcs" Text="{smc:BindingEx Path=M_MA_DVCS, ElementName=TransactionFrm}"
+                                         ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                         SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                            </smc:GridLayout>
+                        </GroupBox>
+                        <GroupBox Name="gbMauBC" Grid.Row="2" Grid.Column="2" Header="Mẫu báo cáo"
+                      Style="{StaticResource TabGroupBoxStyle}" Margin="0,0,0,0">
+                            <smc:GridLayout ColumnCount="2" ColumnWidths="*,140" RowCount="3" RowHeights="25,25,25*">
+                                <TextBlock Name="lblKindReport" Grid.Row="0" Text="Mẫu VND/ngoại tệ" Grid.Column="0"
+                           VerticalAlignment="Center"/>
+                                <igEditors:XamComboEditor Name="cbMauBaoCao2" Grid.Column="1" Grid.Row="0" Height="20" Margin="0" TabIndex="24"
+                                          IsTabStop="false" SelectedIndex="{smc:BindingEx Path=M_MAU_BC_NT, ElementName=TransactionFrm}">
+                                    <igEditors:XamComboEditor.ItemsProvider>
+                                        <igEditors:ComboBoxItemsProvider>
+                                            <igEditors:ComboBoxItemsProvider.Items>
+                                                <smc:ExComboBoxDataItem DisplayText="{x:Static local:StartUp.M_ma_nt0}" Value="0"/>
+                                                <smc:ExComboBoxDataItem DisplayText="Ngoại tệ" DisplayText2="FC" Value="1"/>
+                                            </igEditors:ComboBoxItemsProvider.Items>
+                                        </igEditors:ComboBoxItemsProvider>
+                                    </igEditors:XamComboEditor.ItemsProvider>
+                                </igEditors:XamComboEditor>
+                            </smc:GridLayout>
+                        </GroupBox>
+                    </smc:GridLayout>
+                    <smr:ControlDetailFilter3 Name="GridSearch" GroupBoxStyleResourceKey="TabGroupBoxStyle" Grid.Column="0" Grid.ColumnSpan="3"
+                                         Grid.Row="2" IsShowCheckTableList="true" filterID="SOBCDT01" IsTabStop="false"/>
+                </smc:GridLayout>
+            </smc:ExTabItem>
+        </smc:ExTabControl>
+        <Canvas Grid.Row="1" Width="150" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,12,33">
+            <TextBlock Name="lblF5" Text="F5 - Tra cứu" Width="150" HorizontalAlignment="Right" TextAlignment="Right"/>
+        </Canvas>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

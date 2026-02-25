@@ -1,0 +1,102 @@
+<smr:FormFilter x:Class="TKTCNKD.Gltctm15F"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:igEditors="http://infragistics.com/Editors"
+                     xmlns:local="clr-namespace:TKTCNKD"
+                     Loaded="FrmGltctm15F_Loaded" x:Name="FrmGltctm15F" EscToClose="true" LanguageID="TKTCNKDF"
+                     Title="Bảng cân đối ps các tài khoản" Height="551" Width="800">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:NegativeConverter x:Key="mau_bcConverter"/>
+            <local:KhongAmConvertor x:Key="khongamconvertor"/>
+            <Style x:Key="txtStyle" TargetType="{x:Type local:CustomTextBox}" BasedOn="{StaticResource TextBoxStyle}"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" Name="grdMain">
+        <smc:GridLayout Name="gpLayout" RowCount="3" RowHeights="155, 80,*" Margin="12,4,12,0">
+            <GroupBox Name="gp1" Grid.Row="0" Grid.Column="0" Margin="0,0,0,4">
+                <smc:GridLayout Name="grd1" RowCount="5" ColumnCount="5" ColumnWidths="140, 38,105,*, *">
+                    <TextBlock Name="lblStt" Grid.Row="0" Grid.Column="0" Text="Stt"/>
+                    <smc:NumericTextBox Name="txtStt" Grid.Row="0" Grid.Column="1" Mask="{}{number:1-9999}" Value="{smc:BindingEx stt}"/>
+                    <TextBlock Name="lblMa_so" Grid.Row="1" Grid.Column="0" Text="Mã số"/>
+                    <TextBox Name="txtMa_so" Grid.Row="1" Grid.Column="1" CharacterCasing="Upper" Text="{smc:BindingEx ma_so}"/>
+                    <TextBlock Name="lblChi_tieu" Grid.Row="2" Grid.Column="0" Text="Chỉ tiêu"/>
+                    <TextBox Name="txtChi_tieu" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Text="{smc:BindingEx chi_tieu}"/>
+                    <TextBlock Name="lblChi_tieu2" Grid.Row="3" Grid.Column="0" Text="Tên tiếng Anh"/>
+                    <TextBox Name="txtChi_tieu2" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"
+                   Text="{smc:BindingEx chi_tieu2}"/>
+                    <TextBlock Name="lblTh_minh" Grid.Row="4" Grid.Column="0" Text="Thuyết minh"/>
+                    <TextBox Name="txtTh_minh" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" CharacterCasing="Upper"
+                   Text="{smc:BindingEx th_minh}"/>
+                </smc:GridLayout>
+            </GroupBox>
+            <GroupBox Name="gp2" Grid.Row="1" Grid.Column="0" Margin="0,0,0,4">
+                <smc:GridLayout Name="grd2" RowCount="2" ColumnCount="4" ColumnWidths="140,38,*, *">
+                    <TextBlock Name="lblIn_ck" Grid.Row="0" Grid.Column="0" Text="In"/>
+                    <local:CustomTextBox x:Name="txtIn_ck" Grid.Row="0" Grid.Column="1" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Text="{smc:BindingEx in_ck}"/>
+                    <TextBlock Name="lblIn_ck2" Grid.Row="0" Grid.Column="2" Margin="12, 0, 0, 0" Text="0 - Không in, 1 - Có in"/>
+                    <TextBlock Name="lblBold" Grid.Row="1" Grid.Column="0" Text="Kiểu chữ"/>
+                    <local:CustomTextBox x:Name="txtBold" Grid.Row="1" Grid.Column="1" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Height="20" Margin="0,0,0,2.25" VerticalAlignment="Bottom" Width="38" Text="{smc:BindingEx bold}"/>
+                    <TextBlock Name="lblBold2" Grid.Row="1" Grid.Column="2" Margin="12, 0, 0, 0" Text="0 - Không đậm, 1 - Đậm"/>
+                </smc:GridLayout>
+            </GroupBox>
+            <GroupBox Name="gp3" Grid.Row="2" Grid.Column="0">
+                <smc:GridLayout Name="grd3" RowCount="8" ColumnCount="6" ColumnWidths="140,38,102,38,102,*">
+                    <TextBlock Name="lblKind" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Công thức"/>
+                    <local:CustomTextBox x:Name="txtKind" TextChanged="txtKind_TextChanged" Grid.Column="1"
+                               Style="{StaticResource txtStyle}" InputMask="0,1,2" Height="20" Margin="0,2.3" Width="38"
+                               Text="{smc:BindingEx kind}"/>
+                    <TextBlock Name="lblCach_tinh2" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="4" Margin="12, 0, 0, 0"
+                     Text="0 - Tính theo các mã số, 1 - Tính theo các tài khoản, 2 - Tính theo số dư"/>
+                    <TextBlock Name="lblThuCh" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="Thu - Chi"/>
+                    <local:CustomTextBox x:Name="txtThuChi" Grid.Row="1" Grid.Column="1" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Text="{smc:BindingEx thuchi}"/>
+                    <TextBlock Name="lblGiam_tru2" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Margin="12, 0, 0, 0"
+                     Text="0 - Chi, 1 - Thu"/>
+                    <TextBlock Name="lblLoai_sd" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="Loại"/>
+                    <local:CustomTextBox x:Name="txtLoai_sd" Grid.Row="2" Grid.Column="1" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Text="{smc:BindingEx loai_sd}"/>
+                    <TextBlock Name="lblLoai_sd2" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Margin="12, 0, 0, 0"
+                     Text="1 - Dư đầu, 2 - Dư cuối"/>
+                    <TextBlock Name="lblKhong_am" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Chỉ lấy giá trị không âm"/>
+                    <local:CustomTextBox x:Name="txtKhong_am" Grid.Row="3" Grid.Column="1" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Text="{smc:BindingEx khong_am}"/>
+                    <TextBlock Name="lblKhong_am2" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Margin="12, 0, 0, 0"
+                     Text="0 - Không, 1 - Có"/>
+                    <TextBlock Name="lblLoai_cn" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
+                     Text="Lấy chi tiết một vế của đối tượng công nợ"/>
+                    <local:CustomTextBox x:Name="txtLoai_cn" Grid.Row="4" Grid.Column="3" Style="{StaticResource txtStyle}" InputMask="0,1"
+                               Text="{smc:BindingEx loai_cn}"/>
+                    <TextBlock Name="lblLoai_cn2" Grid.Row="4" Grid.Column="4" Grid.ColumnSpan="3" Margin="12, 0, 0, 0"
+                     Text="0 - Không, 1 - Có"/>
+                    <TextBlock Name="lblTk_no" Grid.Row="5" Grid.Column="0" Text="- Tài khoản nợ"/>
+                    <TextBox Name="txtTk_no" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="5" Text="{smc:BindingEx tk_no}"/>
+                    <TextBlock Name="lblTk_co" Grid.Row="6" Grid.Column="0" Text="- Tài khoản có"/>
+                    <TextBox Name="txtTk_co" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="5" Text="{smc:BindingEx tk_co}"/>
+                    <TextBlock Name="lblCach_tinh" Grid.Row="7" Grid.Column="0" Text="- Công thức"/>
+                    <TextBox Name="txtCach_tinh" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="5" CharacterCasing="Upper"
+                   Text="{smc:BindingEx cach_tinh}"/>
+                </smc:GridLayout>
+            </GroupBox>
+        </smc:GridLayout>
+        <Canvas Name="pnlSearch" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right"
+            Margin="0,0,100,33">
+            <TextBlock Name="lblSearch" Text="F5 - Tra cứu"/>
+        </Canvas>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

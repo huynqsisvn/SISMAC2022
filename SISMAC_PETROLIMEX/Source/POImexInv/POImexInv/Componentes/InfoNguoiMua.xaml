@@ -1,0 +1,49 @@
+<smc:GridLayout x:Class="POImexInv.Componentes.InfoNguoiMua"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:smc="http://sis.vn/SasControls">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="GrdThoitslayout20" RowCount="9" ColumnCount="9" RowHeights="25,25,25,25,25,25,25,25,25"
+                  ColumnWidths="140,140,12,140,140,12,140,140,*" ColumnSpan="3">
+        <TextBlock Name="tbMa_kh_mua" Text="Mã khách"/>
+        <TextBox x:Name="txtMa_kh_mua" Grid.Column="1" IsReadOnly="true" Text="{smc:BindingEx ma_kh_mua}"/>
+        <TextBlock Name="tbNguoi_mua" Text="Người mua hàng" Grid.Row="1"/>
+        <TextBox x:Name="txtNguoi_mua" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="8" IsReadOnly="true"
+             Text="{smc:BindingEx nguoi_mua}"/>
+        <TextBlock Name="tbDia_chi_mua" Text="Địa chỉ" Grid.Row="2"/>
+        <TextBox x:Name="txtDia_chi_mua" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="8" IsReadOnly="true"
+             Text="{smc:BindingEx dia_chi_mua}"/>
+        <TextBlock Name="tbDien_thoai_mua" Text="Điện thoại" Grid.Row="3"/>
+        <TextBox x:Name="txtDien_thoai_mua" Grid.Column="1" Grid.Row="3" IsReadOnly="true"
+             Text="{smc:BindingEx dien_thoai_mua}"/>
+        <TextBlock Name="tbFax_mua" Text="Số gửi bản sao (fax)" Grid.Row="4"/>
+        <TextBox x:Name="txtFax_mua" Grid.Column="1" Grid.Row="4" IsReadOnly="true" Text="{smc:BindingEx fax_mua}"/>
+        <TextBlock Name="tbE_mail_mua" Text="Thư (email)" Grid.Row="5"/>
+        <TextBox x:Name="txtE_mail_mua" Grid.Column="1" Grid.Row="5" IsReadOnly="true"
+             Text="{smc:BindingEx e_mail_mua}"/>
+        <TextBlock Name="tbTk_nh_mua" Text="Tk ngân hàng" Grid.Row="6"/>
+        <TextBox x:Name="txtTk_nh_mua" Grid.Column="1" Grid.Row="6" IsReadOnly="true"
+             Text="{smc:BindingEx tk_nh_mua}"/>
+        <TextBlock Name="tbTen_tk_nh_mua" Text="Tên ngân hàng" Grid.Row="7"/>
+        <TextBox x:Name="txtTen_tk_nh_mua" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="8" IsReadOnly="true"
+             Text="{smc:BindingEx ten_tk_nh_mua}"/>
+    </smc:GridLayout>
+</smc:GridLayout>

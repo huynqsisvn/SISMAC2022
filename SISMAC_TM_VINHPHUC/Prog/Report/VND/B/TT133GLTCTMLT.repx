@@ -1,0 +1,461 @@
+/// <XRTypeInfo>
+///   <AssemblyFullName>DevExpress.XtraReports.v10.2, Version=10.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</AssemblyFullName>
+///   <AssemblyLocation>D:\SISINNOVA20_L2\Prog\DevExpress.XtraReports.v10.2.dll</AssemblyLocation>
+///   <TypeName>DevExpress.XtraReports.UI.XtraReport</TypeName>
+///   <Localization>en-US</Localization>
+/// </XRTypeInfo>
+namespace XtraReportSerialization {
+    
+    public class xtraReport1 : DevExpress.XtraReports.UI.XtraReport {
+        private DevExpress.XtraReports.UI.TopMarginBand topMarginBand1;
+        private DevExpress.XtraReports.UI.DetailBand detailBand1;
+        private DevExpress.XtraReports.UI.BottomMarginBand bottomMarginBand1;
+        private DevExpress.XtraReports.UI.PageFooterBand PageFooter;
+        private DevExpress.XtraReports.UI.XRRichText lblpageinfo3;
+        private DevExpress.XtraReports.UI.XRLine line1;
+        private DevExpress.XtraReports.UI.PageHeaderBand PageHeader;
+        private DevExpress.XtraReports.UI.ReportHeaderBand ReportHeader;
+        private DevExpress.XtraReports.UI.XRLabel label7;
+        private DevExpress.XtraReports.UI.XRLabel label5;
+        private DevExpress.XtraReports.UI.XRLabel label4;
+        private DevExpress.XtraReports.UI.XRLabel label3;
+        private DevExpress.XtraReports.UI.XRLabel label2;
+        private DevExpress.XtraReports.UI.XRLabel label1;
+        private DevExpress.XtraReports.UI.XRLabel lblma_thue2;
+        private DevExpress.XtraReports.UI.XRLabel lbldia_chi2;
+        private DevExpress.XtraReports.UI.XRLabel lblten_cty2;
+        private DevExpress.XtraReports.UI.XRLabel lblma_thue;
+        private DevExpress.XtraReports.UI.XRLabel label10;
+        private DevExpress.XtraReports.UI.XRLabel label6;
+        private DevExpress.XtraReports.UI.XRLabel label8;
+        private DevExpress.XtraReports.UI.XRLabel lbltitle;
+        private DevExpress.XtraReports.UI.XRLabel lblten_cty;
+        private DevExpress.XtraReports.UI.XRLabel lblKy_truoc;
+        private DevExpress.XtraReports.UI.XRLabel lbldia_chi;
+        private DevExpress.XtraReports.UI.XRLabel lblKy_nay;
+        private DevExpress.XtraReports.UI.ReportFooterBand ReportFooter;
+        private System.Resources.ResourceManager _resources;
+        public xtraReport1() {
+            this.InitializeComponent();
+        }
+        private System.Resources.ResourceManager resources {
+            get {
+                if (_resources == null) {
+                    string resourceString = "zsrvvgEAAACRAAAAbFN5c3RlbS5SZXNvdXJjZXMuUmVzb3VyY2VSZWFkZXIsIG1zY29ybGliLCBWZXJza" +
+                        "W9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4O" +
+                        "SNTeXN0ZW0uUmVzb3VyY2VzLlJ1bnRpbWVSZXNvdXJjZVNldAIAAAACAAAAAAAAAFBBRFBBRFBIXnLBy" +
+                        "8W9NQAAAAArAAAAOAEAACYkAHQAaABpAHMALgBTAGMAcgBpAHAAdABzAFMAbwB1AHIAYwBlAAAAAABEb" +
+                        "ABiAGwAcABhAGcAZQBpAG4AZgBvADMALgBTAGUAcgBpAGEAbABpAHoAYQBiAGwAZQBSAHQAZgBTAHQAc" +
+                        "gBpAG4AZwBKBwAAAccOdXNpbmcgU3lzdGVtLkRhdGE7DQp1c2luZyBTYXNMaWI7DQpEYXRhU2V0IGRzI" +
+                        "D0gbnVsbDsNCg0KDQpwcml2YXRlIHZvaWQgeHRyYVJlcG9ydDFfQmVmb3JlUHJpbnQob2JqZWN0IHNlb" +
+                        "mRlciwgU3lzdGVtLkRyYXdpbmcuUHJpbnRpbmcuUHJpbnRFdmVudEFyZ3MgZSkgew0KCWRzID0geHRyY" +
+                        "VJlcG9ydDEuRGF0YVNvdXJjZSBhcyBEYXRhU2V0Ow0KfQ0KDQpwcml2YXRlIHZvaWQgbGJsS3lfdHJ1b" +
+                        "2NfQmVmb3JlUHJpbnQob2JqZWN0IHNlbmRlciwgU3lzdGVtLkRyYXdpbmcuUHJpbnRpbmcuUHJpbnRFd" +
+                        "mVudEFyZ3MgZSkgew0KCVhSTGFiZWwgbGJsID0gc2VuZGVyIGFzIFhSTGFiZWw7DQoNCglTeXN0ZW0uR" +
+                        "GF0YS5EYXRhU2V0IGRzID0gKHNlbmRlciBhcyBYUkxhYmVsKS5SZXBvcnQuRGF0YVNvdXJjZSBhcyBTe" +
+                        "XN0ZW0uRGF0YS5EYXRhU2V0Ow0KCVN5c3RlbS5EYXRhLkRhdGFUYWJsZSB0YmxJbmZvID0gZHMuVGFib" +
+                        "GVzWyJ0YmxJbmZvIl07DQoNCg0KCVN5c3RlbS5EYXRlVGltZSBuZ2F5X2N0MSA9IChTeXN0ZW0uRGF0Z" +
+                        "VRpbWUpIHRibEluZm8uUm93c1swXVsibmdheV9jdDMiXTsNCglTeXN0ZW0uRGF0ZVRpbWUgbmdheV9jd" +
+                        "DIgPSAoU3lzdGVtLkRhdGVUaW1lKSB0YmxJbmZvLlJvd3NbMF1bIm5nYXlfY3Q0Il07DQoJbGJsLlRle" +
+                        "HQgPSAiS+G7siBUUsav4buaQyBU4buqIE5Hw4BZOiAiICsgbmdheV9jdDEuVG9TdHJpbmcoImRkLU1NL" +
+                        "Xl5eXkiKSArICIgxJDhur5OIE5Hw4BZOiAiICArbmdheV9jdDIuVG9TdHJpbmcoImRkLU1NLXl5eXkiK" +
+                        "TsNCglsYWJlbDUuVGV4dCA9ICJQUkVWSU9VUyBQRVJJT0QgRlJPTTogIiArIG5nYXlfY3QxLlRvU3Rya" +
+                        "W5nKCJkZC1NTS15eXl5IikgKyAiIFRPOiAiICArbmdheV9jdDIuVG9TdHJpbmcoImRkLU1NLXl5eXkiK" +
+                        "TsNCn0NCg0KcHJpdmF0ZSB2b2lkIGxibEt5X25heV9CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTe" +
+                        "XN0ZW0uRHJhd2luZy5QcmludGluZy5QcmludEV2ZW50QXJncyBlKSB7DQoJWFJMYWJlbCBsYmwgPSBzZ" +
+                        "W5kZXIgYXMgWFJMYWJlbDsNCg0KCVN5c3RlbS5EYXRhLkRhdGFTZXQgZHMgPSAoc2VuZGVyIGFzIFhST" +
+                        "GFiZWwpLlJlcG9ydC5EYXRhU291cmNlIGFzIFN5c3RlbS5EYXRhLkRhdGFTZXQ7DQoJU3lzdGVtLkRhd" +
+                        "GEuRGF0YVRhYmxlIHRibEluZm8gPSBkcy5UYWJsZXNbInRibEluZm8iXTsNCg0KCVN5c3RlbS5EYXRlV" +
+                        "GltZSBuZ2F5X2N0MSA9IChTeXN0ZW0uRGF0ZVRpbWUpIHRibEluZm8uUm93c1swXVsibmdheV9jdDEiX" +
+                        "TsNCglTeXN0ZW0uRGF0ZVRpbWUgbmdheV9jdDIgPSAoU3lzdGVtLkRhdGVUaW1lKSB0YmxJbmZvLlJvd" +
+                        "3NbMF1bIm5nYXlfY3QyIl07DQoJbGJsLlRleHQgPSAiS+G7siBOw4BZIFThu6ogTkfDgFk6ICIgKyBuZ" +
+                        "2F5X2N0MS5Ub1N0cmluZygiZGQtTU0teXl5eSIpICsgIiDEkOG6vk4gTkfDgFk6ICIgICtuZ2F5X2N0M" +
+                        "i5Ub1N0cmluZygiZGQtTU0teXl5eSIpOw0KCWxhYmVsNy5UZXh0ID0gIkNVUlJFTlQgUEVSSU9EIEZST" +
+                        "006ICIgKyBuZ2F5X2N0MS5Ub1N0cmluZygiZGQtTU0teXl5eSIpICsgIiBUTzogIiAgK25nYXlfY3QyL" +
+                        "lRvU3RyaW5nKCJkZC1NTS15eXl5Iik7DQoNCn0NCg0KcHJpdmF0ZSB2b2lkIGxibHBhZ2VpbmZvX1Bya" +
+                        "W50T25QYWdlKG9iamVjdCBzZW5kZXIsIERldkV4cHJlc3MuWHRyYVJlcG9ydHMuVUkuUHJpbnRPblBhZ" +
+                        "2VFdmVudEFyZ3MgZSkgew0KU3lzdGVtLkRhdGEuRGF0YVRhYmxlIHRibEluZm8gPSBkcy5UYWJsZXNbI" +
+                        "nRibEluZm8iXTsNCmludCBraWV1X2luID0gMDsNCmludC5UcnlQYXJzZSh0YmxJbmZvLlJvd3NbMF1bI" +
+                        "mtpZXVfaW4iXS5Ub1N0cmluZygpLCBvdXQga2lldV9pbik7DQppZihraWV1X2luID09IDIpDQoJZS5DY" +
+                        "W5jZWwgPSB0cnVlOw0KfQ0KAeADZXdCY0FISUFkQUJtQURFQVhBQmhBRzRBY3dCcEFHTUFjQUJuQURFQ" +
+                        "U1nQTFBRElBRFFBS0FIc0FEUUFLQUZ3QVpnQnZBRzRBZEFCMEFHSUFiQUFOQUFvQWV3QmNBR1lBTUFBZ" +
+                        "0FGUUFhUUJ0QUdVQWN3QWdBRTRBWlFCM0FDQUFVZ0J2QUcwQVlRQnVBRHNBZlFBTkFBb0FmUUFOQUFvQ" +
+                        "WV3QU5BQW9BWEFCakFHOEFiQUJ2QUhJQWRBQmlBR3dBRFFBS0FEc0FEUUFLQUZ3QWNnQmxBR1FBTUFCY" +
+                        "0FHY0FjZ0JsQUdVQWJnQXdBRndBWWdCc0FIVUFaUUF3QURzQURRQUtBRndBY2dCbEFHUUFNQUJjQUdjQ" +
+                        "WNnQmxBR1VBYmdBd0FGd0FZZ0JzQUhVQVpRQXlBRFVBTlFBN0FBMEFDZ0I5QUEwQUNnQjdBRndBY3dCb" +
+                        "EFHTUFkQUJrQUZ3QWNBQmhBSElBWkFCY0FIQUFiQUJoQUdrQWJnQmNBSEVBYkFCN0FGd0FaZ0J6QURJQ" +
+                        "U1BQmNBR01BWmdBeEFDQUFiQUJpQUd3QWNBQmhBR2NBWlFCcEFHNEFaZ0J2QURNQWZRQmNBSEFBWVFCe" +
+                        "UFIMEFEUUFLQUgwQURRQUtBQT09";
+                    this._resources = new DevExpress.XtraReports.Serialization.XRResourceManager(resourceString);
+                }
+                return this._resources;
+            }
+        }
+        private void InitializeComponent() {
+            DevExpress.XtraReports.UI.XRSummary summary1 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary2 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary3 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary4 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary5 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary6 = new DevExpress.XtraReports.UI.XRSummary();
+            this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
+            this.detailBand1 = new DevExpress.XtraReports.UI.DetailBand();
+            this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
+            this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
+            this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
+            this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
+            this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
+            this.lblpageinfo3 = new DevExpress.XtraReports.UI.XRRichText();
+            this.line1 = new DevExpress.XtraReports.UI.XRLine();
+            this.label7 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label5 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label4 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label3 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label2 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label1 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblma_thue2 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbldia_chi2 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblten_cty2 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblma_thue = new DevExpress.XtraReports.UI.XRLabel();
+            this.label10 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label6 = new DevExpress.XtraReports.UI.XRLabel();
+            this.label8 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbltitle = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblten_cty = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblKy_truoc = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbldia_chi = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblKy_nay = new DevExpress.XtraReports.UI.XRLabel();
+            ((System.ComponentModel.ISupportInitialize)(this.lblpageinfo3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            // 
+            // topMarginBand1
+            // 
+            this.topMarginBand1.HeightF = 35F;
+            this.topMarginBand1.Name = "topMarginBand1";
+            // 
+            // detailBand1
+            // 
+            this.detailBand1.HeightF = 0F;
+            this.detailBand1.Name = "detailBand1";
+            // 
+            // bottomMarginBand1
+            // 
+            this.bottomMarginBand1.HeightF = 27F;
+            this.bottomMarginBand1.Name = "bottomMarginBand1";
+            // 
+            // PageFooter
+            // 
+            this.PageFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+                        this.lblpageinfo3,
+                        this.line1});
+            this.PageFooter.HeightF = 22.33332F;
+            this.PageFooter.Name = "PageFooter";
+            // 
+            // PageHeader
+            // 
+            this.PageHeader.HeightF = 0F;
+            this.PageHeader.Name = "PageHeader";
+            // 
+            // ReportHeader
+            // 
+            this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+                        this.label7,
+                        this.label5,
+                        this.label4,
+                        this.label3,
+                        this.label2,
+                        this.label1,
+                        this.lblma_thue2,
+                        this.lbldia_chi2,
+                        this.lblten_cty2,
+                        this.lblma_thue,
+                        this.label10,
+                        this.label6,
+                        this.label8,
+                        this.lbltitle,
+                        this.lblten_cty,
+                        this.lblKy_truoc,
+                        this.lbldia_chi,
+                        this.lblKy_nay});
+            this.ReportHeader.HeightF = 305.8333F;
+            this.ReportHeader.Name = "ReportHeader";
+            this.ReportHeader.PageBreak = DevExpress.XtraReports.UI.PageBreak.BeforeBand;
+            // 
+            // ReportFooter
+            // 
+            this.ReportFooter.HeightF = 0F;
+            this.ReportFooter.Name = "ReportFooter";
+            // 
+            // lblpageinfo3
+            // 
+            this.lblpageinfo3.LocationFloat = new DevExpress.Utils.PointFloat(0F, 2.333323F);
+            this.lblpageinfo3.Name = "lblpageinfo3";
+            this.lblpageinfo3.SerializableRtfString = resources.GetString("lblpageinfo3.SerializableRtfString");
+            this.lblpageinfo3.SizeF = new System.Drawing.SizeF(1118F, 20F);
+            // 
+            // line1
+            // 
+            this.line1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.line1.Name = "line1";
+            this.line1.Scripts.OnPrintOnPage = "lblpageinfo_PrintOnPage";
+            this.line1.SizeF = new System.Drawing.SizeF(1118F, 2.333323F);
+            // 
+            // label7
+            // 
+            this.label7.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Italic);
+            this.label7.LocationFloat = new DevExpress.Utils.PointFloat(0F, 285.8333F);
+            this.label7.Name = "label7";
+            this.label7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label7.SizeF = new System.Drawing.SizeF(1118F, 20F);
+            this.label7.StylePriority.UseFont = false;
+            this.label7.StylePriority.UseTextAlignment = false;
+            this.label7.Tag = "NS";
+            this.label7.Text = "lblKy_nay";
+            this.label7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label5
+            // 
+            this.label5.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Italic);
+            this.label5.LocationFloat = new DevExpress.Utils.PointFloat(0F, 245.8333F);
+            this.label5.Name = "label5";
+            this.label5.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label5.SizeF = new System.Drawing.SizeF(1118F, 20F);
+            this.label5.StylePriority.UseFont = false;
+            this.label5.StylePriority.UseTextAlignment = false;
+            this.label5.Tag = "NS";
+            this.label5.Text = "lblKy_truoc";
+            this.label5.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label4
+            // 
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 15F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label4.LocationFloat = new DevExpress.Utils.PointFloat(0F, 200.8333F);
+            this.label4.Name = "label4";
+            this.label4.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label4.SizeF = new System.Drawing.SizeF(1118F, 25F);
+            this.label4.StylePriority.UseFont = false;
+            this.label4.StylePriority.UseTextAlignment = false;
+            this.label4.Tag = "NS";
+            this.label4.Text = "Interpretation of financial statement";
+            this.label4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label3
+            // 
+            this.label3.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Italic);
+            this.label3.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 140F);
+            this.label3.Name = "label3";
+            this.label3.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label3.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label3.StylePriority.UseFont = false;
+            this.label3.StylePriority.UseTextAlignment = false;
+            summary1.IgnoreNullValues = true;
+            this.label3.Summary = summary1;
+            this.label3.Text = "Dated december 22nd 2014 of the Ministry of Finance)";
+            this.label3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label2
+            // 
+            this.label2.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Italic);
+            this.label2.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 100F);
+            this.label2.Name = "label2";
+            this.label2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label2.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label2.StylePriority.UseFont = false;
+            this.label2.StylePriority.UseTextAlignment = false;
+            summary2.IgnoreNullValues = true;
+            this.label2.Summary = summary2;
+            this.label2.Text = "(According to Circular No. 200/2014/TT-BTC";
+            this.label2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label1
+            // 
+            this.label1.Font = new System.Drawing.Font("Arial", 9F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label1.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 60.00001F);
+            this.label1.Name = "label1";
+            this.label1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label1.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label1.StylePriority.UseFont = false;
+            this.label1.StylePriority.UseTextAlignment = false;
+            this.label1.Text = "Form B03 - DN";
+            this.label1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // lblma_thue2
+            // 
+            this.lblma_thue2.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Italic);
+            this.lblma_thue2.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 20F);
+            this.lblma_thue2.Name = "lblma_thue2";
+            this.lblma_thue2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblma_thue2.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.lblma_thue2.StylePriority.UseFont = false;
+            this.lblma_thue2.StylePriority.UseTextAlignment = false;
+            summary3.IgnoreNullValues = true;
+            this.lblma_thue2.Summary = summary3;
+            this.lblma_thue2.Text = "lblma_thue";
+            this.lblma_thue2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // lbldia_chi2
+            // 
+            this.lbldia_chi2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Italic);
+            this.lbldia_chi2.LocationFloat = new DevExpress.Utils.PointFloat(2.543131E-05F, 80F);
+            this.lbldia_chi2.Multiline = true;
+            this.lbldia_chi2.Name = "lbldia_chi2";
+            this.lbldia_chi2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbldia_chi2.SizeF = new System.Drawing.SizeF(731.9299F, 20F);
+            this.lbldia_chi2.StylePriority.UseFont = false;
+            this.lbldia_chi2.StylePriority.UseTextAlignment = false;
+            this.lbldia_chi2.Text = "lbldia_chi";
+            this.lbldia_chi2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // lblten_cty2
+            // 
+            this.lblten_cty2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Italic);
+            this.lblten_cty2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 40F);
+            this.lblten_cty2.Name = "lblten_cty2";
+            this.lblten_cty2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblten_cty2.SizeF = new System.Drawing.SizeF(731.9299F, 20F);
+            this.lblten_cty2.StylePriority.UseFont = false;
+            this.lblten_cty2.StylePriority.UseTextAlignment = false;
+            this.lblten_cty2.Text = "lblten_cty";
+            this.lblten_cty2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // lblma_thue
+            // 
+            this.lblma_thue.Font = new System.Drawing.Font("Arial", 9F);
+            this.lblma_thue.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 0F);
+            this.lblma_thue.Name = "lblma_thue";
+            this.lblma_thue.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblma_thue.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.lblma_thue.StylePriority.UseFont = false;
+            this.lblma_thue.StylePriority.UseTextAlignment = false;
+            summary4.IgnoreNullValues = true;
+            this.lblma_thue.Summary = summary4;
+            this.lblma_thue.Text = "lblma_thue";
+            this.lblma_thue.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label10
+            // 
+            this.label10.Font = new System.Drawing.Font("Arial", 9F);
+            this.label10.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 120F);
+            this.label10.Name = "label10";
+            this.label10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label10.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label10.StylePriority.UseFont = false;
+            this.label10.StylePriority.UseTextAlignment = false;
+            summary5.IgnoreNullValues = true;
+            this.label10.Summary = summary5;
+            this.label10.Text = "Ngày 22/12/2014 của Bộ Tài chính)";
+            this.label10.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label6
+            // 
+            this.label6.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
+            this.label6.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 39.99999F);
+            this.label6.Name = "label6";
+            this.label6.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label6.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label6.StylePriority.UseFont = false;
+            this.label6.StylePriority.UseTextAlignment = false;
+            this.label6.Text = "Mẫu số: B 09 - DN";
+            this.label6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // label8
+            // 
+            this.label8.Font = new System.Drawing.Font("Arial", 9F);
+            this.label8.LocationFloat = new DevExpress.Utils.PointFloat(777.5548F, 79.99998F);
+            this.label8.Name = "label8";
+            this.label8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.label8.SizeF = new System.Drawing.SizeF(340.4452F, 20F);
+            this.label8.StylePriority.UseFont = false;
+            this.label8.StylePriority.UseTextAlignment = false;
+            summary6.IgnoreNullValues = true;
+            this.label8.Summary = summary6;
+            this.label8.Text = "(Ban hành theo Thông tư số 200/2014/TT-BTC";
+            this.label8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // lbltitle
+            // 
+            this.lbltitle.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.lbltitle.LocationFloat = new DevExpress.Utils.PointFloat(5.086263E-05F, 175.8333F);
+            this.lbltitle.Name = "lbltitle";
+            this.lbltitle.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbltitle.SizeF = new System.Drawing.SizeF(1118F, 25F);
+            this.lbltitle.StylePriority.UseFont = false;
+            this.lbltitle.StylePriority.UseTextAlignment = false;
+            this.lbltitle.Text = "lbltitle";
+            this.lbltitle.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // lblten_cty
+            // 
+            this.lblten_cty.Font = new System.Drawing.Font("Arial", 10F);
+            this.lblten_cty.LocationFloat = new DevExpress.Utils.PointFloat(0F, 20F);
+            this.lblten_cty.Name = "lblten_cty";
+            this.lblten_cty.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblten_cty.SizeF = new System.Drawing.SizeF(731.9299F, 20F);
+            this.lblten_cty.StylePriority.UseTextAlignment = false;
+            this.lblten_cty.Text = "lblten_cty";
+            this.lblten_cty.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // lblKy_truoc
+            // 
+            this.lblKy_truoc.Font = new System.Drawing.Font("Arial", 10F);
+            this.lblKy_truoc.LocationFloat = new DevExpress.Utils.PointFloat(0F, 225.8333F);
+            this.lblKy_truoc.Name = "lblKy_truoc";
+            this.lblKy_truoc.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblKy_truoc.Scripts.OnBeforePrint = "lblKy_truoc_BeforePrint";
+            this.lblKy_truoc.SizeF = new System.Drawing.SizeF(1118F, 20F);
+            this.lblKy_truoc.StylePriority.UseFont = false;
+            this.lblKy_truoc.StylePriority.UseTextAlignment = false;
+            this.lblKy_truoc.Tag = "NS";
+            this.lblKy_truoc.Text = "lblKy_truoc";
+            this.lblKy_truoc.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // lbldia_chi
+            // 
+            this.lbldia_chi.Font = new System.Drawing.Font("Arial", 10F);
+            this.lbldia_chi.LocationFloat = new DevExpress.Utils.PointFloat(2.543131E-05F, 60F);
+            this.lbldia_chi.Multiline = true;
+            this.lbldia_chi.Name = "lbldia_chi";
+            this.lbldia_chi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lbldia_chi.SizeF = new System.Drawing.SizeF(731.9299F, 20F);
+            this.lbldia_chi.StylePriority.UseTextAlignment = false;
+            this.lbldia_chi.Text = "lbldia_chi";
+            this.lbldia_chi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // lblKy_nay
+            // 
+            this.lblKy_nay.Font = new System.Drawing.Font("Arial", 10F);
+            this.lblKy_nay.LocationFloat = new DevExpress.Utils.PointFloat(0F, 265.8333F);
+            this.lblKy_nay.Name = "lblKy_nay";
+            this.lblKy_nay.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblKy_nay.Scripts.OnBeforePrint = "lblKy_nay_BeforePrint";
+            this.lblKy_nay.SizeF = new System.Drawing.SizeF(1118F, 20F);
+            this.lblKy_nay.StylePriority.UseFont = false;
+            this.lblKy_nay.StylePriority.UseTextAlignment = false;
+            this.lblKy_nay.Tag = "NS";
+            this.lblKy_nay.Text = "lblKy_nay";
+            this.lblKy_nay.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // xtraReport1
+            // 
+            this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
+                        this.topMarginBand1,
+                        this.detailBand1,
+                        this.bottomMarginBand1,
+                        this.PageFooter,
+                        this.PageHeader,
+                        this.ReportHeader,
+                        this.ReportFooter});
+            this.Landscape = true;
+            this.Margins = new System.Drawing.Printing.Margins(26, 25, 35, 27);
+            this.Name = "xtraReport1";
+            this.PageHeight = 827;
+            this.PageWidth = 1169;
+            this.PaperKind = System.Drawing.Printing.PaperKind.A4;
+            this.Scripts.OnBeforePrint = "xtraReport1_BeforePrint";
+            this.ScriptsSource = resources.GetString("$this.ScriptsSource");
+            this.Version = "10.2";
+            ((System.ComponentModel.ISupportInitialize)(this.lblpageinfo3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+        }
+    }
+}

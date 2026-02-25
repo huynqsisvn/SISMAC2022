@@ -1,0 +1,41 @@
+<smc:Form x:Class="TKTCNKD.Gltctm15Luu"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:igEditors="http://infragistics.com/Editors"
+          xmlns:igWin="http://infragistics.com/Windows"
+          xmlns:igDP="http://infragistics.com/DataPresenter"
+          xmlns:System="clr-namespace:System;assembly=mscorlib"
+          xmlns:local="clr-namespace:TKTCNKD"
+          xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+          x:Name="frmGltctm15Luu" EscToClose="true" LanguageID="TKTCNKDLuu" Title=" Danh sach cac lan luu"
+          Height="300" Width="400">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:NegativeConverter x:Key="mau_bcConverter"/>
+            <local:KhongAmConvertor x:Key="khongamconvertor"/>
+            <smvc:FormatMaskNumberConverter x:Key="MaskNumeric"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Ma_nt0" Text="{x:Static local:StartUp.M_MA_NT0}"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="conGrid" RowCount="2" RowHeights="*,49">
+        <GroupBox Name="GroupMain" Grid.Row="0" Margin="12,0,12,0">
+            <smc:GridLayout RowCount="3" RowHeights="*,2,25">
+                <ListBox SelectionChanged="GlstMau_SelectionChanged" Name="lstMau"/>
+                <TextBox Name="txtMau" Grid.Row="2"/>
+            </smc:GridLayout>
+        </GroupBox>
+        <local:Group3Command x:Name="btn3Cmd" OnNhan="OnNhan" OnHuy="OnHuy" OnXoa="OnXoa" Grid.Row="1" Margin="12,0,12,0"/>
+    </smc:GridLayout>
+</smc:Form>

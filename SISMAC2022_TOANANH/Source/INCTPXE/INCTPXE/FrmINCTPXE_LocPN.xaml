@@ -1,0 +1,57 @@
+<smc:Form x:Class="INCTPXE.FrmINCTPXE_LocPN"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          KeyUp="Form_KeyUp" Title="Lọc chứng từ" LanguageID="INCTPXE_3" Height="193" Width="561"
+          WindowStartupLocation="CenterScreen">
+  <smc:ConfirmGridView OnOk="btnNhan_Click" RowCount="2" Margin="0" RowHeights="2*,*">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+          <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout>
+      <GroupBox Name="grpLocCT" Header="Điều kiện lọc" Grid.Column="0" Grid.Row="0" Margin="12,4,12,0">
+        <smc:GridLayout Name="GrdPhLoc" RowCount="3" RowHeights="25,25,*" ColumnCount="7" ColumnWidths="100,140,12,100,140"
+                        Margin="0">
+          <TextBlock Name="tblngay_ct1" Grid.Column="0" Grid.Row="0" Text="C.từ từ ngày"
+                     Style="{StaticResource ContentTextStyle}" Margin="0"/>
+          <smc:DateTextBox Name="txtNgay_ct1" DisplayMode="IncludeBoth" Grid.Column="1" Grid.Row="0" IsAlwaysInEditMode="true"
+                           TabIndex="1" Margin="0,2"/>
+          <TextBlock Name="tblngay_ct2" Grid.Column="3" Grid.Row="0" Text="Đến ngày"
+                     Style="{StaticResource ContentTextStyle}"/>
+          <smc:DateTextBox Name="txtNgay_ct2" DisplayMode="IncludeBoth" Grid.Column="4" Grid.Row="0" IsAlwaysInEditMode="true"
+                           TabIndex="2" Margin="0,2"/>
+          <TextBlock Name="tblso_ct1" Grid.Column="0" Grid.Row="1" Text="C.từ từ số"
+                     Style="{StaticResource ContentTextStyle}" Margin="0"/>
+          <TextBox Name="txtSo_ct1" Grid.Column="1" Grid.Row="1" TabIndex="3" Margin="0,2"/>
+          <TextBlock Name="tblso_ct2" Grid.Column="3" Grid.Row="1" Text="Đến số"
+                     Style="{StaticResource ContentTextStyle}" Margin="0"/>
+          <TextBox Name="txtSo_ct2" Grid.Column="4" Grid.Row="1" TabIndex="4" Margin="0,2"/>
+          <TextBlock Name="tblma_kh" Grid.Column="0" Grid.Row="2" Text="Mã ncc"
+                     Style="{StaticResource ContentTextStyle}" Margin="0"/>
+          <smc:AutoCompleteTextBox LostFocus="txtMa_kh_LostFocus" Name="txtMa_kh" Grid.Column="1" Grid.Row="2" TabIndex="5"
+                                   AllowEmty="true" AllowWrong="false" ListID="dmkh"
+                                   Text="{smc:BindingEx Path=M_MA_KH, ElementName=FrmFilter}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+          <TextBlock Name="tblten_kh" Grid.Column="3" Grid.Row="2" Grid.ColumnSpan="4"
+                     Style="{StaticResource ContentTextStyle}" Margin="0"/>
+        </smc:GridLayout>
+      </GroupBox>
+    </smc:GridLayout>
+  </smc:ConfirmGridView>
+</smc:Form>

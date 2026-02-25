@@ -1,0 +1,29 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="version" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="version">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="product" type="xs:string" minOccurs="0" />
+		<xs:element name="product_code" type="xs:string" minOccurs="0" />
+                <xs:element name="release" type="xs:string" minOccurs="0" />
+                <xs:element name="date" type="xs:string" minOccurs="0" />
+                <xs:element name="link" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <version>
+    <product>SIS MAC 2025</product>
+    <product_code>SIM</product_code>
+    <release>2025</release>
+    <date>20250101</date>
+    <link>sis.vn</link>
+  </version>
+</NewDataSet>

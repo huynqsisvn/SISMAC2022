@@ -1,0 +1,61 @@
+<smc:FormList x:Class="Glthuebk2TT119.FrmMATCTHUE"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:smc="http://sis.vn/SasControls"
+              xmlns:sys="clr-namespace:System;assembly=mscorlib"
+              xmlns:igDP="http://infragistics.com/DataPresenter"
+              xmlns:local="clr-namespace:Glthuebk2TT119"
+              xmlns:igWindows="http://infragistics.com/Windows"
+              Loaded="FormDMMATC_Loaded" Closed="FormDMMATC_Closed" PreviewKeyUp="FormDMMATC_PreviewKeyUp"
+              PreviewKeyDown="FormDMMATC_PreviewKeyDown" Name="FormDMMATC" Title="Danh muc thue"
+              LanguageID="glthuebk2TT28Ms" ResizeMode="NoResize" Theme="Voucher"
+              WindowStartupLocation="CenterScreen" Height="300" Width="550" EscToClose="true">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk">
+        <smc:GridLayout Name="GridLayout00">
+            <smc:DataGridView Name="GrdMaTCThue">
+                <FrameworkElement.Resources>
+                    <Style TargetType="{x:Type igDP:RecordSelector}" BasedOn="{x:Null}">
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type igDP:RecordSelector}">
+                                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                            IsChecked="{Binding Path=DataItem.is_check, Mode=TwoWay}"/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </FrameworkElement.Resources>
+                <igDP:DataPresenterBase.FieldLayoutSettings>
+                    <igDP:FieldLayoutSettings AutoGenerateFields="False"/>
+                </igDP:DataPresenterBase.FieldLayoutSettings>
+                <igDP:DataPresenterBase.FieldLayouts>
+                    <igDP:FieldLayout>
+                        <igDP:Field Name="ma_thue" Label="Mã thuế" Width="95">
+                            <igDP:Field.Settings>
+                                <igDP:FieldSettings LabelTextAlignment="Center" AllowEdit="False"/>
+                            </igDP:Field.Settings>
+                        </igDP:Field>
+                        <igDP:Field Name="ten_thue" Label="Tên thuế" Width="400">
+                            <igDP:Field.Settings>
+                                <igDP:FieldSettings LabelTextAlignment="Center" AllowEdit="False"/>
+                            </igDP:Field.Settings>
+                        </igDP:Field>
+                        <igDP:Field Name="ten_thue2" Label="Tên thuế" Width="400">
+                            <igDP:Field.Settings>
+                                <igDP:FieldSettings LabelTextAlignment="Center" AllowEdit="False"/>
+                            </igDP:Field.Settings>
+                        </igDP:Field>
+                    </igDP:FieldLayout>
+                </igDP:DataPresenterBase.FieldLayouts>
+            </smc:DataGridView>
+        </smc:GridLayout>
+    </smc:ConfirmGridView>
+</smc:FormList>

@@ -1,0 +1,195 @@
+<?xml version="1.0" standalone="yes"?>
+<Form>
+  <Object>
+    <id>1650</id>
+    <caption>"Mẫu hóa đơn " + "[" + tbDuyet.Rows[0]["mau_hd"].ToString().Trim() + "]" + " không tồn tại không duyệt được!"</caption>
+    <vcaption>Mẫu hóa đơn [tbDuyet.Rows[0][1].ToString().Trim()] không tồn tại không duyệt được!</vcaption>
+    <ecaption>Invoice form [tbDuyet.Rows[0][1].ToString().Trim()] does not exist, cannot browse!</ecaption>
+  </Object>
+  <Object>
+    <id>1655</id>
+    <caption>"Có chắc chắn duyệt không?"</caption>
+    <vcaption>Có chắc chắn duyệt không?</vcaption>
+    <ecaption>Are you sure that you want to browse?</ecaption>
+  </Object>
+  <Object>
+    <id>1660</id>
+    <caption>"Không có dữ liệu!"</caption>
+    <vcaption>Không có dữ liệu!</vcaption>
+    <ecaption>There is no data!</ecaption>
+  </Object>
+  <Object>
+    <id>1665</id>
+    <caption>"Đã có thông báo mất hủy nên không được xóa!"</caption>
+    <vcaption>Đã có thông báo mất hủy nên không được xóa!</vcaption>
+    <ecaption>Invoice was announced to be lost or cancelled, cannot delete!</ecaption>
+  </Object>
+  <Object>
+    <id>1670</id>
+    <caption>"Chưa vào tên cơ quan thuế!"</caption>
+    <vcaption>Chưa vào tên cơ quan thuế!</vcaption>
+    <ecaption>Enter tax authority name, please!</ecaption>
+  </Object>
+  <Object>
+    <id>1675</id>
+    <caption>"Mã số thuế đơn vị chủ quản không hợp lệ!"</caption>
+    <vcaption>Mã số thuế đơn vị chủ quản không hợp lệ!</vcaption>
+    <ecaption>Tax code of issue entity is invalid</ecaption>
+  </Object>
+  <Object>
+    <id>1680</id>
+    <caption>"Mã số thuế đơn vị chủ quản không hợp lệ không lưu được!"</caption>
+    <vcaption>Mã số thuế đơn vị chủ quản không hợp lệ không lưu được!</vcaption>
+    <ecaption>Tax code of issue entity is invalid, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>1685</id>
+    <caption>"Chưa vào ngày lập!"</caption>
+    <vcaption>Chưa vào ngày lập!</vcaption>
+    <ecaption>Enter issue date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>1690</id>
+    <caption>"Chưa nhập số thông báo phát hành hóa đơn!"</caption>
+    <vcaption>Chưa nhập số thông báo phát hành hóa đơn!</vcaption>
+    <ecaption>Have not entered invoice issue number yet!</ecaption>
+  </Object>
+  <Object>
+    <id>1710</id>
+    <caption>"Chưa vào ký hiệu mẫu hóa đơn không lưu được!"</caption>
+    <vcaption>Chưa vào ký hiệu mẫu hóa đơn không lưu được!</vcaption>
+    <ecaption>Have not entered serial of invoice template, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>1715</id>
+    <caption>"Chưa vào từ số không lưu được!"</caption>
+    <vcaption>Chưa vào từ số không lưu được!</vcaption>
+    <ecaption>Have not entered start voucher no. Cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>1720</id>
+    <caption>"Từ số không được nhiều hơn 7 ký tự!"</caption>
+    <vcaption>Từ số không được nhiều hơn 7 ký tự!</vcaption>
+    <ecaption>Start voucher no. must be less than 7 characters!</ecaption>
+  </Object>
+  <Object>
+    <id>1725</id>
+    <caption>"Từ số phải lớn hơn 0!"</caption>
+    <vcaption>Từ số phải lớn hơn 0!</vcaption>
+    <ecaption>Start voucher no. must be from 1!</ecaption>
+  </Object>
+  <Object>
+    <id>1730</id>
+    <caption>"Chưa vào đến số không lưu được!"</caption>
+    <vcaption>Chưa vào đến số không lưu được!</vcaption>
+    <ecaption>Have not entered end voucher no. Cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>1735</id>
+    <caption>"Đến số không được nhiều hơn 7 ký tự!"</caption>
+    <vcaption>Đến số không được nhiều hơn 7 ký tự!</vcaption>
+    <ecaption>End voucher no. must be less than 7 characters!</ecaption>
+  </Object>
+  <Object>
+    <id>1740</id>
+    <caption>"Đến số phải lớn hơn 0!"</caption>
+    <vcaption>Đến số phải lớn hơn 0!</vcaption>
+    <ecaption>End voucher no. must be from 1!</ecaption>
+  </Object>
+  <Object>
+    <id>1745</id>
+    <caption>"Từ số phải nhỏ hơn đến số!"</caption>
+    <vcaption>Từ số phải nhỏ hơn đến số!</vcaption>
+    <ecaption>Start voucher no. must be less than end voucher no.!</ecaption>
+  </Object>
+  <Object>
+    <id>1750</id>
+    <caption>"Chưa vào ngày bắt đầu sử dụng không lưu được!"</caption>
+    <vcaption>Chưa vào ngày bắt đầu sử dụng không lưu được!</vcaption>
+    <ecaption>Have not entered start date using yet, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>1775</id>
+    <caption>string.Format("Kiểm tra lại từ số đến số của ký hiệu hóa đơn [{0}] số chứng từ khai báo bị trùng!" book.Ky_hieu)</caption>
+    <vcaption>Kiểm tra lại từ số đến số của ký hiệu hóa đơn [0] số chứng từ khai báo bị trùng!</vcaption>
+    <ecaption>Check start and end voucher no. of serial [0]. Voucher no. has been duplicated</ecaption>
+  </Object>
+  <Object>
+    <id>1780</id>
+    <caption>string.Format("Kiểm tra lại từ số đến số của ký hiệu hóa đơn [{0}]. Đã phát hành từ số [{1}] đến số [{2}]!" book.Ky_hieu ds0.Tables[0].Rows[0]["tu_so"].ToString().Trim() ds0.Tables[0].Rows[0]["den_so"].ToString().Trim())</caption>
+    <vcaption>Kiểm tra lại từ số đến số của ký hiệu hóa đơn [0]. Đã phát hành từ số [1] đến số [2]!</vcaption>
+    <ecaption>Check start and end voucher no. of serial [0]. Issued voucher no. is from [1] to [2]</ecaption>
+  </Object>
+  <Object>
+    <id>1785</id>
+    <caption>"Lưu không thành công kiểm tra lại dữ liệu!"</caption>
+    <vcaption>Lưu không thành công kiểm tra lại dữ liệu!</vcaption>
+    <ecaption>Save failed, check data please!</ecaption>
+  </Object>
+  <Object>
+    <id>1790</id>
+    <caption>"Có xóa dòng ghi hiện thời không?"</caption>
+    <vcaption>Có xóa dòng ghi hiện thời không?</vcaption>
+    <ecaption>Do you want to delete current record?</ecaption>
+  </Object>
+  <Object>
+    <id>1795</id>
+    <caption>"Ký hiệu hoá đơn có dạng AA/XYZ\nTrong đó:\nAA là 2 ký tự thuộc ABCDEGHKLMNPQRSTUVXY\nX là chữ số từ 1 đến 9\nY là chữ số từ 0 đến 9\nZ là T (tự in) hoặc P (in sẵn)"</caption>
+    <vcaption>Ký hiệu hoá đơn có dạng AA/XYZ\nTrong đó:\nAA là 2 ký tự thuộc ABCDEGHKLMNPQRSTUVXY\nX là chữ số từ 1 đến 9\nY là chữ số từ 0 đến 9\nZ là T (tự in) hoặc P (in sẵn)</vcaption>
+    <ecaption>Serial is in AA/XYZ\n format \nAA are among these characters ABCDEGHKLMNPQRSTUVXY\nX is from 1 to 9\nY is from 0 to 9\nZ can be T (print invoice form yourself) or P (invoice form has been already printed)</ecaption>
+  </Object>
+  <Object>
+    <id>1800</id>
+    <caption>"Ký hiệu hóa đơn không hợp lệ!"</caption>
+    <vcaption>Ký hiệu hóa đơn không hợp lệ!</vcaption>
+    <ecaption>Invoice serial is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>1805</id>
+    <caption>"Ký hiệu hoá đơn có dạng AA/XYZ\nTrong đó:\nAA là 2 ký tự thuộc ABCDEGHKLMNPQRSTUVXY\nX là chữ số từ 1 đến 9\nY là chữ số từ 0 đến 9\nZ là T (tự in) hoặc P (in sẵn)"</caption>
+    <vcaption>Ký hiệu hoá đơn có dạng AA/XYZ\nTrong đó:\nAA là 2 ký tự thuộc ABCDEGHKLMNPQRSTUVXY\nX là chữ số từ 1 đến 9\nY là chữ số từ 0 đến 9\nZ là T (tự in) hoặc P (in sẵn)</vcaption>
+    <ecaption>Serial is in AA/XYZ\n format \nAA are among these characters ABCDEGHKLMNPQRSTUVXY\nX is from 1 to 9\nY is from 0 to 9\nZ can be T (print invoice form yourself) or P (invoice form has been already printed)</ecaption>
+  </Object>
+  <Object>
+    <id>1810</id>
+    <caption>"Ngày duyệt không hợp lệ!"</caption>
+    <vcaption>Ngày duyệt không hợp lệ!</vcaption>
+    <ecaption>Browse date is invaid!</ecaption>
+  </Object>
+  <Object>
+    <id>1825</id>
+    <caption>"Có " + "[" + n + "]" + " chứng từ! "</caption>
+    <vcaption>Có [0] chứng từ!</vcaption>
+    <ecaption>There are [0] voucher(s)!</ecaption>
+  </Object>
+  <Object>
+    <id>1830</id>
+    <caption>"Không có chứng từ nào như vậy! "</caption>
+    <vcaption>Không có chứng từ nào như vậy!</vcaption>
+    <ecaption>No voucher available!</ecaption>
+  </Object>
+  <Object>
+    <id>1835</id>
+    <caption>"Hãy nhập Từ ngày!"</caption>
+    <vcaption>Hãy nhập Từ ngày!</vcaption>
+    <ecaption>Enter from date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>1840</id>
+    <caption>"Hãy nhập Đến ngày!"</caption>
+    <vcaption>Hãy nhập Đến ngày!</vcaption>
+    <ecaption>Enter to date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>1845</id>
+    <caption>"Chưa khai báo command hoặc command ngầm định sai!"</caption>
+    <vcaption>Chưa khai báo command hoặc command ngầm định sai!</vcaption>
+    <ecaption>You have not declared comand or incorrect default command!</ecaption>
+  </Object>
+  <Object>
+    <id>1850</id>
+    <caption>"Chưa khai báo chứng từ hoặc chứng từ ngầm định sai!"</caption>
+    <vcaption>Chưa khai báo chứng từ hoặc chứng từ ngầm định sai!</vcaption>
+    <ecaption>Have not declared voucher or incorrect default voucher!</ecaption>
+  </Object>
+</Form>

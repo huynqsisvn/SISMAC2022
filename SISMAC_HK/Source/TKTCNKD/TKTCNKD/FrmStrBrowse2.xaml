@@ -1,0 +1,169 @@
+<smc:Form x:Class="TKTCNKD.FrmStrBrowse2"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:igDP="http://infragistics.com/DataPresenter"
+          xmlns:System="clr-namespace:System;assembly=mscorlib"
+          Title="Khai bao strBrowse." Height="300" Width="300">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout RowCount="4" RowHeights="25,25,*,25" ColumnCount="2" ColumnWidths="100,*" Margin="12">
+        <TextBlock Text="Input" Grid.Row="0"/>
+        <TextBox LostFocus="txtStrBrowse1_LostFocus" Name="txtStrBrowse1" Grid.Row="0" Grid.Column="1"/>
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"/>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="F4- Upload on dmbrowse"/>
+            <TextBlock Text="F9- Apply default format" Margin="12,0,0,0"/>
+            <TextBlock Text="Chuỗi" Margin="12,0,0,0"/>
+            <ComboBox Name="cbChuoi" Margin="12,0,0,0" Width="45"/>
+        </StackPanel>
+        <smc:BasicGridView RecordUpdated="GrdListStrBrowse_RecordUpdated" RecordAdded="GrdListStrBrowse_RecordAdded"
+                       RecordsDeleted="GrdListStrBrowse_RecordsDeleted" EditModeEnded="GrdListStrBrowse_EditModeEnded"
+                       KeyDown="Grd_KeyDown" Name="GrdListStrBrowse" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,6,0,0">
+            <FrameworkElement.Resources>
+                <Style x:Key="CheckBoxStyle1" TargetType="{x:Type igDP:CellValuePresenter}">
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type igDP:CellValuePresenter}">
+                                <CheckBox x:Name="checkbox" Margin="0" Content=" "
+                          IsChecked="{Binding Path=Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </FrameworkElement.Resources>
+            <igDP:DataPresenterBase.FieldLayoutSettings>
+                <igDP:FieldLayoutSettings AllowDelete="True" AllowAddNew="True" AddNewRecordLocation="OnTopFixed" AutoGenerateFields="False"/>
+            </igDP:DataPresenterBase.FieldLayoutSettings>
+            <igDP:DataPresenterBase.FieldLayouts>
+                <igDP:FieldLayout>
+                    <igDP:FieldLayout.SortedFields>
+                        <igDP:FieldSortDescription Direction="Ascending" FieldName="Index"/>
+                    </igDP:FieldLayout.SortedFields>
+                    <igDP:Field Label="Stt" Name="Index" Width="65"/>
+                    <igDP:Field Label="Tên cột" Name="ColumnName" Width="100"/>
+                    <igDP:Field Label="Độ rộng" Name="Width" Width="140">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings EditAsType="{x:Type System:Double}"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="Label" Name="ColumnLabel" Width="180"/>
+                    <igDP:Field Label="Summary" Name="S2" Width="180"/>
+                    <igDP:Field Label="Summary with Condition" Name="SF" Width="180"/>
+                    <igDP:Field Label="E" Name="E" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="N" Name="N" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="N0" Name="N0" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="N1" Name="N1" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="P0" Name="P0" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="P1" Name="P1" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="Q" Name="Q" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="R" Name="R" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="AS" Name="AS" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="S" Name="S" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="NE" Name="NE" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="NF" Name="NF" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="IV" Name="IV" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="HL" Name="HL" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="HC" Name="HC" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="HR" Name="HR" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="I0" Name="I0" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="FL" Name="FL" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="D" Name="D" Width="45">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings CellValuePresenterStyle="{StaticResource CheckBoxStyle1}" CellMaxWidth="45"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                    <igDP:Field Label="Số lẻ" Name="F" Width="140">
+                        <igDP:Field.Settings>
+                            <igDP:FieldSettings EditAsType="{x:Type System:Double}"/>
+                        </igDP:Field.Settings>
+                    </igDP:Field>
+                </igDP:FieldLayout>
+            </igDP:DataPresenterBase.FieldLayouts>
+        </smc:BasicGridView>
+        <TextBlock Text="Result" Grid.Row="3"/>
+        <smc:GridLayout Row="3" ColumnCount="4" ColumnWidths="*,12,45,12" Column="1">
+            <TextBox Name="txtStrBrowse" IsReadOnly="true"/>
+            <Button Click="Button_Click" Grid.Column="2" Width="45" Content="Save"/>
+        </smc:GridLayout>
+    </smc:GridLayout>
+</smc:Form>

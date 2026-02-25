@@ -1,0 +1,70 @@
+<smr:FormFilter x:Class="Arttpbtnkhac.ArttpbtnkhacLoc"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:igEditors="http://infragistics.com/Editors"
+                     xmlns:local="clr-namespace:Arttpbtnkhac"
+                     Loaded="ArttpbtnkhacLoc_Loaded" x:Name="FrmArttpbtnkhacLoc" LanguageID="Arttpbtnkhac_1" EscToClose="true"
+                     Title="Phan bo" Height="285" Width="668" ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:NegativeConverter x:Key="mau_bcConverter"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk">
+        <GroupBox Name="gbDKLoc" Grid.Row="0" Grid.Column="1" Margin="12,4,12,0">
+            <smc:GridLayout RowCount="7" RowHeights="25,25,25,25,25,25,25,25" ColumnCount="3" ColumnWidths="92,140,*">
+                <TextBlock Name="lblMa_nt" Grid.Row="0" Grid.Column="0" Text="Mã n.tệ"/>
+                <smc:AutoCompleteTextBox LostFocus="txtMa_nt_LostFocus" Name="txtMa_nt" Grid.Row="0" Grid.Column="1" AllowEmty="false"
+                                 AllowWrong="false" ListID="dmnt" IsFocus="true"
+                                 SasObj="{Binding ElementName=FrmArttpbtnkhacLoc, Path=BindingSasObj}"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                <TextBlock Name="txtTen_nt" Grid.Row="0" Grid.Column="2" TextWrapping="NoWrap" Margin="12,0,0,0"/>
+                <TextBlock Name="lblNgay_ct1" Grid.Row="1" Grid.Column="0" Text="Từ ngày"/>
+                <smc:DateTextBox Name="txtNgay_ct1" Grid.Row="1" Grid.Column="1"
+                         Value="{smc:BindingEx Path=M_NGAY_CT1, ElementName=FrmArttpbtnkhacLoc}"/>
+                <TextBlock Name="lblNgay_ct2" Grid.Row="2" Grid.Column="0" Text="Đến ngày"/>
+                <smc:DateTextBox Name="txtNgay_ct2" Grid.Row="2" Grid.Column="1"
+                         Value="{smc:BindingEx Path=M_NGAY_CT2, ElementName=FrmArttpbtnkhacLoc}"/>
+                <TextBlock Name="lblMa_kh" Grid.Row="3" Grid.Column="0" Text="Mã khách"/>
+                <smc:AutoCompleteTextBox LostFocus="txtMa_kh_LostFocus" Name="txtMa_kh" Grid.Row="3" Grid.Column="1" AllowEmty="true"
+                                 AllowWrong="true" ListID="dmkh" SasObj="{Binding ElementName=FrmArttpbtnkhacLoc, Path=BindingSasObj}"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                 Text="{smc:BindingEx Path=M_MA_KH, ElementName=FrmArttpbtnkhacLoc}"/>
+                <TextBlock Name="txtTen_kh" Grid.Row="3" Grid.Column="2" TextWrapping="NoWrap" Margin="12,0,0,0"/>
+                <TextBlock Name="lblTk" Grid.Row="4" Grid.Column="0" Text="Tk dt"/>
+                <smc:AutoCompleteTextBox LostFocus="txtTk_LostFocus" Name="txtTk" Grid.Row="4" Grid.Column="1" AllowEmty="true"
+                                 AllowWrong="false" ListID="dmtk" SasObj="{Binding ElementName=FrmArttpbtnkhacLoc, Path=BindingSasObj}"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                 Text="{smc:BindingEx Path=M_TK, ElementName=FrmArttpbtnkhacLoc}"/>
+                <TextBlock Name="txtTen_tk" Grid.Row="4" Grid.Column="2" TextWrapping="NoWrap" Margin="12,0,0,0"/>
+                <TextBlock Name="lblTk_tt" Grid.Row="5" Grid.Column="0" Text="Tk tt"/>
+                <smc:AutoCompleteTextBox LostFocus="txtTk_tt_LostFocus" Name="txtTk_tt" Grid.Row="5" Grid.Column="1" AllowEmty="true"
+                                 AllowWrong="false" ListID="dmtk" SasObj="{Binding ElementName=FrmArttpbtnkhacLoc, Path=BindingSasObj}"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                <TextBlock Name="txtTen_tk_tt" Grid.Row="5" Grid.Column="2" TextWrapping="NoWrap" Margin="12,0,0,0"/>
+                <TextBlock Name="lblMa_dvcs" Grid.Row="6" Grid.Column="0" Text="Mã ĐVCS"/>
+                <smc:AutoCompleteTextBox LostFocus="txtMa_dvcs_LostFocus" Name="txtMa_dvcs" Grid.Row="6" Grid.Column="1" AllowEmty="true"
+                                 AllowWrong="true" ListID="dmdvcs" SasObj="{Binding ElementName=FrmArttpbtnkhacLoc, Path=BindingSasObj}"
+                                 ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                 Text="{smc:BindingEx M_MA_DVCS, ElementName=FrmArttpbtnkhacLoc}"/>
+                <TextBlock Name="txtTen_dvcs" Grid.Row="6" Grid.Column="2" TextWrapping="NoWrap" Margin="12,0,0,0"/>
+            </smc:GridLayout>
+        </GroupBox>
+        <Grid Row="1" Width="150" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,12,0">
+            <TextBlock Name="lblSearch" Text="F5 - Tra cứu" Width="150" HorizontalAlignment="Right"
+                 VerticalAlignment="Center" TextAlignment="Right"/>
+        </Grid>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

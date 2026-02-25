@@ -1,0 +1,50 @@
+<smc:GridLayout x:Class="POImexInv.Componentes.InfoVoucher"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:smc="http://sis.vn/SasControls"
+                xmlns:sml="clr-namespace:SasFormBrowes;assembly=SasFormBrowes">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!--<sml:TrimConverter x:Key="TrimConverter"/>-->
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="GrdThoitslayout20" RowCount="9" ColumnCount="9" RowHeights="25,25,25,25,25,25,25,25,25"
+                  ColumnWidths="140,140,12,140,140,12,140,140,*" ColumnSpan="3">
+        <TextBlock Name="tbma_ct_kt" Text="Mã c.từ"/>
+        <TextBox x:Name="txtMa_ct_kt" Grid.Column="1" IsReadOnly="true" Text="{smc:BindingEx ma_ct_kt}"/>
+        <TextBlock Name="tbMa_qs_kt" Text="Quyển c.từ" Grid.Row="1"/>
+        <TextBox x:Name="txtMa_qs_kt" Grid.Column="1" Grid.Row="1" IsReadOnly="true" Text="{smc:BindingEx ma_qs_kt}"/>
+        <TextBlock Name="tbSo_ct_kt" Text="Số c.từ" Grid.Row="2"/>
+        <TextBox PreviewMouseLeftButtonDown="txtSo_ct_kt_PreviewMouseLeftButtonDown" x:Name="txtSo_ct_kt"
+             Grid.Column="1" Grid.Row="2" TextAlignment="Right" Padding="2,0,2,0" IsReadOnly="true"
+             Foreground="Blue" Cursor="Hand" TextDecorations="Underline"
+             Text="{smc:BindingEx so_ct_kt}"/>
+        <!--Text="{smc:BindingEx so_ct_kt, Converter={StaticResource TrimConverter}}-->
+        <TextBlock Name="tblNgay_ct_kt" Grid.Row="3" Text="Ngày c.từ" Style="{StaticResource ContentTextStyle}"/>
+        <smc:DateTextBox x:Name="txtNgay_ct_kt" Grid.Row="3" Grid.Column="1" IsReadOnly="true" AllowEmpty="false"
+                     Value="{smc:BindingEx Path=ngay_ct_kt}"/>
+        <TextBlock Name="tbTen_act" Text="Trạng thái ghi sổ" Grid.Row="4"/>
+        <TextBox x:Name="txtTen_act" Grid.Column="1" Grid.ColumnSpan="8" Grid.Row="4" IsReadOnly="true"
+             Text="{smc:BindingEx ten_gs_kt}"/>
+        <TextBlock Name="tbGhi_chu" Text="Ghi chú" Grid.Row="5"/>
+        <TextBox x:Name="txtGhi_chu" Grid.Column="1" Grid.ColumnSpan="8" Grid.Row="5" IsReadOnly="true"
+             Text="{smc:BindingEx ghi_chu}"/>
+    </smc:GridLayout>
+</smc:GridLayout>

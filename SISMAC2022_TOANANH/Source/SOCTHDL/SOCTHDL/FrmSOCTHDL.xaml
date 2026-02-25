@@ -1,0 +1,1429 @@
+﻿<smvc:FormTrans x:Class="SOCTHDL.FrmSOCTHDL"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+                xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:smc="http://sis.vn/SasControls"
+        xmlns:src="clr-namespace:SOCTHDL"
+        xmlns:igEditors="http://infragistics.com/Editors"
+                xmlns:igWindows="http://infragistics.com/Windows"
+                xmlns:igThemes="http://infragistics.com/Themes"
+                xmlns:igDP="http://infragistics.com/DataPresenter"
+                xmlns:System="clr-namespace:System;assembly=mscorlib"
+                Cm_Truoc="V_Truoc" Cm_Sau="V_Sau" Cm_Dau="V_Dau" Cm_Cuoi="V_Cuoi" Cm_Moi="V_Moi" Cm_Sua="V_Sua"
+                Cm_Xoa="V_Xoa" Cm_Huy="V_Huy" Cm_HuyHD="V_HuyHD" Cm_Nhan="V_Nhan" Cm_Xem="V_Xem"
+                Cm_Tim="V_Tim" Cm_In="V_In" PreviewKeyDown="FormMain_PreviewKeyDown"
+                EditModeEnded="FormMain_EditModeEnded" Loaded="FrmSOCTHDL_Loaded" Closed="FormMain_Closed"
+                Name="FormMain" LanguageID="SOCTHDL_4" Theme="Voucher" Height="680" Width="960"
+                AssignMaxLengthControlList="txtDia_chi;txtOng_ba;txtDien_giai;txtSo_seri;txtSo_ct;txtTy_gia;txtghi_chu;txtNhom_hh;txtGc_thue;txtHan_tt;txtT_thue_nt;txtT_thue">
+    <smvc:FormTrans.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <src:IdRecordConverterXamDataGrid x:Key="IdRecordXamDataGrid"/>
+            <smc:BoolInverter x:Key="BoolInverter"/>
+            <smvc:BindingVisibility x:Key="VisibilityConverter"/>
+            <src:StringEmpty x:Key="StringEmpty"/>
+            <smc:CheckBoxConverter x:Key="IsCheckedConverter"/>
+            <smvc:BindingStatusVoucher x:Key="StatusVoucher"/>
+            <src:BindingReadonly x:Key="ReadOnlyConverter"/>
+            <src:BindingFilter x:Key="FilterConverter"/>
+            <smvc:FormatMaskNumberConverter x:Key="MaskNumeric"/>
+            <smc:CodeValueBindingObject x:Key="IsInEditMode" Value="false"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Ma_nt0"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Lan0"/>
+            <smc:CodeValueBindingObject x:Key="M_Ngay_lct" Value="false"/>
+            <smc:CodeValueBindingObject x:Key="IsCheckedSua_tien" Value="false"/>
+            <smc:CodeValueBindingObject x:Key="IsCheckedCo_km" Value="false"/>
+            <smc:CodeValueBindingObject x:Key="IsCheckedPx_gia_dd" Value="false"/>
+            <smc:CodeValueBindingObject x:Key="Ty_Gia_ValueChange" Value="false"/>
+            <Style x:Key="ExRateTextBoxEditModeEnable" TargetType="{x:Type smc:ExRateTextBox}"
+             BasedOn="{StaticResource ExRateTextBoxStyle}">
+                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="True"/>
+                            <Condition Binding="{smc:BindingEx Path=Value, Source={StaticResource Voucher_Ma_nt0}}" Value="False"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="false"/>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MaskedTextBoxReadOnly" TargetType="{x:Type smc:MaskedTextBox}"
+             BasedOn="{StaticResource MaskedTextBoxStyle}">
+                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=Value, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ButtonEditModeEnable" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="UIElement.IsEnabled" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="TextBoxEditModeEnable" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBoxStyle}">
+                <Setter Property="TextBoxBase.IsReadOnly" Value="false"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="TextBoxBase.IsReadOnly" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="AutoCompleteTextBoxEditModeEnable" TargetType="{x:Type smc:AutoCompleteTextBox}"
+             BasedOn="{StaticResource AutoCompleteTextBoxStyle}">
+                <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="false"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="NumericTextBoxrEditModeEnable" TargetType="{x:Type smc:NumericTextBox}"
+             BasedOn="{StaticResource NumericTextBoxStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="CheckBoxEditModeEnable" TargetType="{x:Type CheckBox}"
+             BasedOn="{StaticResource CheckBoxStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="UIElement.IsEnabled" Value="false"/>
+                        <Setter Property="Control.Foreground" Value="Black"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DateTextBoxEditModeEnable" TargetType="{x:Type smc:DateTextBox}"
+             BasedOn="{StaticResource DateTextBoxStyle}">
+                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="false"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ComboBoxEditModeEnable" TargetType="{x:Type igEditors:XamComboEditor}"
+             BasedOn="{StaticResource XamComboEditorStyle}">
+                <Setter Property="igEditors:XamComboEditor.DisplayMemberPath" Value="ten_act"/>
+                <Setter Property="UIElement.IsEnabled" Value="false"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Path=Value, Source={StaticResource IsInEditMode}}" Value="False"/>
+                            <Condition Binding="{Binding Path=M_LAN, RelativeSource={RelativeSource AncestorType={x:Type smvc:FormTrans}}}"
+                         Value="E"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="igEditors:XamComboEditor.DisplayMemberPath" Value="ten_act2"/>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Path=Value, Source={StaticResource IsInEditMode}}" Value="True"/>
+                            <Condition Binding="{Binding Path=M_LAN, RelativeSource={RelativeSource AncestorType={x:Type smvc:FormTrans}}}"
+                         Value="V"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="igEditors:XamComboEditor.DisplayMemberPath" Value="ten_post"/>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Path=Value, Source={StaticResource IsInEditMode}}" Value="True"/>
+                            <Condition Binding="{Binding Path=M_LAN, RelativeSource={RelativeSource AncestorType={x:Type smvc:FormTrans}}}"
+                         Value="E"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="igEditors:XamComboEditor.DisplayMemberPath" Value="ten_post2"/>
+                    </MultiDataTrigger>
+                    <DataTrigger Binding="{Binding Path=Value, Source={StaticResource IsInEditMode}, Mode=OneWay}" Value="True">
+                        <Setter Property="UIElement.IsEnabled" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MaskedTextBoxEditModeEnable" TargetType="{x:Type smc:MaskedTextBox}"
+             BasedOn="{StaticResource MaskedTextBoxStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}}" Value="False">
+                        <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </smvc:FormTrans.Resources>
+
+    <smc:GridLayout x:Name="GrdLayout00" Margin="0" RowCount="5" RowHeights="30,150,*,25,134">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Height="28">
+            <TextBlock Name="tblnvbh" Text="NHÂN VIÊN BÁN HÀNG:" Foreground="Navy" FontWeight="DemiBold" FontSize="14" HorizontalAlignment="Left"/>
+            <TextBlock Margin="10,0,0,0" x:Name="tblusername" Text="{smc:BindingEx Path=ten_bp, Path2=ten_bp2}" Foreground="Blue" FontWeight="DemiBold" FontSize="16" HorizontalAlignment="Left"/>
+            <TextBlock Margin="50,0,0,0" x:Name="tblphim_tat" Foreground="Red" FontWeight="Bold" FontSize="14" HorizontalAlignment="Left" VerticalAlignment="Center"
+                       Text="F2-XEM, F3-SỬA, F4-THÊM MỚI, F7-IN, F8-XÓA HĐ, F9-TÌM, CRTL+S-LƯU, ALT+F4-THOÁT"/>
+        </StackPanel>
+        <smc:GridLayout Name="GrdLayout30" Row="1" RowCount="3" RowHeights="*" ColumnCount="5"
+                    ColumnWidths="23*,10,45*,12,276" Margin="12,4,12,12">
+            <GroupBox Name="gbInfo" Header="Nhấn F5 để di chuyển con chuột vào ô quét mã hàng(Barcode), Nhấn F6 để di chuyển con chuột vào ô tiền khách đưa" Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="0">
+                <smc:GridLayout Name="GrdLayout10" RowCount="5" RowHeights="30,25,30,25,*"  ColumnCount="5"
+                        ColumnWidths="140,60,100,*,100">
+                    <!--Mã vạch vật tư-->
+                    <TextBlock Name="tblPartNo" Style="{StaticResource ContentTextStyle}" Grid.Row="0" Grid.Column="0"
+                     Text="Mã vật tư(Barcode)" Foreground="Red" FontWeight="Bold" FontSize="14"/>
+
+                    <smc:NumericTextBox Name="txtSlPartNo" IsTabStop="True"  Grid.Row="0" Grid.Column="1" Value="1"
+                                            Height="28" Width="60" FontSize="16" Foreground="Blue" TabIndex="10" FontWeight="Bold"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Margin="0,0,0,0" Format="#,0" Style="{StaticResource NumericTextBoxrEditModeEnable}"/>
+                    <TextBox Name="txtPartNo" TabIndex="20" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Margin="2,0,0,0"
+                                 KeyUp="txtPartNo_KeyUp" MaxLength="128" Foreground="Blue" FontWeight="Bold"
+                                 Height="28" HorizontalAlignment="Stretch" FontSize="16" VerticalAlignment="Center"
+                        Style="{StaticResource TextBoxEditModeEnable}">
+                    </TextBox>
+                    <!--3434Nhập vài ký tự tìm kiếm, nhấn phím Enter để chọn-->
+                    <TextBlock Name="tblmavtkq" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="2,0,0,0"
+                                 FontSize="14" Foreground="Navy" FontWeight="Bold"
+                                 Height="25" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                             Style="{StaticResource ContentTextStyle}" />
+                    <Image Name="imgBarcode" Grid.Row="0" Grid.Column="4" Grid.RowSpan="1" Height="25"
+                               Stretch="UniformToFill" Source="/SOCTHDL;component/Images/barcodeicon.png" Margin="0,0"/>
+
+                    <!--Số thẻ-->
+                    <TextBlock Name="tblso_the" Text="Số thẻ" Grid.Row="2" Grid.Column="0" Style="{StaticResource ContentTextStyle}" Foreground="Red" FontWeight="Bold" FontSize="14"/>
+                    <TextBox x:Name="txtso_the" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" 
+                                 KeyUp="txtso_the_KeyUp"
+                                 Style="{StaticResource TextBoxEditModeEnable}" 
+                                 FontSize="16" Height="28" VerticalAlignment="Center" Foreground="Blue"
+                             Text="{smc:BindingEx Path=so_the}" IsTabStop="True" TabIndex="30" />
+                    <TextBlock Name="tblsothekq" Grid.Row="2" Grid.Column="3" Margin="12,0,0,0"
+                     Style="{StaticResource ContentTextStyle}" Text="{smc:BindingEx Path=ten_kh, Path2=ten_kh2}"/>
+                    <!--mã khách hàng-->
+                    <TextBlock Name="tblma_kh" Text="Mã khách" Grid.Row="3" Grid.Column="0" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:AutoCompleteTextBox PreviewLostFocus="txtMa_kh_PreviewLostFocus" Name="txtMa_kh" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
+                                   TabIndex="20" AllowEmty="false" AllowWrong="false" IsEnabled="False"
+                                   Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmkh"
+                                   Text="{smc:BindingEx Path=ma_kh}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=smvc:FormTrans}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=smvc:FormTrans}}"/>
+                    <TextBlock Name="txtTen_kh" Grid.Row="3" Grid.Column="3" Margin="12,0,0,0"
+                     Style="{StaticResource ContentTextStyle}" Text="{smc:BindingEx Path=ten_kh, Path2=ten_kh2}"/>
+
+                </smc:GridLayout>
+            </GroupBox>
+            <GroupBox Name="gbVoucher" Header="Chứng từ" Grid.Column="4" Grid.Row="0">
+                <smc:GridLayout Name="GrdVoucher" ColumnCount="2" ColumnWidths="*,140" RowCount="5"
+                        RowHeights="25,25,25,25,*">
+                    <TextBlock Name="tblngay_ct" Text="Ngày bán" Grid.Column="0" Grid.Row="0"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:DateTextBox LostFocus="txtNgay_ct_LostFocus" x:Name="txtNgay_ct" AllowEmpty="false" Grid.Column="1" IsTabStop="False" IsEnabled="False"
+                           Grid.Row="0" TabIndex="70" Value="{smc:BindingEx Path=ngay_ct}"/>
+                    <TextBlock Name="tblma_qs" Grid.Row="1" Grid.Column="0" Text="Quyển c.từ"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:AutoCompleteTextBox PreviewLostFocus="txtMa_qs_PreviewLostFocus" x:Name="txtMa_qs" Grid.Column="1" Grid.Row="1" IsTabStop="False" IsEnabled="False"
+                                   TabIndex="90" AllowEmty="false" AllowWrong="false" ListID="dmqs"
+                                   Filter="ma_cts like '%HDL%' and status=1" Text="{smc:BindingEx Path=ma_qs}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                    <TextBlock Name="tblso_ct" Grid.Row="2" Grid.Column="0" Text="Số hđ" Style="{StaticResource ContentTextStyle}"/>
+                    <TextBox x:Name="txtSo_ct" Grid.Column="1" Grid.Row="2" TabIndex="110" CharacterCasing="Upper" IsTabStop="False" IsEnabled="False"
+                   Text="{smc:BindingEx Path=so_ct}"/>
+                    <smc:GridLayout x:Name="GrNT" Row="3" Column="0" ColumnSpan="2" ColumnCount="3" ColumnWidths="*,*,140">
+                        <TextBlock Name="tblty_gia" Text="Tỷ giá" Grid.Column="0"/>
+                        <smc:AutoCompleteTextBox PreviewLostFocus="txtMa_nt_PreviewLostFocus" Name="txtMa_nt" Grid.Column="1" Width="38" 
+                                     Margin="0,0,12,0" HorizontalAlignment="Right" AllowEmty="false" AllowWrong="false" ListID="dmnt"
+                                     TabIndex="115" IsTabStop="false" Style="{StaticResource AutoCompleteTextBoxEditModeEnable}"
+                                     Text="{smc:BindingEx Path=ma_nt}"
+                                     ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                     SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                        <smc:ExRateTextBox LostFocus="txtTy_gia_LostFocus" GotFocus="txtTy_gia_GotFocus" x:Name="txtTy_gia" Grid.Column="2"
+                               IsAlwaysInEditMode="true" TabIndex="120" Margin="0" IsTabStop="False"
+                               Style="{StaticResource ExRateTextBoxEditModeEnable}" RateF="{smc:BindingEx Path=ty_giaf}"
+                               Rate="{smc:BindingEx Path=ty_gia}" KindRate="{smc:BindingEx Path=loai_tg}"
+                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TY_GIA}"/>
+                    </smc:GridLayout>
+                </smc:GridLayout>
+
+            </GroupBox>
+        </smc:GridLayout>
+
+        <smc:GridLayout Name="GrdLayout35" Row="2" RowCount="2" RowHeights="20,*" Margin="12,0,12,0"
+                    KeyboardNavigation.TabIndex="120" KeyboardNavigation.TabNavigation="Local">
+            <igWindows:XamTabControl SelectionChanged="TabInfo_SelectionChanged" x:Name="TabInfo" Grid.Row="0" Grid.RowSpan="2" IsTabStop="False"
+                               Grid.Column="0" Theme="Generic" Background="{x:Null}">
+                <Control.BorderBrush>
+                    <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="Selected"/>
+                </Control.BorderBrush>
+                <FrameworkElement.Resources>
+                    <Style TargetType="{x:Type igWindows:TabItemEx}" BasedOn="{StaticResource TabItemStyle}"/>
+                </FrameworkElement.Resources>
+                <igWindows:TabItemEx Name="tabItemHT" Header="_1. Chi tiết" TabIndex="150">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <smc:DragDropBasicGridView x:Name="DragDropGrid" Row="1">
+                        <smc:GridLayout x:Name="XamDataGridLayout">
+                            <smc:DataGridView PreviewEditModeEnded="GrdCt_PreviewEditModeEnded" AddNewRecord="GrdCt_AddNewRecord"
+                                RecordDelete="GrdCt_RecordDelete" CellDeactivating="GrdCt_CellDeactivating" KeyDown="GrdCt_KeyDown"
+                                PreviewKeyDown="GrdCt_PreviewKeyDown" KeyUp="GrdCt_KeyUp" Name="GrdCt" TabIndex="155"
+                                IsVoucher="true" Tag="{Binding Path=Value, Source={StaticResource IsInEditMode}, Mode=OneWay}">
+                                <FrameworkElement.Resources>
+                                    <DataTemplate x:Key="ControlSearchMaVatTu">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmvt"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchDvt1">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmvtdvt"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <smc:AutoCompleteTextBox.Filter>
+                                                <MultiBinding Converter="{StaticResource FilterConverter}" ConverterParameter="CT;dvt1">
+                                                    <Binding Path="Record.Cells[ma_vt].Value" Mode="OneWay"
+                                                            RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.Filter>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchKhoHang">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmkho"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Filter="{Binding DK_MA_DVCS, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchTkDt">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmtk1"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <smc:AutoCompleteTextBox.IsReadOnly>
+                                                <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_dt">
+                                                    <Binding Path="Record.Cells[tk_dt_dmvt].Value" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                    <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.IsReadOnly>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchTkKho">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" Style="{StaticResource AutoCompleteTextBoxEditModeEnable}"
+                                             ListID="dmtk1"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                             SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                             Text="{smc:BindingEx Path=Value, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}">
+                                            <smc:AutoCompleteTextBox.IsReadOnly>
+                                                <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_vt">
+                                                    <Binding Path="Record.DataItem.sua_tk_vt" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Record.DataItem.tk_vt_dmvt" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                    <Binding Path="Record.DataItem.vt_ton_kho" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.IsReadOnly>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchTkGv">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmtk1"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <smc:AutoCompleteTextBox.IsReadOnly>
+                                                <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_gv">
+                                                    <Binding Path="Record.Cells[tk_gv_dmvt].Value" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.IsReadOnly>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchTkCk">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="true" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmtk1"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <smc:AutoCompleteTextBox.IsReadOnly>
+                                                <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_ck">
+                                                    <Binding Path="Record.Cells[tl_ck].Value" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.IsReadOnly>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                    <DataTemplate x:Key="ControlSearchTkKm">
+                                        <smc:AutoCompleteTextBox nRow="6" IsBorderTextBox="false" AllowEmty="false" AllowWrong="false"
+                                             Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" ListID="dmtk1"
+                                             ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                             Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <smc:AutoCompleteTextBox.IsReadOnly>
+                                                <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_km_i">
+                                                    <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                   RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                    <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                </MultiBinding>
+                                            </smc:AutoCompleteTextBox.IsReadOnly>
+                                        </smc:AutoCompleteTextBox>
+                                    </DataTemplate>
+                                </FrameworkElement.Resources>
+                                <igDP:DataPresenterBase.FieldSettings>
+                                    <igDP:FieldSettings SummaryDisplayArea="BottomFixed" SummaryUIType="MultiSelect"/>
+                                </igDP:DataPresenterBase.FieldSettings>
+                                <igDP:DataPresenterBase.FieldLayoutSettings>
+                                    <igDP:FieldLayoutSettings HeaderPrefixAreaStyle="{StaticResource StyleHeaderPrefixArea}"
+                                            RecordSelectorStyle="{StaticResource StyleRecordSelector}" AutoGenerateFields="False"
+                                            AllowDelete="False"/>
+                                </igDP:DataPresenterBase.FieldLayoutSettings>
+                                <igDP:DataPresenterBase.FieldLayouts>
+                                    <igDP:FieldLayout>
+                                        <igDP:FieldLayout.SummaryDefinitions>
+                                            <smc:ExSummaryDefinition SourceFieldName="ton13" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="so_luong" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="tien_nt" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="tien" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="tien_nt2" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="tien2" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="ck_nt" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                            <smc:ExSummaryDefinition SourceFieldName="ck" Calculator="Sum"
+                                               Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                        </igDP:FieldLayout.SummaryDefinitions>
+                                        <smc:NotEmptyField FixedLocation="FixedToNearEdge" Name="ma_vt" Label="Mã vật tư" Width="100">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="True" LabelTextAlignment="Center">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchMaVatTu}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </smc:NotEmptyField>
+                                        <igDP:Field Label="Tên vật tư" Name="ten_vt" FixedLocation="FixedToNearEdge" Width="180">
+                                            <igDP:Field.Visibility>
+                                                <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANV">
+                                                    <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                </MultiBinding>
+                                            </igDP:Field.Visibility>
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" EditAsType="{x:Type System:String}"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tên vật tư" Name="ten_vt2" FixedLocation="FixedToNearEdge" Width="180">
+                                            <igDP:Field.Visibility>
+                                                <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANE">
+                                                    <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                </MultiBinding>
+                                            </igDP:Field.Visibility>
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" EditAsType="{x:Type System:String}"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Đvt" Name="dvt" Width="0" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" AllowSummaries="False"
+                                              EditAsType="{x:Type sys:String}"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Đvt" Name="dvt1" Width="50">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template" Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchDvt1}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="tk_km_dmvt" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Mã kho" Name="ma_kho_i" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="True" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchKhoHang}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tồn kho" Name="ton13" Visibility="Hidden">
+                                            <!--Width="140"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center" EditAsType="{x:Type System:Decimal}" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="vt_ton_kho" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Số lượng" Name="so_luong" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            AllowEdit="{Binding Path=Value, Source={StaticResource IsInEditMode}}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;so_luong">
+                                                                        <Binding Path="Record.Cells[vt_ton_kho].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[dvt].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Giá bán nt" Name="gia_nt2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" AllowSummaries="True" LabelTextAlignment="Center">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;gia_nt2">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_GIA_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền hàng" Name="tien_nt2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tien_nt2">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_nt2].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tỷ lệ ck (%)" Name="tl_ck" Width="100">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings LabelTextAlignment="Center" EditAsType="{x:Type System:Decimal}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                      Value="{smc:BindingEx Path=Value, Source={StaticResource IsInEditMode}, Converter={StaticResource BoolInverter}}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="C.khấu nt" Name="ck_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;ck_nt">
+                                                                        <Binding Path="Record.Cells[tl_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Km" Name="km_ck" Visibility="Hidden">
+                                            <!--Width="45"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:MaskedTextBox}">
+                                                            <Setter Property="smc:MaskedTextBox.Format" Value="M"/>
+                                                            <Setter Property="smc:MaskedTextBox.InputMask" Value="0,1"/>
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;km_ck">
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedCo_km}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="tk_dt_dmvt" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="gia_ton" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Giá vốn nt" Name="gia_nt" Visibility="Hidden">
+                                            <!--Width="140"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" AllowSummaries="True" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;gia_nt">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_ton].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedPx_gia_dd}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[vt_ton_kho].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_GIA_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền vốn" Name="tien_nt" Visibility="Hidden">
+                                            <!--Width="140"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True" CellMaxWidth="0"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tien_nt">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_nt].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedPx_gia_dd}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[vt_ton_kho].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_ton].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Giá bán" Name="gia2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;gia2">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_nt2].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource Ty_Gia_ValueChange}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_GIA}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền hàng" Name="tien2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tien2">
+                                                                        <Binding Path="Record.Cells[tien_nt2].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource Ty_Gia_ValueChange}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[km_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="C.khấu" Name="ck" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;ck">
+                                                                        <Binding Path="Record.Cells[ck_nt].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource Ty_Gia_ValueChange}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[tl_ck].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Giá vốn" Name="gia" Visibility="Hidden">
+                                            <!--Width="140"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True" CellMaxWidth="0"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;gia">
+                                                                        <Binding Path="Record.Cells[so_luong].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_nt].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedPx_gia_dd}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource Ty_Gia_ValueChange}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[vt_ton_kho].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_ton].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_GIA}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền vốn" Name="tien" Visibility="Hidden">
+                                            <!--Width="140"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True" CellMaxWidth="0"
+                                            EditorType="{x:Type smc:NumericTextBox}">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type igEditors:XamNumericEditor}">
+                                                            <Setter Property="igEditors:ValueEditor.IsReadOnly">
+                                                                <Setter.Value>
+                                                                    <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tien">
+                                                                        <Binding Path="Record.Cells[tien_nt].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedSua_tien}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsCheckedPx_gia_dd}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                                        <Binding Path="Value" Source="{StaticResource Ty_Gia_ValueChange}" Mode="OneWay"/>
+                                                                        <Binding Path="Record.Cells[vt_ton_kho].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                        <Binding Path="Record.Cells[gia_ton].Value" Mode="OneWay"
+                                             RelativeSource="{RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}"/>
+                                                                    </MultiBinding>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tk dt" Name="tk_dt" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTkDt}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tk ck" Name="tk_ck" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center" CellMaxHeight="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTkCk}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tk cp km" Name="tk_km_i" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTkKm}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tk kho" Name="tk_vt" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTkKho}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="tk_gv_dmvt" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tk gv" Name="tk_gv" Visibility="Hidden">
+                                            <!--Width="100"-->
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:String}" LabelTextAlignment="Center" CellMaxWidth="0">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:ControlHostEditor}">
+                                                            <Setter Property="Control.Template"
+                                      Value="{Binding Path=EditTemplate, RelativeSource={RelativeSource Self}}"/>
+                                                            <Setter Property="smc:ControlHostEditor.EditDataTemplate" Value="{StaticResource ControlSearchTkGv}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Name="tk_ck_dmvt" Visibility="Hidden">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings CellMaxWidth="0"/>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                    </igDP:FieldLayout>
+                                </igDP:DataPresenterBase.FieldLayouts>
+                            </smc:DataGridView>
+                        </smc:GridLayout>
+                    </smc:DragDropBasicGridView>
+                </igWindows:TabItemEx>
+
+                <igWindows:TabItemEx Name="tabItemTT" Header="_2. Tt t.hợp" TabIndex="150">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <smc:DragDropBasicGridView x:Name="DragDropGridTT" Row="1">
+                        <Grid x:Name="XamDataGridLayoutTT">
+                            <smc:DataGridView Name="GrdTT" TabIndex="155" IsVoucher="true" Margin="0,4,0,-4" DataSource="{Binding}">
+                                <igDP:DataPresenterBase.FieldSettings>
+                                    <igDP:FieldSettings SummaryDisplayArea="BottomFixed" AllowEdit="False" SummaryUIType="MultiSelect"/>
+                                </igDP:DataPresenterBase.FieldSettings>
+                                <igDP:DataPresenterBase.FieldLayoutSettings>
+                                    <igDP:FieldLayoutSettings HeaderPrefixAreaStyle="{StaticResource StyleHeaderPrefixArea}"
+                                            RecordSelectorStyle="{StaticResource StyleRecordSelector}" AutoGenerateFields="False"
+                                            AllowDelete="False"/>
+                                </igDP:DataPresenterBase.FieldLayoutSettings>
+                                <igDP:DataPresenterBase.FieldLayouts>
+                                    <igDP:FieldLayout>
+                                        <igDP:Field Label="Số lượng" Name="t_so_luong" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Số lượng km" Name="t_sl_km" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_SL}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền hàng nt" Name="t_tien_nt2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền hàng" Name="t_tien2" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền ck nt" Name="t_ck_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền ck" Name="t_ck" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền sau ck nt" Name="t_tien_sau_ck_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền sau ck" Name="t_tien_sau_ck" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền thuế nt" Name="t_thue_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền thuế" Name="t_thue" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tiền tt nt" Name="t_tt_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tiền tt" Name="t_tt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền km nt" Name="t_tien_km_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền km" Name="t_tien_km" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền thuế hàng km" Name="t_thue_km_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tiền thuế hàng km" Name="t_thue_km" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tiền km nt" Name="tien_tc_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tiền km" Name="tien_tc" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tt+km nt" Name="t_tt_km_nt" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                        <igDP:Field Label="Tổng tt+km" Name="t_tt_km" Width="140">
+                                            <igDP:Field.Settings>
+                                                <igDP:FieldSettings EditAsType="{x:Type System:Decimal}" LabelTextAlignment="Center" AllowSummaries="True">
+                                                    <igDP:FieldSettings.EditorStyle>
+                                                        <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                            <Setter Property="igEditors:ValueEditor.Format"
+                                      Value="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"/>
+                                                        </Style>
+                                                    </igDP:FieldSettings.EditorStyle>
+                                                </igDP:FieldSettings>
+                                            </igDP:Field.Settings>
+                                        </igDP:Field>
+                                    </igDP:FieldLayout>
+                                </igDP:DataPresenterBase.FieldLayouts>
+                            </smc:DataGridView>
+                        </Grid>
+                    </smc:DragDropBasicGridView>
+                </igWindows:TabItemEx>
+            </igWindows:XamTabControl>
+            <StackPanel Name="panelSuaTruongTien" HorizontalAlignment="Right" Orientation="Horizontal">
+                <CheckBox Click="ChkSua_tien_Click" Name="ChkSua_tien" Content="Sửa trường tiền" IsTabStop="false"
+                  Margin="12,0,0,0" Style="{StaticResource CheckBoxEditModeEnable}"
+                  IsChecked="{smc:BindingEx sua_tien, Converter={StaticResource IsCheckedConverter}}"/>
+                <CheckBox Click="ChkPx_gia_dd_Click" Name="ChkPx_gia_dd" Content="Xuất theo giá vốn đích danh cho VT giá TB" Visibility="Collapsed"
+                  IsTabStop="false" Margin="12,0,0,0" Style="{StaticResource CheckBoxEditModeEnable}"
+                  IsChecked="{smc:BindingEx px_gia_dd, Converter={StaticResource IsCheckedConverter}}"/>
+                <TextBlock Name="tblCtrl_Tab" Text="Ctrl+Tab - Ra khỏi chi tiết" Margin="12,0,0,0"/>
+            </StackPanel>
+
+
+        </smc:GridLayout>
+
+        <StackPanel Name="panel40" Grid.Row="3" Margin="12,0" HorizontalAlignment="Left" Orientation="Horizontal">
+            <CheckBox Click="ChkSua_tkthue_Click" Name="ChkSua_tkthue" Content="Sửa ht thuế" IsTabStop="false"
+                Style="{StaticResource CheckBoxEditModeEnable}"
+                IsChecked="{smc:BindingEx sua_tkthue, Converter={StaticResource IsCheckedConverter}}"/>
+            <CheckBox Click="ChkSua_thue_Click" Name="ChkSua_thue" Content="Sửa tiền thuế" Margin="12,0,0,0"
+                IsTabStop="false" Style="{StaticResource CheckBoxEditModeEnable}"
+                IsChecked="{smc:BindingEx sua_thue, Converter={StaticResource IsCheckedConverter}}"/>
+            <CheckBox Click="ChkTinh_ck_Click" Name="ChkTinh_ck" Content="Tính thuế theo giá trước chiết khấu"
+                Margin="12,0,0,0" IsTabStop="false" Style="{StaticResource CheckBoxEditModeEnable}"
+                IsChecked="{smc:BindingEx tinh_ck, Converter={StaticResource IsCheckedConverter}}"/>
+            <Button Click="btnViewPT1_Click" Name="btnViewPT1" Content="Xem phiếu thu" Grid.Column="0" Grid.Row="5"
+              Margin="12,0,0,0" Width="92" IsTabStop="false" HorizontalAlignment="Left"
+              VerticalAlignment="Center">
+                <FrameworkElement.Style>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonStyle}">
+                        <Setter Property="UIElement.IsEnabled" Value="true"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{smc:BindingEx stt_rec_pt, Converter={StaticResource StringEmpty}}" Value="true"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="UIElement.IsEnabled" Value="false"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </FrameworkElement.Style>
+            </Button>
+            <TextBlock x:Name="lblstt_rec_pt" Grid.Row="5" Grid.Column="1" Width="110" HorizontalAlignment="Right"
+                 Style="{StaticResource ContentTextStyle}" Text="{smc:BindingEx Path=so_ct_pt}"/>
+        </StackPanel>
+
+        <GroupBox Name="GroupTotal" Header="Tổng cộng" Margin="12,0,12,12" Grid.Row="4">
+            <smc:GridLayout Name="GridLayout45" Row="3" RowCount="1" RowHeights="*" ColumnCount="10"
+                      ColumnWidths="12,235,12,230,12,120,12*,230,12,120">
+                <smc:GridLayout Name="GrdLayoutThue" Column="0" ColumnSpan="2" Margin="0" RowCount="5" RowHeights="25,25,25,25,25"
+                        ColumnCount="4" HorizontalAlignment="Stretch" ColumnWidths="*,38,90,45">
+                    <TextBlock Name="tblma_thue" Text="Mã t.suất" Grid.Row="0" Grid.Column="0"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:AutoCompleteTextBox PreviewLostFocus="txtMa_thue_PreviewLostFocus" IsTabStop="False"
+                                   PreviewLostKeyboardFocus="txtMa_thue_PreviewLostKeyboardFocus" x:Name="txtMa_thue" TabIndex="510"
+                                   Grid.Column="1" Grid.Row="0" AllowEmty="false" AllowWrong="false" ListID="dmthue"
+                                   Style="{StaticResource AutoCompleteTextBoxEditModeEnable}" Text="{smc:BindingEx Path=ma_thue}"
+                                   ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                   SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+                    <TextBlock Name="tblThue_suat" Text="T.suất (%) " Margin="12,0,0,0" Grid.Column="2" Grid.ColumnSpan="1"
+                     Grid.Row="0" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtThue_suat_ValueChanged" Name="txtThue_suat" IsReadOnly="true" IsTabStop="false"
+                              Grid.Column="3" Text="10.00" Grid.Row="0" Value="{smc:BindingEx Path=thue_suat}"/>
+                    <TextBlock Name="tblTk_thue" Text="Ht thuế" Grid.Row="1" Grid.Column="0"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:GridLayout Name="PanelThue" Row="1" Column="1" ColumnSpan="3" ColumnCount="3" ColumnWidths="*,10,*"
+                          HorizontalAlignment="Stretch">
+                        <smc:AutoCompleteTextBox x:Name="txtTk_thue_no" TabIndex="515" AllowWrong="false" ListID="dmtk1" IsTabStop="False"
+                                     Text="{smc:BindingEx Path=tk_thue_no}"
+                                     ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                     SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}">
+                            <FrameworkElement.Style>
+                                <Style TargetType="{x:Type smc:AutoCompleteTextBox}">
+                                    <Setter Property="smc:AutoCompleteTextBox.IsReadOnly">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_thue_no_IsReadOnly">
+                                                <Binding Path="sua_tkthue" Mode="OneWay"/>
+                                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="smc:AutoCompleteTextBox.AllowEmty">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_thue_no_AllowEmty">
+                                                <Binding Path="sua_tkthue" Mode="OneWay"/>
+                                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </FrameworkElement.Style>
+                        </smc:AutoCompleteTextBox>
+                        <TextBlock Name="tbl01" Text="/" Width="10" Grid.Column="1" TextAlignment="Center"/>
+                        <smc:AutoCompleteTextBox PreviewLostFocus="txtTk_thue_co_PreviewLostFocus" PreviewGotFocus="txtTk_thue_co_PreviewGotFocus"
+                                     x:Name="txtTk_thue_co" TabIndex="520" Grid.Column="2" AllowEmty="false" AllowWrong="false" IsTabStop="False"
+                                     ListID="dmtk1" Text="{smc:BindingEx Path=tk_thue_co}"
+                                     ParentControl="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                     SasObj="{Binding Path=BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}">
+                            <FrameworkElement.Style>
+                                <Style TargetType="{x:Type smc:AutoCompleteTextBox}">
+                                    <Setter Property="smc:AutoCompleteTextBox.IsReadOnly">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_thue_no_IsReadOnly">
+                                                <Binding Path="sua_tkthue" Mode="OneWay"/>
+                                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                <Binding Path="loai_tk_co" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="smc:AutoCompleteTextBox.AllowEmty">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;tk_thue_no_AllowEmty">
+                                                <Binding Path="sua_tkthue" Mode="OneWay"/>
+                                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                                                <Binding Path="loai_tk_co" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </FrameworkElement.Style>
+                        </smc:AutoCompleteTextBox>
+                    </smc:GridLayout>
+                </smc:GridLayout>
+
+                <smc:GridLayout Name="GrdLayoutTong_NT" Column="3" Margin="0" Row="1" RowCount="6" RowHeights="25,25,25,25,25,*"
+                        ColumnCount="2" ColumnWidths="2*,120">
+                    <TextBlock Name="tblt_tien_nt" Text="Cộng tiền hàng" Grid.Column="0" Grid.Row="0"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtt_tien_nt2_ValueChanged" Name="txtt_tien_nt2" IsReadOnly="true" IsTabStop="false"
+                              Grid.Row="0" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tien_nt2}"/>
+                    <TextBlock Name="tblt_ck_nt" Text="Tiền ck" Grid.Column="0" Grid.Row="1"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtt_ck_nt_ValueChanged" Name="txtt_ck_nt" IsReadOnly="true" IsTabStop="false"
+                              Grid.Row="1" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_ck_nt}"/>
+                    <TextBlock Name="tblt_tien_sau_ck_nt" Text="Tiền sau ck" Grid.Column="0" Grid.Row="2"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_tien_sau_ck_nt" IsReadOnly="true" IsTabStop="false" Grid.Row="2" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tien_sau_ck_nt}"/>
+                    <TextBlock Name="tblt_thue_nt" Text="Tiền thuế GTGT" Grid.Column="0" Grid.Row="3"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_thue_nt_ValueChanged" LostFocus="txtT_thue_nt_LostFocus" Name="txtT_thue_nt"
+                              Grid.Row="3" Grid.Column="1" IsTabStop="false" Value="{smc:BindingEx Path=t_thue_nt}"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}">
+                        <igEditors:ValueEditor.IsReadOnly>
+                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;t_thue_nt_readOnly">
+                                <Binding Path="sua_thue" Mode="OneWay"/>
+                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                            </MultiBinding>
+                        </igEditors:ValueEditor.IsReadOnly>
+                    </smc:NumericTextBox>
+                </smc:GridLayout>
+                <smc:GridLayout Name="GrdLayoutTong" Column="5" Row="1" RowCount="6" RowHeights="25,25,25,25,*" ColumnCount="1">
+                    <UIElement.Visibility>
+                        <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="NotMaNt0">
+                            <Binding Path="Value" Source="{StaticResource Voucher_Ma_nt0}"/>
+                        </MultiBinding>
+                    </UIElement.Visibility>
+                    <smc:NumericTextBox ValueChanged="txtt_tien2_ValueChanged" Name="txtt_tien2" IsReadOnly="true" IsTabStop="false"
+                              Grid.Row="0"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_tien2}"/>
+                    <smc:NumericTextBox ValueChanged="txtt_ck_ValueChanged" Name="txtt_ck" IsReadOnly="true" IsTabStop="false" Grid.Row="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_ck}"/>
+                    <smc:NumericTextBox Name="txtt_tien_sau_ck" IsReadOnly="true" IsTabStop="false" Grid.Row="2"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_tien_sau_ck}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_thue_ValueChanged" LostFocus="txtT_thue_LostFocus" Name="txtT_thue" Grid.Row="3"
+                              TabIndex="570" Value="{smc:BindingEx Path=t_thue}"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}">
+                    </smc:NumericTextBox>
+                </smc:GridLayout>
+
+                <smc:GridLayout Name="GrdLayoutTT_NT" Column="7" Margin="0" Row="1" RowCount="4" RowHeights="30,30,30,*"
+                        ColumnCount="2" ColumnWidths="2*,120">
+                    <TextBlock Name="tblt_tt_nt" Text="Tổng tiền tt" Grid.Column="0" Grid.Row="0" Foreground="Red" FontWeight="Bold" FontSize="14" Height="25"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_tt_nt_ValueChanged" Name="txtT_tt_nt" IsReadOnly="true" IsTabStop="false"
+                              Grid.Row="0" Grid.Column="1" Foreground="Red" FontWeight="Bold" FontSize="14" Height="25"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tt_nt}"/>
+
+                    <TextBlock Name="tblt_tra_nt" Text="Tiền khách đưa" Grid.Column="0" Grid.Row="1" FontSize="14" Foreground="Blue" FontWeight="Bold" Height="25"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_tra_nt_ValueChanged" LostFocus="txtT_tra_nt_LostFocus" Name="txtT_tra_nt" IsTabStop="True"
+                                        Style="{StaticResource NumericTextBoxrEditModeEnable}"
+                              Grid.Row="1" Grid.Column="1" Foreground="Blue" FontWeight="Bold" FontSize="14" Height="25"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tra_nt}"/>
+
+                    <TextBlock Name="tblt_thua_nt" Text="Tiền trả khách" Grid.Column="0" Grid.Row="2" FontWeight="Bold" FontSize="14" Height="25"
+                     Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_thua_nt_ValueChanged" Name="txtT_thua_nt" IsReadOnly="true" IsTabStop="false"
+                              Grid.Row="2" Grid.Column="1" FontWeight="Bold" FontSize="14" Height="25"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_thua_nt}"/>
+
+                </smc:GridLayout>
+                <smc:GridLayout Name="GrdLayoutTT" Column="9" Row="1" RowCount="4" RowHeights="30,30,30,*" ColumnCount="1">
+                    <UIElement.Visibility>
+                        <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="NotMaNt0">
+                            <Binding Path="Value" Source="{StaticResource Voucher_Ma_nt0}"/>
+                        </MultiBinding>
+                    </UIElement.Visibility>
+                    <smc:NumericTextBox ValueChanged="txtT_tt_ValueChanged" Name="txtT_tt" IsReadOnly="true" IsTabStop="false" Grid.Row="0"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_tt}"/>
+                    <smc:NumericTextBox ValueChanged="txtT_tra_ValueChanged" LostFocus="txtT_tra_LostFocus" Name="txtT_tra"  IsTabStop="True" Grid.Row="1"
+                                        Style="{StaticResource NumericTextBoxrEditModeEnable}"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_tra}">
+                        <igEditors:ValueEditor.IsReadOnly>
+                            <MultiBinding Converter="{StaticResource ReadOnlyConverter}" ConverterParameter="CT;t_thua_readOnly">
+                                <Binding Path="Value" Source="{StaticResource IsInEditMode}" Mode="OneWay"/>
+                            </MultiBinding>
+                        </igEditors:ValueEditor.IsReadOnly>
+                    </smc:NumericTextBox>
+                    <smc:NumericTextBox ValueChanged="txtT_thua_ValueChanged" Name="txtT_thua" IsReadOnly="true" IsTabStop="false" Grid.Row="2"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN}"
+                              Value="{smc:BindingEx Path=t_thua}"/>
+                </smc:GridLayout>
+
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:GridLayout>
+</smvc:FormTrans>

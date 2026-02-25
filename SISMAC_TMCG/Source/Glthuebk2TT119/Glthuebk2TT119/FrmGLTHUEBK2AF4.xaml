@@ -1,0 +1,30 @@
+<smr:FormFilter x:Class="Glthuebk2TT119.FrmGLTHUEBK2AF4"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:local="clr-namespace:Glthuebk2TT119"
+                     Loaded="_FrmGLTHUEBK2AF4_Loaded" Closed="_FrmGLTHUEBK2AF4_Closed" x:Name="_FrmGLTHUEBK2AF4"
+                     LanguageID="glthuebk2TT28AF4" Height="143" Width="800" Title="FrmGLTHUEBK2AF4" EscToClose="true">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" OnCancel="grdConfirm_OnCancel" Name="grdConfirm">
+        <GroupBox Name="gpCon" Margin="12,4,12,0">
+            <smc:GridLayout Name="grdMain" ColumnCount="4" ColumnWidths="150, *">
+                <TextBlock Name="lblPath" Grid.Column="0" Text="Tập tin XML"/>
+                <DockPanel Name="gp" Grid.Column="1">
+                    <Button Click="Button_Click" x:Name="btnBrowse" DockPanel.Dock="Right" Margin="12,0, 0, 0">...</Button>
+                    <TextBox Name="txtPath"/>
+                </DockPanel>
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

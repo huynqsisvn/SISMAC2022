@@ -1,0 +1,99 @@
+<smr:FormFilter x:Class="TKTCNKD.Gltctm15FHeader"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:igEditors="http://infragistics.com/Editors"
+                     xmlns:local="clr-namespace:TKTCNKD"
+                     Loaded="FrmGltctm15F_Loaded" x:Name="FrmGltctm15F" EscToClose="true" LanguageID="TKTCNKDF"
+                     Title="Bảng cân đối ps các tài khoản" Height="551" Width="800">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:NegativeConverter x:Key="mau_bcConverter"/>
+            <local:KhongAmConvertor x:Key="khongamconvertor"/>
+            <Style x:Key="txtStyle" TargetType="{x:Type local:CustomTextBox}" BasedOn="{StaticResource TextBoxStyle}"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" Name="grdMain">
+        <smc:GridLayout Name="gpLayout" RowCount="3" RowHeights="155, 0,*" Margin="12,4,12,0">
+            <smc:GridLayout Name="grd00" Grid.Row="0" RowCount="6" ColumnCount="3" ColumnWidths="60,12,*">
+                <TextBlock Name="lbl001" Grid.Row="0" Grid.Column="2" Text="HKD, CNKD nộp thuế theo phương pháp khoán"/>
+                <TextBlock Name="lbl002" Grid.Row="1" Grid.Column="2" Text="CNKD nộp thuế theo từng lần phát sinh"/>
+                <TextBlock Name="lbl003" Grid.Row="2" Grid.Column="2" Text="Tổ chức, cá nhân khai thuế thay, nộp thuế thay"/>
+                <TextBlock Name="lbl004" Grid.Row="3" Grid.Column="2" Text="HKD, CNKD nộp thuế theo phương pháp kê khai"/>
+                <TextBlock Name="lbl005" Grid.Row="4" Grid.Column="2" Text="HKD, CNKD trong lĩnh vực ngành nghề có căn cứ xác định được doanh thu theo xác nhận của sơ quan chức năng"/>
+                <TextBlock Name="lbl006" Grid.Row="5" Grid.Column="2" Text="Hộ khoán chuyển đổi phương pháp tính thuế"/>
+            </smc:GridLayout>
+
+            <smc:GridLayout Name="grd03" Grid.Row="2" RowCount="28" ColumnCount="5" ColumnWidths="60,12,240,140,*">
+                <TextBlock Name="lbl301" Grid.Row="0" Grid.Column="2" Text="Người nộp thuế"/>
+                <TextBlock Name="lbl302" Grid.Row="1" Grid.Column="2" Text="Tên cửa hàng/thương hiệu"/>
+                <TextBlock Name="lbl303" Grid.Row="2" Grid.Column="2" Text="Tài khoản ngân hàng"/>
+                <TextBlock Name="lbl304" Grid.Row="3" Grid.Column="2" Text="Mã số thuế"/>
+                <TextBlock Name="lbl305" Grid.Row="4" Grid.Column="2" Text="Ngành nghề kinh doanh"/>
+                
+                <TextBlock Name="lbl306" Grid.Row="5" Grid.Column="2" Text="Thay đổi thông tin"/>
+                <TextBlock Name="lbl307" Grid.Row="6" Grid.Column="2" Text="Diện tích kinh doanh"/>
+                <TextBlock Name="lbl307a" Grid.Row="6" Grid.Column="2" Text="[09a] Đi thuê"/>
+                <TextBlock Name="lbl308" Grid.Row="7" Grid.Column="2" Text="Số lượng lao động sử dụng thường xuyên"/>
+                <TextBlock Name="lbl309" Grid.Row="8" Grid.Column="2" Text="Thời gian hoạt động trong ngày từ"/>
+                <TextBlock Name="lbl310" Grid.Row="9" Grid.Column="2" Text="giờ"/>
+                <TextBlock Name="lbl310a" Grid.Row="9" Grid.Column="2" Text="phút đến"/>
+                <TextBlock Name="lbl310b" Grid.Row="9" Grid.Column="2" Text="giờ"/>
+                <TextBlock Name="lbl310c" Grid.Row="9" Grid.Column="2" Text="phút"/>
+                <TextBlock Name="lbl311" Grid.Row="10" Grid.Column="2" Text="Địa chỉ kinh doanh:"/>
+                <TextBlock Name="lbl311a" Grid.Row="11" Grid.Column="2" Text="[12a] Thay đổithông tin"/>
+
+                <TextBlock Name="lbl312" Grid.Row="12" Grid.Column="2" Text="Tỉnh/Thành phố"/>
+                <TextBlock Name="lbl313" Grid.Row="13" Grid.Column="2" Text="Quận/Huyện/Thị xã/ tp thuộc tỉnh"/>
+                <TextBlock Name="lbl314" Grid.Row="14" Grid.Column="2" Text="Phường/Xã/Thị trấn"/>
+                <TextBlock Name="lbl315" Grid.Row="15" Grid.Column="2" Text="Số nhà, đường phố/xóm/ấp/thôn"/>
+                <TextBlock Name="lbl316" Grid.Row="16" Grid.Column="2" Text="Kinh doanh tại chợ biên giới"/>
+                
+                <TextBlock Name="lbl317" Grid.Row="17" Grid.Column="2" Text="Địa chỉ cư trú"/>
+                <TextBlock Name="lbl317a" Grid.Row="17" Grid.Column="2" Text="Tỉnh/Thành phố"/>
+                <TextBlock Name="lbl317b" Grid.Row="17" Grid.Column="2" Text="Quận/Huyện/Thị xã/tp thuộc tỉnh"/>
+                <TextBlock Name="lbl317c" Grid.Row="17" Grid.Column="2" Text="Phường/Xã/Thị trấn"/>
+                <TextBlock Name="lbl317d" Grid.Row="27" Grid.Column="2" Text="Tỉnh/Thành phố"/>
+                <TextBlock Name="lbl317e" Grid.Row="27" Grid.Column="2" Text="Số nhà, đường phố/xóm/ấp/thôn"/>
+
+                <TextBlock Name="lbl318" Grid.Row="18" Grid.Column="2" Text="Điện thoại"/>
+                <TextBlock Name="lbl318a" Grid.Row="18" Grid.Column="2" Text="[15] Fax"/>
+                <TextBlock Name="lbl318b" Grid.Row="18" Grid.Column="2" Text="[16] Email"/>
+
+                <TextBlock Name="lbl319" Grid.Row="19" Grid.Column="2" Text="Văn bản ủy quyền khai thuế (nếu có)"/>
+                <TextBlock Name="lbl319a" Grid.Row="19" Grid.Column="2" Text="Ngày"/>
+
+                <TextBlock Name="lbl320" Grid.Row="20" Grid.Column="2" Text="Tên đại lý thuế (nếu có)"/>
+                <TextBlock Name="lbl321" Grid.Row="21" Grid.Column="2" Text="Mã số thuế đại lý (nếu có)"/>
+                <TextBlock Name="lbl322" Grid.Row="22" Grid.Column="2" Text="Hợp đồng đại lý thuế: Số"/>
+                <TextBlock Name="lbl322a" Grid.Row="22" Grid.Column="2" Text="Ngày"/>
+
+                <TextBlock Name="lbl323" Grid.Row="23" Grid.Column="2" Text="Tên của tổ chức khai thay (nếu có)"/>
+                <TextBlock Name="lbl324" Grid.Row="24" Grid.Column="2" Text="Mã số thuế:"/>
+                <TextBlock Name="lbl325" Grid.Row="25" Grid.Column="2" Text="Địa chỉ"/>
+
+                <TextBlock Name="lbl326" Grid.Row="26" Grid.Column="2" Text="Điện thoại"/>
+                <TextBlock Name="lbl326a" Grid.Row="27" Grid.Column="2" Text="[26] Fax"/>
+                <TextBlock Name="lbl326b" Grid.Row="28" Grid.Column="2" Text="[27] Email"/>
+            </smc:GridLayout>
+            
+            
+        </smc:GridLayout>
+        <Canvas Name="pnlSearch" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right"
+            Margin="0,0,100,33">
+            <TextBlock Name="lblSearch" Text="F5 - Tra cứu"/>
+        </Canvas>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

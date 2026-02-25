@@ -1,0 +1,86 @@
+<smc:Form x:Class="INSD0.NewFrm"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:local="clr-namespace:INSD0"
+          Loaded="Form_Loaded" Closed="INSD0_Closed" KeyDown="INSD0_KeyDown" Name="INSD0"
+          LanguageID="INSD0_0" Theme="Voucher" Title="Vao so du cong no phai thu dau ky" Height="254"
+          Width="618" ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:EditModeBindingObject x:Key="IsInEditMode" IsEditMode="false"/>
+            <local:FormatToMaskConverter x:Key="MaskConverter"/>
+            <Style x:Key="TextBoxReadOnly" TargetType="{x:Type smc:NumericTextBox}">
+                <Setter Property="IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="AutoTextBoxReadOnly" TargetType="{x:Type smc:AutoCompleteTextBox}">
+                <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="smc:AutoCompleteTextBox.IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="_confirmGridview_OnOk" OnCancel="_confirmGridview_OnCancel" Name="_confirmGridview">
+        <smc:ExTabControl Name="TabControl" Theme="Generic" Margin="12,12,12,0">
+            <smc:ExTabItem Name="TabItem" Header="Thông tin">
+                <smc:GridLayout Margin="8,5,-9,0" RowCount="6" RowHeights="25,25,25,25,25,0" ColumnCount="6"
+                        ColumnWidths="100,140,12,170,140,*">
+                    <TextBlock Name="lbMaKho" Text="Mã kho" Margin="0" VerticalAlignment="Center" Padding="0"/>
+                    <TextBlock Name="lbMaVt" Text="Mã vật tư" Grid.Row="1" Margin="0" VerticalAlignment="Center" Padding="0"/>
+                    <TextBlock Name="lbMaLo" Text="Sô seri" Grid.Row="2" Margin="0" VerticalAlignment="Center" Padding="0"/>
+                    <TextBlock Name="lbTonDau" Text="SL tồn đầu" Grid.Row="3" Margin="0" VerticalAlignment="Center" Padding="0"/>
+                    <TextBlock Name="lbDuDau" Text="Tiền tồn đầu" Grid.Row="4" Margin="0" VerticalAlignment="Center" Padding="0"/>
+                    <TextBlock Name="lbDuDauNT" Text="Tiền tồn đầu n.tệ" Grid.Row="5" Margin="0" VerticalAlignment="Center"
+                     Padding="0"/>
+                    <smc:AutoCompleteTextBox LostFocus="txtMaKho_LostFocus" Name="txtMaKho" ListID="dmkho" nRow="5" Grid.Column="1"
+                                   Style="{StaticResource AutoTextBoxReadOnly}" TabIndex="1" Height="20"
+                                   ParentControl="{Binding ElementName=INSD0}"
+                                   SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type smc:Form}}}"/>
+                    <smc:AutoCompleteTextBox LostFocus="txtMaVT_LostFocus" Name="txtMaVT" ListID="dmvt"
+                                   FilterAdd="vt_ton_kho = 1 AND gia_ton != 3" nRow="10" Grid.Row="1" Grid.Column="1"
+                                   Style="{StaticResource AutoTextBoxReadOnly}" TabIndex="2" Height="20"
+                                   ParentControl="{Binding ElementName=INSD0}"
+                                   SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"/>
+                    <smc:AutoCompleteTextBox LostFocus="txtMaLo_LostFocus" Name="txtMaLo" ListID="dmlo"
+                                   nRow="10" Grid.Row="2" Grid.Column="1" AllowEmty="True"
+                                   Style="{StaticResource AutoTextBoxReadOnly}" TabIndex="2" Height="20"
+                                   ParentControl="{Binding ElementName=INSD0}"
+                                   SasObj="{Binding BindingSasObj, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"/>
+                    <smc:NumericTextBox GotFocus="txtTonDau_GotFocus" Name="txtTonDau" Grid.Column="1" Grid.Row="3"
+                              Style="{StaticResource TextBoxReadOnly}" Margin="0" TabIndex="3" Padding="0" Height="20">0</smc:NumericTextBox>
+                    <smc:NumericTextBox GotFocus="txtDuDau_GotFocus" Name="txtDuDau" Grid.Column="1" Grid.Row="4" Margin="0" TabIndex="4"
+                              Style="{StaticResource TextBoxReadOnly}" Padding="0" Height="20">0</smc:NumericTextBox>
+                    <smc:NumericTextBox GotFocus="txtDuDauNT_GotFocus" Name="txtDuDauNT" Grid.Column="1" Grid.Row="5" Margin="0"
+                              TabIndex="5" Style="{StaticResource TextBoxReadOnly}" Padding="0" Visibility="Collapsed"
+                              Height="20">0</smc:NumericTextBox>
+                    <TextBlock Name="lbTenKho" Grid.Column="2" Margin="12,2.5,0,2.5" TextWrapping="WrapWithOverflow"
+                     Grid.ColumnSpan="3"/>
+                    <TextBlock Name="lbTenVT" Margin="12,2.5,0,2.5" Grid.Column="2" Grid.Row="1" TextWrapping="WrapWithOverflow"
+                     Grid.ColumnSpan="3"/>
+                    <TextBlock Name="lbTenLo" Margin="12,2.5,0,2.5" Grid.Column="2" Grid.Row="2" TextWrapping="WrapWithOverflow"
+                     Grid.ColumnSpan="3"/>
+                </smc:GridLayout>
+            </smc:ExTabItem>
+        </smc:ExTabControl>
+    </smc:ConfirmGridView>
+</smc:Form>

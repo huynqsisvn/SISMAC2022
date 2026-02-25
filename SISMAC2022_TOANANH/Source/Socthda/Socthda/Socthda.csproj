@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FE70FFB1-4847-48A9-ACDE-E5F909CE338B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Socthda</RootNamespace>
+    <AssemblyName>Socthda</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Prog_TOANANH\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>3</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ArapLib">
+      <HintPath>..\..\..\Program\ArapLib.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF3.DataPresenter.v10.2">
+      <HintPath>..\..\..\Program\InfragisticsWPF3.DataPresenter.v10.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF3.Editors.v10.2">
+      <HintPath>..\..\..\Program\InfragisticsWPF3.Editors.v10.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF3.v10.2">
+      <HintPath>..\..\..\Program\InfragisticsWPF3.v10.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InvtLib">
+      <HintPath>..\..\..\Program\InvtLib.dll</HintPath>
+    </Reference>
+    <Reference Include="SasControls, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasControls.dll</HintPath>
+    </Reference>
+    <Reference Include="SasCusEinvoice, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasCusEinvoice.dll</HintPath>
+    </Reference>
+    <Reference Include="SasDataLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasDataLib.dll</HintPath>
+    </Reference>
+    <Reference Include="SasDefine, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasDefine.dll</HintPath>
+    </Reference>
+    <Reference Include="SasErrorLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasErrorLib.dll</HintPath>
+    </Reference>
+    <Reference Include="SasFormBrowes, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasFormBrowes.dll</HintPath>
+    </Reference>
+    <Reference Include="SasFormReport, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasFormReport.dll</HintPath>
+    </Reference>
+    <Reference Include="SasLanguages, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasLanguages.dll</HintPath>
+    </Reference>
+    <Reference Include="SasLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasLib.dll</HintPath>
+    </Reference>
+    <Reference Include="SasUtilities, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="SasVoucherLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Prog\SasVoucherLib.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.XML" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="BindingFilter.cs" />
+    <Compile Include="BindingReadonly.cs" />
+    <Compile Include="FrmCopy.xaml.cs">
+      <DependentUpon>FrmCopy.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmGuiEmail.xaml.cs">
+      <DependentUpon>FrmGuiEmail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmKHInfo.xaml.cs">
+      <DependentUpon>FrmKHInfo.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLogin.xaml.cs">
+      <DependentUpon>FrmLogin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPrintSocthda.xaml.cs">
+      <DependentUpon>FrmPrintSocthda.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSearchSocthda.xaml.cs">
+      <DependentUpon>FrmSearchSocthda.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSocthda.xaml.cs">
+      <DependentUpon>FrmSocthda.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSOCTHDAHdm.xaml.cs">
+      <DependentUpon>FrmSOCTHDAHdm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSocthda_Pn.xaml.cs">
+      <DependentUpon>FrmSocthda_Pn.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTaoPT.xaml.cs">
+      <DependentUpon>FrmTaoPT.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTaoPXNVL.xaml.cs">
+      <DependentUpon>FrmTaoPXNVL.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmThongTinvc.xaml.cs">
+      <DependentUpon>FrmThongTinvc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTotalInfo.xaml.cs">
+      <DependentUpon>FrmTotalInfo.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmView.xaml.cs">
+      <DependentUpon>FrmView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FrmWaiting.xaml.cs">
+      <DependentUpon>FrmWaiting.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IdRecordConverterXamDataGrid.cs" />
+    <Compile Include="NotMaNt0Converter.cs" />
+    <Compile Include="StartUp.cs" />
+    <Compile Include="StringEmpty.cs" />
+    <Page Include="FrmCopy.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmGuiEmail.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmKHInfo.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmLogin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmPrintSocthda.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmSearchSocthda.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmSocthda.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmSOCTHDAHdm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmSocthda_Pn.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmTaoPT.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmTaoPXNVL.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmThongTinvc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmTotalInfo.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FrmView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="FrmWaiting.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,43 @@
+<smr:FormFilter x:Class="Glthuetk1TT80.Glthuetk1nAF3"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:igEditors="http://infragistics.com/Editors"
+                     xmlns:local="clr-namespace:Glthuetk1TT80"
+                     Loaded="FrmGlthuetk1nAF3_Loaded" x:Name="FrmGlthuetk1nAF3" EscToClose="true"
+                     LanguageID="Glthuetk1TT156F3" Title="Chinh sua gia tri va thue" Height="185" Width="800">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" Name="grdConfirm">
+        <GroupBox Name="gpMain" Grid.Row="0" Grid.Column="0" Margin="12,4,12,0">
+            <smc:GridLayout Name="grdMain" RowCount="6" ColumnCount="3" ColumnWidths="140, 140,*" RowHeights="25,25,0,25,0,*">
+                <TextBlock Name="lblChi_tieu" Grid.Row="0" Grid.Column="0" Text="Chỉ tiêu"/>
+                <TextBox Name="txtChi_tieu" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" IsReadOnly="true"
+                 Text="{smc:BindingEx chi_tieu}"/>
+                <TextBlock Name="lblDs" Grid.Row="1" Grid.Column="0" Text="Giá trị chưa thuế"/>
+                <smc:NumericTextBox GotFocus="txtGotFocus" Name="txtDs" Grid.Row="1" Grid.Column="1" Value="{smc:BindingEx ds}"/>
+                <TextBlock Name="lblDs_nt" Grid.Row="2" Grid.Column="0" Text="Doanh số n.tệ"/>
+                <smc:NumericTextBox GotFocus="txtGotFocus" Name="txtDs_nt" Grid.Row="2" Grid.Column="1" IsReadOnly="true"
+                            IsTabStop="false" Value="{smc:BindingEx ds_nt}"/>
+                <TextBlock Name="lblThue" Grid.Row="3" Grid.Column="0" Text="Thuế GTGT"/>
+                <smc:NumericTextBox GotFocus="txtGotFocus" Name="txtThue" Grid.Row="3" Grid.Column="1" Value="{smc:BindingEx thue}"/>
+                <TextBlock Name="lblThue_nt" Grid.Row="4" Grid.Column="0" Text="Thuế n.tệ"/>
+                <smc:NumericTextBox GotFocus="txtGotFocus" Name="txtThue_nt" Grid.Row="4" Grid.Column="1" IsTabStop="false"
+                            IsReadOnly="true" Value="{smc:BindingEx thue_nt}"/>
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

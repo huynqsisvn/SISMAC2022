@@ -1,0 +1,70 @@
+<smc:Form x:Class="POImexInv.FrmWaiting"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          Loaded="Form_Loaded" Name="POImexInv_FrmWait" LanguageID="POImexInv_0" Height="268" Width="427"
+          ShowInTaskbar="false" EscToClose="false" WindowStyle="None" AllowsTransparency="true"
+          Background="Transparent" ResizeMode="NoResize">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid Background="White">
+        <HeaderedContentControl>
+            <HeaderedContentControl.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Rectangle Grid.ColumnSpan="2" Fill="LightBlue"/>
+                    <TextBlock Name="tblTitle" Grid.Column="0" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"
+                     Margin="3" Text="SIS ERP SME"/>
+                </Grid>
+            </HeaderedContentControl.Header>
+            <ContentControl.Content>
+                <Border Background="White" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="5" Margin="12">
+                    <Grid Margin="12, 0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="lblCount" Text="Tổng số hóa đơn:"/>
+                        <TextBlock x:Name="txtCount" Grid.Column="1"/>
+                        <TextBlock x:Name="lblDa" Text="Đã tồn tại:" Grid.Row="1"/>
+                        <TextBlock x:Name="txtDa" Grid.Row="1" Grid.Column="1"/>
+                        <TextBlock x:Name="lblXl" Text="Đang tải hóa đơn" Grid.Row="2" FontWeight="Bold" Grid.ColumnSpan="2"/>
+                        <TextBlock x:Name="lblNguoi_ban" Text="   Đơn vị bán:" Grid.Row="3"/>
+                        <TextBlock x:Name="txtNguoi_ban" Grid.Row="3" Grid.Column="1"/>
+                        <TextBlock x:Name="lblNgay_ct0" Text="   Ngày hóa đơn:" Grid.Row="4"/>
+                        <TextBlock x:Name="txtNgay_ct0" Grid.Row="4" Grid.Column="1"/>
+                        <TextBlock x:Name="lblSo_ct0" Text="   Số hóa đơn:" Grid.Row="5"/>
+                        <TextBlock x:Name="txtSo_ct0" Grid.Row="5" Grid.Column="1"/>
+                        <ProgressBar Name="PBar" Height="20" Grid.Row="6" Grid.ColumnSpan="2" IsIndeterminate="false"
+                         VerticalAlignment="Center"/>
+                        <StatusBar Grid.Row="7" Grid.ColumnSpan="2">
+                            <StatusBarItem x:Name="txtMsg" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StatusBar>
+                    </Grid>
+                </Border>
+            </ContentControl.Content>
+        </HeaderedContentControl>
+    </Grid>
+</smc:Form>

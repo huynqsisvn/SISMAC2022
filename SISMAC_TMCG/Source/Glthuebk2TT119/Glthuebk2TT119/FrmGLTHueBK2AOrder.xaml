@@ -1,0 +1,30 @@
+<smr:FormFilter x:Class="Glthuebk2TT119.FrmGLTHueBK2AOrder"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+                     xmlns:smc="http://sis.vn/SasControls"
+                     xmlns:local="clr-namespace:Glthuebk2TT119"
+                     x:Name="_FrmGLTHueBK2AOrder" LanguageID="FrmGLTHueBK2AOrder2" Height="143" Width="800"
+                     Title="Sắp xếp" EscToClose="true">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="grdConfirm_OnOk" Name="grdConfirm">
+        <GroupBox Name="gpCon" Margin="12,4,12,0">
+            <smc:GridLayout Name="grdMain" ColumnCount="3" ColumnWidths="100,45, *">
+                <TextBlock Name="lblOrder" Grid.Column="0" Text="Sắp xếp theo"/>
+                <smc:MaskedTextBox LostFocus="txtVtTonkho_LostFocus" Name="txtOrder" Grid.Column="1" Margin="0,2.5" Height="20"
+                           Text="2" InputMask="1,2" IsTabStop="true" Format="M" HorizontalContentAlignment="Right"/>
+                <TextBlock Name="lblDesOrder2" Grid.Column="2" Margin="12,2.5,0,2.5"
+                   Text="1 - Số hóa đơn, 2 - Ngày hóa đơn + số hóa đơn"/>
+            </smc:GridLayout>
+        </GroupBox>
+    </smc:ConfirmGridView>
+</smr:FormFilter>

@@ -1,0 +1,82 @@
+<smc:FormList x:Class="SmUserMinvoice.newForm"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:smc="http://sis.vn/SasControls"
+              xmlns:sys="clr-namespace:System;assembly=mscorlib"
+              xmlns:local="clr-namespace:SmUserMinvoice"
+              xmlns:igwindows="clr-namespace:Infragistics.Windows.Controls;assembly=InfragisticsWPF3.v10.2"
+              PreviewKeyUp="FormList_PreviewKeyUp" Loaded="newForm_Loaded" Closed="FormList_Closed"
+              Title="Khai báo phương pháp tính giá tồn kho" LanguageID="SmUserMinvoice_0" Height="330" Width="580">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smc:EditModeBindingObject x:Key="IsInEditMode" IsEditMode="false"/>
+            <Style x:Key="ReadOnly" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBoxStyle}">
+                <Setter Property="TextBoxBase.IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="TextBoxBase.IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ReadOnlyMaskedTextBox" TargetType="{x:Type smc:MaskedTextBox}"
+             BasedOn="{StaticResource MaskedTextBoxStyle}">
+                <Setter Property="IsReadOnly" Value="true"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsEditMode, Source={StaticResource IsInEditMode}}" Value="True">
+                        <Setter Property="IsReadOnly" Value="false"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="ConfirmGridView_OnOk" OnCancel="ConfirmGV_OnCancel" Name="ConfirmGV">
+        <smc:GridLayout Margin="12,12,12,0">
+            <igwindows:XamTabControl Name="TabInfor" Theme="Generic">
+                <igwindows:TabItemEx Name="TabMain" Header="_1. Thông tin chính" IsTabStop="false">
+                    <smc:GridLayout Name="gridMain" Margin="8,5.5,8,5.5" RowCount="8" RowHeights="25,25,25,25,25,25,25,25" ColumnCount="3"
+                          ColumnWidths="120,140,*">
+                        <TextBlock Name="tblma_kn" Text="Mã kết nối" Grid.Row="0" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtma_kn" Grid.Row="0" Grid.Column="1" TabIndex="10" IsReadOnly="true"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx ma_kn}"/>
+                        <TextBlock Name="tblten_kn" Text="Tên kết nối" Grid.Row="1" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtten_kn" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="20"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx ten_kn}"/>
+                        <TextBlock Name="tblten_kn2" Text="Tên 2" Grid.Row="2" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtten_kn2" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="30"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx ten_kn2}"/>
+                        <TextBlock Name="tblmst" Text="Mã số thuế" Grid.Row="3" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtmst" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="40"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx mst}"/>
+                        <TextBlock Name="tbluserName" Text="User Name" Grid.Row="4" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtuserName" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="50"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx userName}"/>
+                        <TextBlock Name="tblpassWord" Text="Password" Grid.Row="5" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtpassWord" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="60"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx passWord}"/>
+                        <TextBlock Name="tblmauSo" Text="Mẫu số" Grid.Row="6" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtmauSo" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="70"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx mauSo}"/>
+                        <TextBlock Name="tblkyHieu" Text="Ký hiệu" Grid.Row="7" Grid.Column="0"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtkyHieu" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" TabIndex="70"
+                     Style="{StaticResource ReadOnly}" Text="{smc:BindingEx kyHieu}"/>
+                    </smc:GridLayout>
+                </igwindows:TabItemEx>
+                <igwindows:TabItemEx Name="tabtt_khac" Header="_2. Thông tin khác" IsTabStop="false"/>
+            </igwindows:XamTabControl>
+        </smc:GridLayout>
+    </smc:ConfirmGridView>
+</smc:FormList>

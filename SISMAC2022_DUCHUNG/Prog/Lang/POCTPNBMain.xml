@@ -1,0 +1,873 @@
+<?xml version="1.0" standalone="yes"?>
+<Form>
+  <Object>
+    <id>POCTPNBMain.Title</id>
+    <caption>Phieu nhap khau - Don vi: CTY     </caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.Header</id>
+    <caption>Thông tin chung</caption>
+    <vcaption />
+    <ecaption>General information</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblma_kh</id>
+    <caption>Mã khách</caption>
+    <vcaption />
+    <ecaption>Supplier code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblTen_kh</id>
+    <caption />
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tbldia_chi</id>
+    <caption>Địa chỉ</caption>
+    <vcaption />
+    <ecaption>Address</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblma_so_thue</id>
+    <caption>MST</caption>
+    <vcaption />
+    <ecaption>Tax code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblong_ba</id>
+    <caption>Ng. giao hàng</caption>
+    <vcaption />
+    <ecaption>Delivery</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblso_du_kh</id>
+    <caption>Số dư</caption>
+    <vcaption />
+    <ecaption>Balance</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tbldien_giai</id>
+    <caption>Diễn giải</caption>
+    <vcaption />
+    <ecaption>Description</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblma_nx</id>
+    <caption>Mã nx (tk có)</caption>
+    <vcaption />
+    <ecaption>Credit account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbInfo.tblTenTK</id>
+    <caption />
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.Header</id>
+    <caption>Chứng từ</caption>
+    <vcaption />
+    <ecaption>Voucher</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblngay_ct</id>
+    <caption>Ngày ht</caption>
+    <vcaption />
+    <ecaption>GL date</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblngay_lct</id>
+    <caption>Ngày lập pn</caption>
+    <vcaption />
+    <ecaption>Voucher date</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblma_qs</id>
+    <caption>Quyển sổ</caption>
+    <vcaption />
+    <ecaption>Book no.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblso_ct</id>
+    <caption>Số pn</caption>
+    <vcaption />
+    <ecaption>Voucher no.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblTy_gia</id>
+    <caption>Tỷ giá</caption>
+    <vcaption />
+    <ecaption>Ex. rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbVoucher.tblStatus</id>
+    <caption>Trạng thái</caption>
+    <vcaption />
+    <ecaption>Status</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.Header</id>
+    <caption>_1. Hàng hóa</caption>
+    <vcaption />
+    <ecaption>_1. Details</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ma_vt</id>
+    <caption>Mã hàng</caption>
+    <vcaption />
+    <ecaption>Item code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ten_vt</id>
+    <caption>Tên hàng</caption>
+    <vcaption />
+    <ecaption>Item name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.dvt</id>
+    <caption>Đvt</caption>
+    <vcaption />
+    <ecaption>UOM</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ma_kho_i</id>
+    <caption>Mã kho</caption>
+    <vcaption />
+    <ecaption>Site code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ton13</id>
+    <caption>Tồn kho</caption>
+    <vcaption />
+    <ecaption>Inventory</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.so_luong</id>
+    <caption>Số lượng</caption>
+    <vcaption />
+    <ecaption>Quantity</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia_nt0</id>
+    <caption>Giá nt</caption>
+    <vcaption>=Đơn giá [M_MA_NT]</vcaption>
+    <ecaption>= [M_MA_NT] Price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien_nt0</id>
+    <caption>Thành tiền</caption>
+    <vcaption>=Tiền hàng [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.sua_tk_vt</id>
+    <caption>Sửa tk kho</caption>
+    <vcaption />
+    <ecaption>Edit inventory account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ts_nk</id>
+    <caption>Thuế suất NK</caption>
+    <vcaption />
+    <ecaption>Import tax rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.nk_nt</id>
+    <caption>Thuế NK</caption>
+    <vcaption>=Tiền thuế NK [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ts_db</id>
+    <caption>Thuế suất ĐB</caption>
+    <vcaption />
+    <ecaption>SCT rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.db_nt</id>
+    <caption>Thuế TTĐB</caption>
+    <vcaption>=Tiền thuế TTĐB [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] SCT tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tk_vt</id>
+    <caption>Tk nợ</caption>
+    <vcaption />
+    <ecaption>Debit acct.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia0</id>
+    <caption>Giá</caption>
+    <vcaption>=Đơn giá [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien0</id>
+    <caption>Thành tiền</caption>
+    <vcaption>=Tiền hàng [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.nk</id>
+    <caption>Thuế NK</caption>
+    <vcaption>=Tiền thuế NK [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.db</id>
+    <caption>Thuế TTĐB</caption>
+    <vcaption>=Tiền thuế TTĐB [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] SCT tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.Header</id>
+    <caption>_2. Chi phí</caption>
+    <vcaption />
+    <ecaption>_3. Domestic charge</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.tbltong_cp</id>
+    <caption>Tổng chi phí</caption>
+    <vcaption />
+    <ecaption>Total charges</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.tblloai_pb</id>
+    <caption>Loại phân bổ (1 - Tiền, 2 - Số lượng)</caption>
+    <vcaption />
+    <ecaption>Allocate type ( 1 - Amount with tax, 2 - Quantity)</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.btnPhanBo</id>
+    <caption>Pb tự động</caption>
+    <vcaption />
+    <ecaption>Auto allocate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.ma_vt</id>
+    <caption>Mã vật tư</caption>
+    <vcaption />
+    <ecaption>Item code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.ten_vt</id>
+    <caption>Tên vật tư</caption>
+    <vcaption />
+    <ecaption>Item name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.cp_nt</id>
+    <caption>Chi phí</caption>
+    <vcaption>=Tiền chi phí [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Charges</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.cp</id>
+    <caption>Chi phí</caption>
+    <vcaption>=Tiền chi phí [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Charges</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.tk_vt</id>
+    <caption>Tk nợ</caption>
+    <vcaption />
+    <ecaption>Debit account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.Header</id>
+    <caption>_3. Hđ thuế</caption>
+    <vcaption />
+    <ecaption>_4. Invoices</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_ms</id>
+    <caption>Nhóm</caption>
+    <vcaption />
+    <ecaption>Group</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.so_ct0</id>
+    <caption>Số c.từ</caption>
+    <vcaption />
+    <ecaption>Voucher no.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ngay_ct0</id>
+    <caption>Ngày c.từ</caption>
+    <vcaption />
+    <ecaption>Voucher date</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_kh</id>
+    <caption>Mã khách</caption>
+    <vcaption />
+    <ecaption>Supplier code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ten_kh</id>
+    <caption>Tên khách</caption>
+    <vcaption />
+    <ecaption>Supplier name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_so_thue</id>
+    <caption>Mã số thuế</caption>
+    <vcaption />
+    <ecaption>Tax code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_tien_nt</id>
+    <caption>Tiền hàng</caption>
+    <vcaption>=Tiền hàng [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] goods amt.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_tien</id>
+    <caption>Tiền hàng</caption>
+    <vcaption>=Tiền hàng [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] goods amt.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_thue</id>
+    <caption>Mã thuế</caption>
+    <vcaption />
+    <ecaption>Tax rate code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.thue_suat</id>
+    <caption>Thuế suất</caption>
+    <vcaption />
+    <ecaption>Tax rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_thue_nt</id>
+    <caption>Tiền thuế</caption>
+    <vcaption>=Tiền thuế [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Tax amt.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_thue</id>
+    <caption>Tiền thuế</caption>
+    <vcaption>=Tiền thuế</vcaption>
+    <ecaption>=Tax amt.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.han_tt</id>
+    <caption>Hạn tt</caption>
+    <vcaption />
+    <ecaption>Payment term</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.tk_thue_no</id>
+    <caption>Tk thuế</caption>
+    <vcaption />
+    <ecaption>Tax account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ghi_chu</id>
+    <caption>Ghi chú</caption>
+    <vcaption />
+    <ecaption>Note</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.tk_cn</id>
+    <caption>tk_cn</caption>
+    <vcaption />
+    <ecaption>Debit account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.dia_chi_dmkh</id>
+    <caption>dia_chi_dmkh</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_so_thue_dmkh</id>
+    <caption>ma_so_thue_dmkh</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.ChkSuaTien</id>
+    <caption>Sửa trường tiền</caption>
+    <vcaption />
+    <ecaption>Adjust amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.tblCtrlTab</id>
+    <caption>Ctrl + Tab - Ra khỏi chi tiết</caption>
+    <vcaption>F4 - Thêm dòng, F8 - Xóa dòng, Ctrl+Tab - Ra khỏi chi tiết</vcaption>
+    <ecaption>F4 - Add record, F8 - Delete record, Ctrl+Tab - Exit grid</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.Header</id>
+    <caption>Tổng cộng</caption>
+    <vcaption />
+    <ecaption>Total</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tbltk_thue_nk</id>
+    <caption>Tk thuế NK</caption>
+    <vcaption />
+    <ecaption>Import tax acct.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tbltk_thue_ttdb</id>
+    <caption>Tk thuế TTĐB</caption>
+    <vcaption />
+    <ecaption>Excise tax acct.</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_tien_nt</id>
+    <caption>Tiền hàng</caption>
+    <vcaption />
+    <ecaption>Goods amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_cp_nt</id>
+    <caption>Chi phí</caption>
+    <vcaption />
+    <ecaption>Charges</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_thue_nt</id>
+    <caption>Tiền thuế GTGT</caption>
+    <vcaption />
+    <ecaption>VAT amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_nk_nt</id>
+    <caption>Thuế nk</caption>
+    <vcaption />
+    <ecaption>Import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_db_nt</id>
+    <caption>Thuế TTĐB</caption>
+    <vcaption />
+    <ecaption>Excise tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.gbTotal.tblt_tc_nt</id>
+    <caption>Tổng cộng</caption>
+    <vcaption />
+    <ecaption>Total</ecaption>
+  </Object>
+  <Object>
+    <id>btnNew.lblName</id>
+    <caption>Mới</caption>
+    <vcaption />
+    <ecaption>New</ecaption>
+  </Object>
+  <Object>
+    <id>btnEdit.lblName</id>
+    <caption>Sửa</caption>
+    <vcaption />
+    <ecaption>Edit</ecaption>
+  </Object>
+  <Object>
+    <id>btnSave.lblName</id>
+    <caption>Lưu</caption>
+    <vcaption />
+    <ecaption>Save</ecaption>
+  </Object>
+  <Object>
+    <id>btnCopy.lblName</id>
+    <caption>Copy</caption>
+    <vcaption />
+    <ecaption>Copy</ecaption>
+  </Object>
+  <Object>
+    <id>btnPrint.lblName</id>
+    <caption>In</caption>
+    <vcaption />
+    <ecaption>Print</ecaption>
+  </Object>
+  <Object>
+    <id>btnCancel.lblName</id>
+    <caption>Hủy</caption>
+    <vcaption />
+    <ecaption>Cancel</ecaption>
+  </Object>
+  <Object>
+    <id>btnDelete.lblName</id>
+    <caption>Xóa</caption>
+    <vcaption />
+    <ecaption>Delete</ecaption>
+  </Object>
+  <Object>
+    <id>btnView.lblName</id>
+    <caption>Xem</caption>
+    <vcaption />
+    <ecaption>View</ecaption>
+  </Object>
+  <Object>
+    <id>btnSearch.lblName</id>
+    <caption>Tìm</caption>
+    <vcaption />
+    <ecaption>Find</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.ten_vt2</id>
+    <caption>Tên hàng</caption>
+    <vcaption />
+    <ecaption>Item name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.ten_vt2</id>
+    <caption>Tên vật tư</caption>
+    <vcaption />
+    <ecaption>Item name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.btnHDM</id>
+    <caption>_Chọn hđm</caption>
+    <vcaption />
+    <ecaption>_ Select PO</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.tblma_kh_i</id>
+    <caption>Mã khách</caption>
+    <vcaption />
+    <ecaption>Supplier code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.tbltk_i</id>
+    <caption>Ghi có tk chi phí</caption>
+    <vcaption />
+    <ecaption>Credit account charges</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.so_luong</id>
+    <caption>Số lượng</caption>
+    <vcaption />
+    <ecaption>Quanity</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia_nt1</id>
+    <caption>Giá tính thuế nk nt</caption>
+    <vcaption>=Giá tính thuế nk [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Import price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien_nt1</id>
+    <caption>Tiền tính thuế nk nt</caption>
+    <vcaption>=Tiền tính thuế nk [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Import amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia_nt2</id>
+    <caption>Giá gồm thuế n.tệ</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia1</id>
+    <caption>Giá tính thuế nk</caption>
+    <vcaption>=Giá tính thuế nk [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Import price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien1</id>
+    <caption>Tiền tính thuế nk</caption>
+    <vcaption>=Tiền tính thuế nk [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Import amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.gia2</id>
+    <caption>Giá gồm thuế</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.tblTen_kh_cp</id>
+    <caption />
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.gia_nt2</id>
+    <caption>Giá gồm thuế nt</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.gia2</id>
+    <caption>Giá gồm thuế</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.gia_nt</id>
+    <caption>Giá gồm cp n.tệ</caption>
+    <vcaption>=Giá gồm cp [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Price with charge</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.gia</id>
+    <caption>Giá gồm cp</caption>
+    <vcaption>=Giá gồm cp [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Price with charge</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_tt_nt</id>
+    <caption>Tt</caption>
+    <vcaption>=Tổng tiền tt [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Total</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.t_tt</id>
+    <caption>Tt</caption>
+    <vcaption>=Tổng tiền tt [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Total</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.tk_du</id>
+    <caption>Tk đ.ứng</caption>
+    <vcaption />
+    <ecaption>Ref. account</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ma_thck</id>
+    <caption>Mã đ/k tt</caption>
+    <vcaption />
+    <ecaption>Payment term code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tabItemNote.Header</id>
+    <caption>_4. Ghi chú</caption>
+    <vcaption />
+    <ecaption>_5. Note</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tabItemNote.tblGhi_chu</id>
+    <caption>Ghi chú c.từ</caption>
+    <vcaption />
+    <ecaption>Voucher note</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.loai_hd</id>
+    <caption>Loại hđ</caption>
+    <vcaption />
+    <ecaption>Invoice type</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.tien_cn_nt</id>
+    <caption>Tiền hàng cn</caption>
+    <vcaption>=Tiền tt [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Payment amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.tien_cn</id>
+    <caption>Tiền hàng c.nợ</caption>
+    <vcaption>=Tiền tt [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Payment amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.Header</id>
+    <caption>_2. Thuế Nk</caption>
+    <vcaption />
+    <ecaption>_2. Import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ma_vt</id>
+    <caption>Mã vật tư</caption>
+    <vcaption />
+    <ecaption>Item code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ten_vt</id>
+    <caption>Tên vật tư</caption>
+    <vcaption />
+    <ecaption>Item name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ten_vt2</id>
+    <caption>Product name</caption>
+    <vcaption />
+    <ecaption>Product name</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.dvt</id>
+    <caption>Đvt</caption>
+    <vcaption />
+    <ecaption>UOM</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ma_kho_i</id>
+    <caption>Mã kho</caption>
+    <vcaption />
+    <ecaption>Site code</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ton13</id>
+    <caption>Tồn kho</caption>
+    <vcaption />
+    <ecaption>Inventory</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.so_luong</id>
+    <caption>Số lượng</caption>
+    <vcaption />
+    <ecaption>Quanity</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia_nt0</id>
+    <caption>Giá nt</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien_nt0</id>
+    <caption>Thành tiền</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.sua_tk_vt</id>
+    <caption>Sửa tk kho</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia_nt1</id>
+    <caption>Giá tính thuế nk nt</caption>
+    <vcaption>=Giá tính thuế nk [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Import price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien_nt1</id>
+    <caption>Tiền tính thuế nk nt</caption>
+    <vcaption>=Tiền tính thuế nk [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Import amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ts_nk</id>
+    <caption>T.suất NK (%)</caption>
+    <vcaption />
+    <ecaption>Import tax rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.nk_nt</id>
+    <caption>Thuế NK</caption>
+    <vcaption>=Tiền thuế NK [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.ts_db</id>
+    <caption>T.suất TTĐB (%)</caption>
+    <vcaption />
+    <ecaption>SCT rate</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.db_nt</id>
+    <caption>Thuế TTĐB</caption>
+    <vcaption>=Tiền thuế TTĐB [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] SCT tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia_nt2</id>
+    <caption>Giá gồm thuế n.tệ</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia0</id>
+    <caption>Giá</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien0</id>
+    <caption>Thành tiền</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia1</id>
+    <caption>Giá tính thuế nk</caption>
+    <vcaption>=Giá tính thuế nk [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Import price</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien1</id>
+    <caption>Tiền tính thuế nk</caption>
+    <vcaption>=Tiền tính thuế nk [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Import amount</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.nk</id>
+    <caption>Thuế NK</caption>
+    <vcaption>=Tiền thuế NK [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] import tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.db</id>
+    <caption>Thuế TTĐB</caption>
+    <vcaption>=Tiền thuế TTĐB [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] SCT tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.gia2</id>
+    <caption>Giá gồm thuế</caption>
+    <vcaption>=Giá gồm thuế [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Price with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tk_vt</id>
+    <caption>Tk nợ</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien_nt2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiHT.GrdCt.tien2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien_nt2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiNK.GrdCtNK.tien2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption />
+    <ecaption />
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.tien_nt2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption>=Tiền hàng gồm thuế [M_MA_NT]</vcaption>
+    <ecaption>=[M_MA_NT] Amount with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiCP.GrdCp.tien2</id>
+    <caption>Tiền hàng</caption>
+    <vcaption>=Tiền hàng gồm thuế [M_MA_NT0]</vcaption>
+    <ecaption>=[M_MA_NT0] Amount with tax</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.dia_chi</id>
+    <caption>Địa chỉ</caption>
+    <vcaption />
+    <ecaption>Address</ecaption>
+  </Object>
+  <Object>
+    <id>POCTPNBMain.TabInfo.tiThue.GrdCtgt.ten_vt</id>
+    <caption>H.hóa, d.vụ</caption>
+    <vcaption />
+    <ecaption>Goods, services</ecaption>
+  </Object>
+</Form>

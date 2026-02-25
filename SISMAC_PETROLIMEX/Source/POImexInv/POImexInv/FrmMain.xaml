@@ -1,0 +1,204 @@
+<smc:Form x:Class="POImexInv.FrmMain"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:com="clr-namespace:POImexInv.Componentes"
+          xmlns:ig="http://infragistics.com/Windows"
+          xmlns:igThemes="http://infragistics.com/Themes"
+          xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+          xmlns:igEditors="http://infragistics.com/Editors"
+          Loaded="Form_Loaded" x:Name="frmMain" LanguageID="POImexInv_FrmMain" Height="700" Width="1000">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smvc:BindingVisibility x:Key="VisibilityConverter"/>
+            <smvc:FormatMaskNumberConverter x:Key="MaskNumeric"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Lan0"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Ma_nt0"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:ConfirmGridView OnOk="OnOK_Clicked" Name="conGrid">
+        <DockPanel Name="pnlMain" Margin="12,12,12,0">
+            <smc:GridLayout Name="pnlGen" DockPanel.Dock="Top" Height="212" ColumnCount="3" ColumnWidths="*,12,274">
+                <GroupBox Name="gbInfo" Header="Thông tin chung" Margin="0,0,0,12">
+                    <smc:GridLayout Name="pnlPh" RowCount="6" ColumnCount="3" RowHeights="25,25,25,25,25,25" ColumnWidths="100,140,*">
+                        <TextBlock Name="lblMa_dvcs" Text="Mã ĐVCS"/>
+                        <smc:AutoCompleteTextBox LostFocus="txtMa_dvcs_LostFocus" Name="txtMa_dvcs" Grid.Column="1" AllowEmty="true"
+                                     AllowWrong="false" ListID="dmdvcs" IsReadOnly="true" Text="{smc:BindingEx Path=ma_dvcs}"/>
+                        <TextBlock Name="lblTen_dvcs" Grid.Column="2" Grid.ColumnSpan="2"/>
+                        <TextBlock Name="tblMst_ban" Text="Mst người bán" Grid.Row="1" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox Name="txtMst_ban" Grid.Column="1" Grid.Row="1" IsReadOnly="true" Grid.ColumnSpan="2"
+                     Text="{smc:BindingEx Path=mst_ban}"/>
+                        <TextBlock Name="tblTen_dv_ban" Text="Tên người bán" Grid.Row="2" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox Name="txtTen_dv_ban" IsReadOnly="true" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="2"
+                     Text="{smc:BindingEx Path=ten_dv_ban}"/>
+                        <TextBlock Name="tblMst_mua" Text="Mst người mua" Grid.Row="3" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox Name="txtMst_mua" IsReadOnly="true" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="2"
+                     Text="{smc:BindingEx Path=mst_mua}"/>
+                        <TextBlock Name="tblTen_dv_mua" Text="Tên đơn vị" Grid.Row="4" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox Name="txtTen_dv_mua" IsReadOnly="true" Grid.Column="1" Grid.Row="4" Grid.ColumnSpan="2"
+                     Text="{smc:BindingEx Path=ten_dv_mua}"/>
+                        <TextBlock Name="tblMa_cqt" Text="Mã cơ quan thuế" Grid.Row="5" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox Name="txtMa_cqt" IsReadOnly="true" Grid.Column="1" Grid.Row="5" Grid.ColumnSpan="2"
+                     Text="{smc:BindingEx Path=ma_cqt}"/>
+                    </smc:GridLayout>
+                </GroupBox>
+                <GroupBox Name="gbVoucher" Header="Hóa đơn" Grid.Column="2" Margin="0,0,0,12">
+                    <smc:GridLayout Name="GrdVoucher" ColumnCount="3" ColumnWidths="110,140,*" RowCount="7"
+                          RowHeights="25,25,25,25,25,25,25">
+                        <TextBlock Name="tblSo_ct0" Text="Số hđ" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtSo_ct0" Grid.Column="1" IsReadOnly="true" CharacterCasing="Upper"
+                     Text="{smc:BindingEx Path=so_ct0}">
+                        </TextBox>
+                        <TextBlock Name="tblKh_mau_hd0" Grid.Row="1" Text="Mẫu số" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtKh_mau_hd0" Grid.Row="1" Grid.Column="1" IsReadOnly="true" CharacterCasing="Upper"
+                     Text="{smc:BindingEx Path=kh_mau_hd0}">
+                        </TextBox>
+                        <TextBlock Name="tblso_seri0" Grid.Row="2" Text="Ký hiệu" Style="{StaticResource ContentTextStyle}"/>
+                        <TextBox x:Name="txtSo_seri0" Grid.Row="2" Grid.Column="1" IsReadOnly="true" CharacterCasing="Upper"
+                     Text="{smc:BindingEx Path=so_seri0}">
+                        </TextBox>
+                        <TextBlock Name="tblngay_ct0" Grid.Row="3" Text="Ngày hóa đơn" Style="{StaticResource ContentTextStyle}"/>
+                        <smc:DateTextBox x:Name="txtNgay_ct0" Grid.Row="3" Grid.Column="1" IsReadOnly="true" AllowEmpty="false"
+                             Value="{smc:BindingEx Path=ngay_ct0}"/>
+                        <smc:GridLayout Name="GrdLayoutNT" Row="4" ColumnSpan="2" ColumnCount="3" ColumnWidths="*,43,140">
+                            <TextBlock Name="tblTy_gia" Text="Tỷ giá" Style="{StaticResource ContentTextStyle}"/>
+                            <smc:AutoCompleteTextBox Name="cbMa_nt" Grid.Column="1" Margin="0,0,5,0" AllowEmty="false" AllowWrong="false" ListID="dmnt"
+                                       IsReadOnly="true" IsTabStop="false" Text="{smc:BindingEx Path=ma_nt}"/>
+                            <smc:ExRateTextBox x:Name="txtTy_gia" Grid.Column="2" IsReadOnly="true" IsAlwaysInEditMode="true"
+                                 RateF="{smc:BindingEx Path=ty_gia}"/>
+                        </smc:GridLayout>
+                        <TextBlock Name="tblTinh_trang_hd" Text="Tình trạng hóa đơn" Grid.Row="5"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <igEditors:XamComboEditor Name="txtTinh_trang_hd" Grid.Row="5" ValuePath="ma_tthai" Grid.Column="1" Height="20"
+                                      IsReadOnly="true" Value="{smc:BindingEx Path=trang_thai_hd}"/>
+                        <TextBlock Name="tblTrang_thai_hd" Text="Trạng thái kiểm tra" Grid.Row="6"
+                       Style="{StaticResource ContentTextStyle}"/>
+                        <igEditors:XamComboEditor Name="txtTrang_thai_hd" Grid.Row="6" Grid.Column="1" Height="20" IsReadOnly="true"
+                                      Value="{smc:BindingEx Path=tinh_trang_hd}">
+                            <igEditors:XamComboEditor.ItemsProvider>
+                                <igEditors:ComboBoxItemsProvider>
+                                    <igEditors:ComboBoxItemsProvider.Items>
+                                        <smc:ExComboBoxDataItem DisplayText="Đúng thông tin" DisplayText2="Correct information" Value="1"/>
+                                        <smc:ExComboBoxDataItem DisplayText="Sai thông tin" DisplayText2="Wrong information" Value="2"/>
+                                    </igEditors:ComboBoxItemsProvider.Items>
+                                </igEditors:ComboBoxItemsProvider>
+                            </igEditors:XamComboEditor.ItemsProvider>
+                        </igEditors:XamComboEditor>
+                    </smc:GridLayout>
+                </GroupBox>
+            </smc:GridLayout>
+            <smc:GridLayout DockPanel.Dock="Bottom" Height="125" ColumnCount="2" ColumnWidths="*,250" Margin="0,12,0,0">
+                <smc:GridLayout Name="pnlSum1" RowCount="6" RowHeights="25,25,25,25,25,25" ColumnCount="2" ColumnWidths="120, *"
+                        Margin="0,0,12,0">
+                    <TextBlock Name="tbLoai_hd" Text="Loại hóa đơn"/>
+                    <TextBox x:Name="txtLoai_hd" Grid.Column="1" Grid.ColumnSpan="8" IsReadOnly="true"
+                   Text="{smc:BindingEx loai_hd}"/>
+                    <TextBlock Name="tbHinh_thuc_tt" Text="Hình thức thanh toán" Grid.Row="1"/>
+                    <TextBox x:Name="txtHinh_thuc_tt" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="8" IsReadOnly="true"
+                   Text="{smc:BindingEx hinh_thuc_tt}"/>
+                    <TextBlock Name="tbDoc_tien" Text="Đọc tiền" Grid.Row="2"/>
+                    <TextBox x:Name="txtDoc_tien" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="8" IsReadOnly="true"
+                   Text="{smc:BindingEx doc_tien}"/>
+                </smc:GridLayout>
+                <smc:GridLayout Name="pnlSum2" Column="1" RowCount="6" RowHeights="25,25,25,25,25,25" ColumnCount="2"
+                        ColumnWidths="*,140">
+                    <TextBlock Name="tblt_tien0" Text="Cộng tiền hàng" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_tien0" IsReadOnly="true" IsTabStop="false" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tien0}"/>
+                    <TextBlock Name="tblt_ck" Grid.Row="1" Text="Tiền ck" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_ck" IsReadOnly="true" IsTabStop="false" Grid.Row="1" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_ck}"/>
+                    <TextBlock Name="tblt_tien_sau_ck" Grid.Row="2" Text="Tiền sau ck" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_tien_sau_ck" IsReadOnly="true" IsTabStop="false" Grid.Row="2" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tien_sau_ck}"/>
+                    <TextBlock Name="tblt_thue" Grid.Row="3" Text="Tiền thuế GTGT" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_thue" IsReadOnly="true" IsTabStop="false" Grid.Row="3" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_thue}"/>
+                    <TextBlock Name="tblt_tt" Grid.Row="4" Text="Tổng tiền tt" Style="{StaticResource ContentTextStyle}"/>
+                    <smc:NumericTextBox Name="txtt_tt" IsReadOnly="true" IsTabStop="false" Grid.Row="4" Grid.Column="1"
+                              Format="{Binding Path=Text, Source={StaticResource Voucher_Ma_nt0}, Mode=OneWay, Converter={StaticResource MaskNumeric}, ConverterParameter=M_IP_TIEN_NT}"
+                              Value="{smc:BindingEx Path=t_tt}"/>
+                </smc:GridLayout>
+            </smc:GridLayout>
+            <ig:XamTabControl SelectionChanged="tabctrl_SelectionChanged" x:Name="tabctrl" Background="{x:Null}">
+                <Control.BorderBrush>
+                    <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="Selected"/>
+                </Control.BorderBrush>
+                <FrameworkElement.Resources>
+                    <Style TargetType="{x:Type ig:TabItemEx}" BasedOn="{StaticResource TabItemStyle}"/>
+                </FrameworkElement.Resources>
+                <ig:TabItemEx Name="tabCt" Header="1. Chi tiết">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <com:DataGridChitiet x:Name="comCt"/>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabThue" Header="2. Thuế">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <com:DataGridThue x:Name="comThue"/>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabNb" Header="3. Người bán">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <GroupBox x:Name="grpNb" Style="{StaticResource NonHeaderGroupBoxStyle}" Margin="8,0,8,8">
+                        <com:InfoNguoiBan x:Name="comNguoiBan"/>
+                    </GroupBox>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabNm" Header="4. Người mua">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <GroupBox x:Name="grpNm" Style="{StaticResource NonHeaderGroupBoxStyle}" Margin="8,0,8,8">
+                        <com:InfoNguoiMua x:Name="comNguoiMua"/>
+                    </GroupBox>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabCks" Header="5. Chữ ký số">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <GroupBox x:Name="grpCks" Style="{StaticResource NonHeaderGroupBoxStyle}" Margin="8,0,8,8">
+                        <com:InfoKySo x:Name="comCks"/>
+                    </GroupBox>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabKtr" Header="6. Kiểm tra">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <GroupBox x:Name="grpKtr" Style="{StaticResource NonHeaderGroupBoxStyle}" Margin="8,0,8,8">
+                        <com:InfoKiemTra x:Name="comKtr"/>
+                    </GroupBox>
+                </ig:TabItemEx>
+                <ig:TabItemEx Name="tabVc" Header="7. C.từ kế toán">
+                    <Control.BorderBrush>
+                        <SolidColorBrush Color="#FFD0D0BF" igThemes:ResourceWasher.WashGroup="BaseColor"/>
+                    </Control.BorderBrush>
+                    <GroupBox x:Name="grpVc" Style="{StaticResource NonHeaderGroupBoxStyle}" Margin="8,0,8,8">
+                        <com:InfoVoucher x:Name="comVc"/>
+                    </GroupBox>
+                </ig:TabItemEx>
+            </ig:XamTabControl>
+        </DockPanel>
+    </smc:ConfirmGridView>
+</smc:Form>

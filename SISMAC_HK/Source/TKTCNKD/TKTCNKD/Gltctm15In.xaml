@@ -1,0 +1,74 @@
+<smc:Form x:Class="TKTCNKD.Gltctm15In"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:igDP="http://infragistics.com/DataPresenter"
+          xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+          xmlns:igEditors="http://infragistics.com/Editors"
+          xmlns:local="clr-namespace:TKTCNKD"
+          Loaded="Form_Loaded" KeyDown="Form_KeyDown" Name="FrmGltctm15In" Title="Danh muc mau bao cao"
+          LanguageID="TKTCNKDIn" Height="450" Width="750">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DataGridViewStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/AutoCompleteTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/XamComboEditorStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ExRateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TabItemExStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="txtStyle" TargetType="{x:Type local:CustomTextBox}" BasedOn="{StaticResource TextBoxStyle}"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="grdMain" RowCount="5" RowHeights="*,0,25,25,49" ColumnCount="5" Margin="12,0,12,0"
+                  ColumnWidths="132,120,100,120,*">
+        <smr:ControlFilterReport ReportPreviewMouseDoubleClick="GridSearch_ReportPreviewMouseDoubleClick" Name="GridSearch"
+                                  Grid.ColumnSpan="5"/>
+        <TextBlock Name="lblKieuIn" Grid.Row="2" Text="Kiểu in"/>
+        <local:CustomTextBox x:Name="txtKieuIn" TextChanged="txtKieuIn_TextChanged" LostFocus="txtKieuIn_LostFocus" Height="20"
+                         InputMask="1,2" Grid.Column="1" Grid.Row="2" TabIndex="1" TextAlignment="Right"/>
+        <TextBlock Name="lblKieuIn2" Grid.Column="2" Grid.ColumnSpan="4" Grid.Row="2" Margin="12,0,0,0"
+               Text="1 - Liên tục, 2 - Từng trang"/>
+        <smc:GridLayout Row="3" ColumnSpan="5" ColumnCount="6" ColumnWidths="132,120,100,120,130,*">
+            <TextBlock Name="lblTuTrang" Grid.Row="0" Grid.Column="0" Text="In từ trang"/>
+            <smc:NumericTextBox GotFocus="txtTrang1_GotFocus" Name="txtTrang1" Grid.Row="0" Grid.Column="1" Mask="{}{number:1-29}"
+                          TabIndex="2" InvalidValueBehavior="RevertValue"
+                          Value="{smc:BindingEx Trang1, ElementName=FrmGltctm15In, Mode=TwoWay}">
+                <igEditors:ValueEditor.ValueConstraint>
+                    <igEditors:ValueConstraint MinInclusive="1" Nullable="False" MaxInclusive="29"/>
+                </igEditors:ValueEditor.ValueConstraint>
+            </smc:NumericTextBox>
+            <TextBlock Name="lblDenTrang" Grid.Row="0" Grid.Column="2" Margin="12,0,0,0" Text="Đến trang"/>
+            <smc:NumericTextBox GotFocus="txtTrang2_GotFocus" Name="txtTrang2" Grid.Row="0" Grid.Column="3" Mask="{}{number:1-5}"
+                          TabIndex="3" InvalidValueBehavior="RevertValue"
+                          Value="{smc:BindingEx Trang2, ElementName=FrmGltctm15In, Mode=TwoWay}">
+                <igEditors:ValueEditor.ValueConstraint>
+                    <igEditors:ValueConstraint MinInclusive="1" Nullable="False" MaxInclusive="5"/>
+                </igEditors:ValueEditor.ValueConstraint>
+            </smc:NumericTextBox>
+            <TextBlock Name="lblTGhi_chu" Grid.Row="0" Grid.Column="4" Margin="12,0,0,0" Text="(Trang từ 1->5)"/>
+        </smc:GridLayout>
+        <smc:GridLayout Name="grdLayout" Row="4" ColumnSpan="5" ColumnCount="6" ColumnWidths="104,104,104,200,104*">
+            <Button Click="btnin_Click" Name="btnin" Content="_In" Grid.Column="0" Width="92"
+              HorizontalAlignment="Left" TabIndex="4"/>
+            <Button Click="btnxem_Click" Name="btnxem" Content="_Xem" Grid.Column="1" Width="92"
+              HorizontalAlignment="Left" TabIndex="4"/>
+            <Button Click="btnExportExcel_Click" Name="btnExportExcel" Content="_Xuất Excel" Grid.Column="2" Width="92"
+              HorizontalAlignment="Left" TabIndex="4"/>
+            <Button Click="BtnExport_Click" Name="BtnExport" Grid.Column="3" Width="188" TabIndex="7" Height="25"
+              HorizontalAlignment="Left" Grid.Row="2">
+                Xuất PDF với chữ ký số
+            </Button>
+            <Button Click="btnthoat_Click" Name="btnthoat" Content="_Quay ra" Grid.Column="4" Width="92"
+              HorizontalAlignment="Left" TabIndex="8"/>
+        </smc:GridLayout>
+    </smc:GridLayout>
+</smc:Form>

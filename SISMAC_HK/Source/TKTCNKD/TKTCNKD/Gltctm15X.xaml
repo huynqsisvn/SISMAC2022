@@ -1,0 +1,534 @@
+<smc:Form x:Class="TKTCNKD.Gltctm15X"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:smc="http://sis.vn/SasControls"
+          xmlns:smr="clr-namespace:SasFormReport;assembly=SasFormReport"
+          xmlns:igEditors="http://infragistics.com/Editors"
+          xmlns:igWin="http://infragistics.com/Windows"
+          xmlns:igDP="http://infragistics.com/DataPresenter"
+          xmlns:System="clr-namespace:System;assembly=mscorlib"
+          xmlns:local="clr-namespace:TKTCNKD"
+          xmlns:smvc="clr-namespace:SasVoucherLib;assembly=SasVoucherLib"
+          Loaded="frmGltctm15X_Loaded" PreviewKeyUp="Gltctm15X_PreviewKeyUp" Closing="Gltctm15X_Closing"
+          Name="frmGltctm15X" EscToClose="true" LanguageID="TKTCNKDX" Title="Danh sach trang bao cao"
+          Height="680" Width="960">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBlockStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/TextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/ButtonStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/NumericTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/DateTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/CheckBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/MaskedTextBoxStyles.xaml"/>
+                <smc:CachedResourceDictionary Source="pack://application:,,,/SasStyle;component/GroupBoxStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <smvc:BindingVisibility x:Key="VisibilityConverter"/>
+            <smvc:FormatMaskNumberConverter x:Key="MaskNumeric"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Lan0"/>
+            <smc:CodeValueBindingObject x:Key="Voucher_Ma_nt0"/>
+            <smc:NegativeConverter x:Key="mau_bcConverter"/>
+            <local:KhongAmConvertor x:Key="khongamconvertor"/>
+            <local:EditConverter x:Key="editConverter"/>
+            <local:CharacterConverter x:Key="CharacterConverter"/>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <smc:GridLayout Name="conGrid" RowCount="3" RowHeights="35,*,49">
+        <ToolBarTray Name="tray">
+            <ToolBar Name="tb">
+                <smc:ToolBarButton Click="btnXem_Click" Name="btnXem" Text="Xem cách tính" ToolTip="F2" ImagePath="Images\View.png"/>
+                <smc:ToolBarButton Click="btnExport_Click" Name="btnExport" Text="Kết xuất" ToolTip="Ctrl + E"
+                           ImagePath="Images\Export.png"/>
+                <smc:ToolBarButton Click="btnRefresh_Click" Name="btnRefresh" Text="Làm mới" ImagePath="Images\Cancel.png"/>
+                <smc:ToolBarButton Click="btnExportXml_Click" Name="btnExportXml" Text="Xuất XML" ImagePath="Images\Export.png"/>
+            </ToolBar>
+        </ToolBarTray>
+        <GroupBox Name="GroupMain" Grid.Row="1" Margin="12,0,12,0">
+            <smc:GridLayout Name="GridMain" RowCount="2" RowHeights="25,*">
+                <smc:GridLayout ColumnCount="3" ColumnWidths="100,140,*">
+                    <TextBlock Name="txtpage" Text="Nội dung"/>
+                    <ComboBox SelectionChanged="txtMautt_SelectionChanged" Name="txtMautt" Grid.Column="1" Grid.ColumnSpan="2"
+                    SelectedValuePath="page"/>
+                </smc:GridLayout>
+                <smc:GridLayout Name="GrdDescription" Row="1" Margin="0,12,0,0">
+                    <smc:GridLayout Name="TT40CNKD01M2" RowCount="3" RowHeights="*,12,100" Margin="-3">
+                        <local:EditBox x:Name="txtP02" TextChanged="txtP02_TextChanged" Grid.Row="2" Text="{smc:BindingEx noi_dung}"/>
+                        <ScrollViewer PreviewMouseWheel="TS_PreviewMouseWheel" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Visible">
+                            <StackPanel>
+                                <smc:BasicGridView Loaded="DataGrid_Loaded" EditModeEnded="dgv_EditModeEnded" GotFocus="dgvP02_1_GotFocus"
+                                   RecordActivated="dgvP02_RecordActivated" Name="dgvP02_1" Tag="TT40CNKD01M2"
+                                   ScrollViewer.HorizontalScrollBarVisibility="Visible" GroupByAreaLocation="None"
+                                   DataSource="{Binding}">
+                                    <igDP:DataPresenterBase.FieldSettings>
+                                        <igDP:FieldSettings SummaryUIType="MultiSelect"/>
+                                    </igDP:DataPresenterBase.FieldSettings>
+                                    <igDP:DataPresenterBase.FieldLayoutSettings>
+                                        <igDP:FieldLayoutSettings AutoGenerateFields="False" AllowDelete="False"/>
+                                    </igDP:DataPresenterBase.FieldLayoutSettings>
+                                    <igDP:DataPresenterBase.FieldLayouts>
+                                        <igDP:FieldLayout>
+                                            <igDP:Field Name="chapter" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="bold" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="kind" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Label="Mã số" Name="ma_so" Width="80" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="#"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANV">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu2" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANE">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Doanh thu(GTGT)" Name="tien" Width="130" Tag="M_IP_TIEN">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Số thuế(GTGT)" Name="thue" Tag="M_IP_TIEN" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Doanh thu(TNCN)" Name="tien0" Width="130" Tag="M_IP_TIEN">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Số thuế(TNCN)" Name="thue0" Tag="M_IP_TIEN" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            
+                                            <igDP:Field Label="Loai vật tư" Name="loai_vt" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Công thức" Name="cach_tinh" Width="250">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="In/không in" Name="in_ck" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Kết xuất" Name="ket_xuat" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                        </igDP:FieldLayout>
+                                    </igDP:DataPresenterBase.FieldLayouts>
+                                </smc:BasicGridView>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </smc:GridLayout>
+
+                    <smc:GridLayout Name="TT40CNKD01M3" RowCount="3" RowHeights="*,12,100" Margin="-3">
+                        <local:EditBox x:Name="txtP03" TextChanged="txtP03_TextChanged" Grid.Row="2" Text="{smc:BindingEx noi_dung}"/>
+                        <ScrollViewer PreviewMouseWheel="TS_PreviewMouseWheel" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Visible">
+                            <StackPanel>
+                                <smc:BasicGridView Loaded="DataGrid_Loaded" EditModeEnded="dgv_EditModeEnded" GotFocus="dgvP03_1_GotFocus"
+                                   RecordActivated="dgvP03_RecordActivated" Name="dgvP03_1" Tag="TT40CNKD01M3"
+                                   ScrollViewer.HorizontalScrollBarVisibility="Visible" GroupByAreaLocation="None"
+                                   DataSource="{Binding}">
+                                    <igDP:DataPresenterBase.FieldSettings>
+                                        <igDP:FieldSettings SummaryUIType="MultiSelect"/>
+                                    </igDP:DataPresenterBase.FieldSettings>
+                                    <igDP:DataPresenterBase.FieldLayoutSettings>
+                                        <igDP:FieldLayoutSettings AutoGenerateFields="False" AllowDelete="False"/>
+                                    </igDP:DataPresenterBase.FieldLayoutSettings>
+                                    <igDP:DataPresenterBase.FieldLayouts>
+                                        <igDP:FieldLayout>
+                                            <igDP:Field Name="chapter" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="bold" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="kind" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Label="Mã số" Name="ma_so" Width="80" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="#"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANV">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu2" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANE">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Đơn vị tính" Name="dvt" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Doanh thu tính thuế TTĐB" Name="tien2" Width="160" Tag="M_IP_TIEN">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Thuế suất" Name="thue_suat" Tag="M_IP_TIEN" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Số thuế" Name="thue" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="#,0.00;-#,0.00"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="#,0.00;-#,0.00"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Loại vật tư" Name="loai_vt" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Công thức" Name="cach_tinh" Width="250">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="In/không in" Name="in_ck" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Kết xuất" Name="ket_xuat" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                        </igDP:FieldLayout>
+                                    </igDP:DataPresenterBase.FieldLayouts>
+                                </smc:BasicGridView>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </smc:GridLayout>
+
+                    <smc:GridLayout Name="TT40CNKD01M4" RowCount="3" RowHeights="*,12,100" Margin="-3">
+                        <local:EditBox x:Name="txtP04" TextChanged="txtP04_TextChanged" Grid.Row="2" Text="{smc:BindingEx noi_dung}"/>
+                        <ScrollViewer PreviewMouseWheel="TS_PreviewMouseWheel" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Visible">
+                            <StackPanel>
+                                <smc:BasicGridView Loaded="DataGrid_Loaded" EditModeEnded="dgv_EditModeEnded" GotFocus="dgvP03_1_GotFocus"
+                                   Name="dgvP04_1" Tag="TT40CNKD01M4"
+                                   ScrollViewer.HorizontalScrollBarVisibility="Visible" GroupByAreaLocation="None"
+                                   DataSource="{Binding}">
+                                    <igDP:DataPresenterBase.FieldSettings>
+                                        <igDP:FieldSettings SummaryUIType="MultiSelect"/>
+                                    </igDP:DataPresenterBase.FieldSettings>
+                                    <igDP:DataPresenterBase.FieldLayoutSettings>
+                                        <igDP:FieldLayoutSettings AutoGenerateFields="False" AllowDelete="False"/>
+                                    </igDP:DataPresenterBase.FieldLayoutSettings>
+                                    <igDP:DataPresenterBase.FieldLayouts>
+                                        <igDP:FieldLayout>
+                                            <igDP:Field Name="chapter" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="bold" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Name="kind" Visibility="Hidden" Width="0"/>
+                                            <igDP:Field Label="Mã số" Name="ma_so" Width="80" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="#"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANV">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Chỉ tiêu" Name="chi_tieu2" Width="400" FixedLocation="FixedToNearEdge">
+                                                <igDP:Field.Visibility>
+                                                    <MultiBinding Converter="{StaticResource VisibilityConverter}" ConverterParameter="LANE">
+                                                        <Binding Path="Value" Source="{StaticResource Voucher_Lan0}"/>
+                                                    </MultiBinding>
+                                                </igDP:Field.Visibility>
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type igEditors:XamTextEditor}">
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly" Value="true"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Đơn vị tính" Name="dvt" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Sản lượng/Số lượng" Name="so_luong" Width="130" Tag="M_IP_SL">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_SL}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_SL}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Đơn giá tính thuế" Name="gia2" Width="160" Tag="M_IP_TIEN">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Thuế suất" Name="thue_suat" Tag="M_IP_TIEN" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="{x:Static local:StartUp.M_Ip_Tien}"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Số thuế" Name="thue" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="#,0.00;-#,0.00"/>
+                                                                <Setter Property="igEditors:XamMaskedEditor.Mask" Value="#,0.00;-#,0.00"/>
+                                                                <Setter Property="igEditors:ValueEditor.IsReadOnly"
+                                        Value="{Binding Path=Record.Cells[kind].Value, Converter={StaticResource editConverter}, ConverterParameter=2, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type igDP:CellValuePresenter}, Mode=FindAncestor}}"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Loại vật tư" Name="loai_vt" Width="130">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Công thức" Name="cach_tinh" Width="250">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center"/>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="In/không in" Name="in_ck" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                            <igDP:Field Label="Kết xuất" Name="ket_xuat" Width="80">
+                                                <igDP:Field.Settings>
+                                                    <igDP:FieldSettings AllowEdit="False" LabelTextAlignment="Center">
+                                                        <igDP:FieldSettings.EditorStyle>
+                                                            <Style TargetType="{x:Type smc:NumericTextBox}">
+                                                                <Setter Property="igEditors:ValueEditor.Format" Value="0"/>
+                                                            </Style>
+                                                        </igDP:FieldSettings.EditorStyle>
+                                                    </igDP:FieldSettings>
+                                                </igDP:Field.Settings>
+                                            </igDP:Field>
+                                        </igDP:FieldLayout>
+                                    </igDP:DataPresenterBase.FieldLayouts>
+                                </smc:BasicGridView>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </smc:GridLayout>
+                    
+                    
+                </smc:GridLayout>
+            </smc:GridLayout>
+        </GroupBox>
+        <local:Group3Button x:Name="btn3Group" OnExit="OnExit" OnSave="OnSave" OnView="OnView" Grid.Row="3"
+                        Margin="12,0,12,0"/>
+    </smc:GridLayout>
+</smc:Form>

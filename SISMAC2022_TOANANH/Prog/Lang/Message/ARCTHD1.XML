@@ -1,0 +1,315 @@
+<?xml version="1.0" standalone="yes"?>
+<Form>
+  <Object>
+    <id>225</id>
+    <caption>"Ngày lập chứng từ khác với ngày hạch toán!"</caption>
+    <vcaption>Ngày lập chứng từ khác với ngày hạch toán!</vcaption>
+    <ecaption>Voucher date is different  from GL date!</ecaption>
+  </Object>
+  <Object>
+    <id>230</id>
+    <caption>"Không có dữ liệu!"</caption>
+    <vcaption>Không có dữ liệu!</vcaption>
+    <ecaption>There is no data!</ecaption>
+  </Object>
+  <Object>
+    <id>235</id>
+    <caption>"Ngày bắt đầu sử dụng quyển sổ không hợp lệ!"</caption>
+    <vcaption>Ngày bắt đầu sử dụng quyển sổ không hợp lệ!</vcaption>
+    <ecaption>Start date book using is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>240</id>
+    <caption>"Quyền sử dụng quyển sổ không hợp lệ!"</caption>
+    <vcaption>Quyền sử dụng quyển sổ không hợp lệ!</vcaption>
+    <ecaption>Authorize to book using is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>245</id>
+    <caption>"Lưu không thành công kiểm tra lại dữ liệu!"</caption>
+    <vcaption>Lưu không thành công kiểm tra lại dữ liệu!</vcaption>
+    <ecaption>Save failed, check data please!</ecaption>
+  </Object>
+  <Object>
+    <id>250</id>
+    <caption>Chưa vào tài khoản nợ!</caption>
+    <vcaption>Chưa vào tài khoản nợ!</vcaption>
+    <ecaption>Enter debit account, please!</ecaption>
+  </Object>
+  <Object>
+    <id>255</id>
+    <caption>"Chưa có mã khách hàng!"</caption>
+    <vcaption>Chưa có mã khách hàng!</vcaption>
+    <ecaption>Enter customer  identification, please!</ecaption>
+  </Object>
+  <Object>
+    <id>260</id>
+    <caption>Chưa vào tài khoản nợ! </caption>
+    <vcaption>Chưa vào tài khoản nợ! </vcaption>
+    <ecaption>Enter dedit account, please!</ecaption>
+  </Object>
+  <Object>
+    <id>265</id>
+    <caption>"Chưa vào ngày hạch toán!"</caption>
+    <vcaption>Chưa vào ngày hạch toán!</vcaption>
+    <ecaption>Enter general ledger date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>270</id>
+    <caption>"Chưa vào tài khoản doanh thu!"</caption>
+    <vcaption>Chưa vào tài khoản doanh thu!</vcaption>
+    <ecaption>Enter revenue account, please!</ecaption>
+  </Object>
+  <Object>
+    <id>275</id>
+    <caption>"Chưa vào số hóa đơn!"</caption>
+    <vcaption>Chưa vào số hóa đơn!</vcaption>
+    <ecaption>Enter invoice no., please!</ecaption>
+  </Object>
+  <Object>
+    <id>280</id>
+    <caption>"Hóa đơn không thuộc quyển chứng từ hiện hành!"</caption>
+    <vcaption>Hóa đơn không thuộc quyển chứng từ hiện hành!</vcaption>
+    <ecaption>Invoice is not of curent book!</ecaption>
+  </Object>
+  <Object>
+    <id>295</id>
+    <caption>"Chưa vào số hóa đơn!"</caption>
+    <vcaption>Chưa vào số hóa đơn!</vcaption>
+    <ecaption>Enter invoice no., please!</ecaption>
+  </Object>
+  <Object>
+    <id>300</id>
+    <caption>"Số hóa đơn không thuộc ký hiệu hiện hành!"</caption>
+    <vcaption>Số hóa đơn không thuộc ký hiệu hiện hành!</vcaption>
+    <ecaption>Invoice number is not of current serial no.!</ecaption>
+  </Object>
+  <Object>
+    <id>335</id>
+    <caption>"Mã số thuế không hợp lệ!"</caption>
+    <vcaption>Mã số thuế không hợp lệ!</vcaption>
+    <ecaption>Tax code is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>340</id>
+    <caption>"Mã số thuế không hợp lệ không lưu được!"</caption>
+    <vcaption>Mã số thuế không hợp lệ không lưu được!</vcaption>
+    <ecaption>Tax code is invalid, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>345</id>
+    <caption>"Chưa vào tk ck không lưu được!"</caption>
+    <vcaption>Chưa vào tài khoản ck không lưu được!</vcaption>
+    <ecaption>Have not entered discount account yet, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>385</id>
+    <caption>"Lưu không thành công kiểm tra lại dữ liệu!"</caption>
+    <vcaption>Lưu không thành công kiểm tra lại dữ liệu!</vcaption>
+    <ecaption>Save failed, check data please!</ecaption>
+  </Object>
+  <Object>
+    <id>390</id>
+    <caption>"Số chứng từ đã tồn tại, số cuối cùng là: " + "[" + GetLastSoct(StartUp.SysObj txtMa_qs.Text).Trim() + "]" + ". Có lưu chứng từ này không?"</caption>
+    <vcaption>Số chứng từ đã tồn tại, số cuối cùng là: [0]. Có lưu chứng từ này không?</vcaption>
+    <ecaption>Voucher number is duplicated. The last used number is:[0]. Do you want to save?</ecaption>
+  </Object>
+  <Object>
+    <id>395</id>
+    <caption>"Số chứng từ đã tồn tại!"</caption>
+    <vcaption>Số chứng từ đã tồn tại!</vcaption>
+    <ecaption>Voucher number has already existed!</ecaption>
+  </Object>
+  <Object>
+    <id>400</id>
+    <caption>"Ngày bắt đầu sử dụng ký hiệu hóa đơn không hợp lệ!"</caption>
+    <vcaption>Ngày bắt đầu sử dụng ký hiệu hóa đơn không hợp lệ!</vcaption>
+    <ecaption>Start using serial date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>405</id>
+    <caption>"Quyền sử dụng ký hiệu hóa đơn không hợp lệ!"</caption>
+    <vcaption>Quyền sử dụng ký hiệu hóa đơn không hợp lệ!</vcaption>
+    <ecaption>Authorize to invoice serial  using is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>410</id>
+    <caption>"Số hóa đơn của ký hiệu " + "[" + txtMa_qs.Text.Trim() + "]" + " đã " + "[" + ten_tthd + "]" + "!"</caption>
+    <vcaption>Số hóa đơn của ký hiệu [0] đã [1]!</vcaption>
+    <ecaption>The invoice number of [0] serial had [1]!</ecaption>
+  </Object>
+  <Object>
+    <id>415</id>
+    <caption>"Số hóa đơn không liên tục!"</caption>
+    <vcaption>Số hóa đơn không liên tục!</vcaption>
+    <ecaption>The invoice number is not continuous!</ecaption>
+  </Object>
+  <Object>
+    <id>420</id>
+    <caption>"Mã nx là tk tổng hợp không lưu được!"</caption>
+    <vcaption>Tk nợ là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Debit account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>425</id>
+    <caption>"Tk đ.ứng với tk thuế là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản đ.ứng với tài khoản thuế là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Contra acc. of tax account is general acc., cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>430</id>
+    <caption>"Tk doanh thu là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản doanh thu là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Revenue account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>435</id>
+    <caption>"Tk c.khấu là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản c.khấu là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Discount account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>440</id>
+    <caption>"Tk thuế là tk tổng hợp không lưu được!"</caption>
+    <vcaption> Tài khoản thuế là tài khoản tổng hợp không lưu được!</vcaption>
+    <ecaption>Tax account is general account, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>445</id>
+    <caption>"Có xóa dòng ghi hiện thời không?"</caption>
+    <vcaption>Có xóa dòng ghi hiện thời không?</vcaption>
+    <ecaption>Do you want to delete current record?</ecaption>
+  </Object>
+  <Object>
+    <id>450</id>
+    <caption>"Ngày chứng từ mới không hợp lệ!"</caption>
+    <vcaption>Ngày chứng từ mới không hợp lệ!</vcaption>
+    <ecaption>New voucher date is invalid!</ecaption>
+  </Object>
+  <Object>
+    <id>455</id>
+    <caption>"Ngày hạch toán phải sau ngày khóa sổ!"</caption>
+    <vcaption>Ngày hạch toán phải sau ngày khóa sổ!</vcaption>
+    <ecaption>General ledger date must be after closing date!</ecaption>
+  </Object>
+  <Object>
+    <id>460</id>
+    <caption>"Ngày hạch toán phải sau ngày mở sổ!"</caption>
+    <vcaption>Ngày hạch toán phải sau ngày mở sổ!</vcaption>
+    <ecaption>General ledger date must be after opening date!</ecaption>
+  </Object>
+  <Object>
+    <id>465</id>
+    <caption>"Hóa đơn đã được in có muốn in lại hay không?"</caption>
+    <vcaption>Hóa đơn đã được in có muốn in lại hay không?</vcaption>
+    <ecaption>The invoice has been printed, do you want to reprint?</ecaption>
+  </Object>
+  <Object>
+    <id>470</id>
+    <caption>"Có chứng từ thuộc mẫu hóa đơn tự in không in liên tục được!"</caption>
+    <vcaption>Có chứng từ thuộc mẫu hóa đơn tự in không in liên tục được!</vcaption>
+    <ecaption>Cannot continuously print to vouchers of user define form!</ecaption>
+  </Object>
+  <Object>
+    <id>475</id>
+    <caption>"Có chắc chắn in tất cả các chứng từ đã được lọc?"</caption>
+    <vcaption>Có chắc chắn in tất cả các chứng từ đã được lọc?</vcaption>
+    <ecaption>Are you sure you want to print all filtered vouchers?</ecaption>
+  </Object>
+  <Object>
+    <id>480</id>
+    <caption>"Hóa đơn đã được in có muốn in lại hay không?"</caption>
+    <vcaption>Hóa đơn đã được in có muốn in lại hay không?</vcaption>
+    <ecaption>The invoice has been printed, do you want to reprint?</ecaption>
+  </Object>
+  <Object>
+    <id>485</id>
+    <caption>"Mật khẩu không chính xác vui lòng nhập lại mật khẩu!"</caption>
+    <vcaption>Mật khẩu không chính xác vui lòng nhập lại mật khẩu!</vcaption>
+    <ecaption>Incorrect password, enter password again, please!</ecaption>
+  </Object>
+  <Object>
+    <id>490</id>
+    <caption>"Có " + "[" + n + "]" + " chứng từ. Tổng phát sinh  " + "[" + _tongPsNT + "]" + " / " + "[" + tongPsVND + "]"</caption>
+    <vcaption>Có [0] chứng từ. Tổng phát sinh [1] / [2]</vcaption>
+    <ecaption>There are [0] voucher(s). Total amount: [1] / [2]</ecaption>
+  </Object>
+  <Object>
+    <id>495</id>
+    <caption>"Không có chứng từ nào như vậy! "</caption>
+    <vcaption>Không có chứng từ nào như vậy!</vcaption>
+    <ecaption>No voucher available!</ecaption>
+  </Object>
+  <Object>
+    <id>500</id>
+    <caption>"Hãy nhập Từ ngày!"</caption>
+    <vcaption>Hãy nhập Từ ngày!</vcaption>
+    <ecaption>Enter from date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>505</id>
+    <caption>"Hãy nhập Đến ngày!"</caption>
+    <vcaption>Hãy nhập Đến ngày!</vcaption>
+    <ecaption>Enter to date, please!</ecaption>
+  </Object>
+  <Object>
+    <id>510</id>
+    <caption>"Mã số thuế không hợp lệ không lưu được!"</caption>
+    <vcaption>Mã số thuế không hợp lệ không lưu được!</vcaption>
+    <ecaption>Tax code is invalid, cannot save!</ecaption>
+  </Object>
+  <Object>
+    <id>515</id>
+    <caption>"Chưa khai báo command hoặc command ngầm định sai!"</caption>
+    <vcaption>Chưa khai báo command hoặc command ngầm định sai!</vcaption>
+    <ecaption>You have not declared command or incorrect default command!</ecaption>
+  </Object>
+  <Object>
+    <id>520</id>
+    <caption>"Chưa khai báo chứng từ hoặc chứng từ ngầm định sai!"</caption>
+    <vcaption>Chưa khai báo chứng từ hoặc chứng từ ngầm định sai!</vcaption>
+    <ecaption>Have not declared voucher or incorrect default voucher!</ecaption>
+  </Object>
+  <Object>
+    <id>696</id>
+    <caption>Có tạo phiếu thu tiền ngay cho hóa đơn bán hàng?</caption>
+    <vcaption>Có tạo phiếu thu tiền ngay cho hóa đơn bán hàng?</vcaption>
+    <ecaption>Create a receipt for the cash accounting?</ecaption>
+  </Object>
+  <Object>
+    <id>697</id>
+    <caption>Chưa vào quyển chứng từ tạo phiếu thu!</caption>
+    <vcaption>Chưa vào quyển chứng từ tạo phiếu thu!</vcaption>
+    <ecaption>Enter book no., please!</ecaption>
+  </Object>
+  <Object>
+    <id>693</id>
+    <caption>Phiếu thu không tồn tại, có xóa thông tin phiếu thu trên hóa đơn không?</caption>
+    <vcaption>Phiếu thu không tồn tại, có xóa thông tin phiếu thu trên hóa đơn không?</vcaption>
+    <ecaption>Cash is not exists, do you want delete information cash on Receipt?</ecaption>
+  </Object>
+  <Object>
+    <id>698</id>
+    <caption>Chưa vào số phiếu thu!</caption>
+    <vcaption>Chưa vào số phiếu thu!</vcaption>
+    <ecaption>Enter voucher no., please!</ecaption>
+  </Object>
+  <Object>
+    <id>699</id>
+    <caption>Số chứng từ đã tồn tại, số cuối cùng là: [0]. Có lưu chứng từ này không?</caption>
+    <vcaption>Số chứng từ đã tồn tại, số cuối cùng là: [0]. Có lưu chứng từ này không?</vcaption>
+    <ecaption>Voucher number is duplicated. The last used number is:[0]. Do you want to save?</ecaption>
+  </Object>
+  <Object>
+    <id>694</id>
+    <caption>Số chứng từ đã tồn tại. Số cuối cùng là: [0]</caption>
+    <vcaption>Số chứng từ đã tồn tại. Số cuối cùng là: [0]</vcaption>
+    <ecaption>Voucher number has already existed!</ecaption>
+  </Object>
+  <Object>
+    <id>391</id>
+    <caption>Hóa đơn đã được thanh toán, có muốn xóa phiếu thanh toán hay không?</caption>
+    <vcaption>Hóa đơn đã được thanh toán, có muốn xóa phiếu thanh toán hay không?</vcaption>
+    <ecaption>Bills have been paid, you want to delete this coupon payments?</ecaption>
+  </Object>
+</Form>
